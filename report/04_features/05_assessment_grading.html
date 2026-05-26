@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Native LMS · F-041~F-050 Assessment &amp; Grading UX Flow</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  /* Local SVG flow tokens — uses palette from styles.css */
+  .flow-svg text { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .flow-svg .lane-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; fill: #5A6478; text-transform: uppercase; }
+  .flow-svg .node-title { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+  .flow-svg .node-sub { font-size: 10.5px; fill: #FFFFFF; opacity: .9; }
+  .flow-svg .conn { fill: none; stroke: #6D2E46; stroke-width: 1.6; marker-end: url(#arrow); }
+  .flow-svg .conn-soft { fill: none; stroke: #028090; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#arrow-teal); }
+  .flow-svg .stage-tag { font-size: 9.5px; font-weight: 700; fill: #5A6478; letter-spacing: .8px; text-transform: uppercase; }
+  .flow-svg .evidence { font-size: 10px; fill: #6D2E46; font-style: italic; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="shell">
+    <div class="hero-meta" style="margin-bottom:14px;">
+      <span class="hero-badge">Phase B-3 · Module 05</span>
+      <span class="hero-badge">F-041 → F-050</span>
+      <span class="hero-badge">Assessment &amp; Grading</span>
+    </div>
+    <h1>평가 &amp; 채점 — Co-Grader 흐름</h1>
+    <p class="subtitle">루브릭 초안 · 증거 원장(Evidence Locker) · 재검토 루프가 결합된 10개 기능의 UX 흐름</p>
+  </div>
+</header>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#sitemap">사이트맵</a>
+  </div>
+</nav>
+
+<section class="shell-narrow">
+  <span class="sec-tag">Module 05 / Overview</span>
+  <h2>Co-Grader가 만드는 5단계 평가 흐름</h2>
+  <p>Assessment &amp; Grading 영역의 10개 기능은 모두 동일한 백본 흐름 위에서 동작한다 — <b>User · Agent · L7 · UX · Ledger</b>. 핵심 차별점은 채점 결과가 단순한 점수가 아니라 <b>증거(evidence)</b>로 적재된다는 점이다. SpeedGrader, Outcomes, Late Policy 등 모든 의사결정은 Evidence Locker에 기록되어 학생이 재검토를 요청하면 즉시 추적 가능한 원장이 된다.</p>
+
+  <div class="frame f3">
+    <span class="ftag">CO-GRADER</span><span class="ftitle">에이전트의 역할 분담</span>
+    <p class="fsub">레인별 책임 영역</p>
+    <p><b>User</b> — 교수·학생·관리자의 의도 표현(루브릭 선언, 재제출, 정책 변경).<br>
+    <b>Co-Grader Agent</b> — 1차 채점·근거 수집·재검토 트리거·정책 충돌 탐지.<br>
+    <b>L7 Orchestrator</b> — LTI Advantage AGS·Outcomes·Gradebook API 호출 라우팅.<br>
+    <b>UX Surface</b> — SpeedGrader 패널·루브릭 자동 펼침·게시 타임라인 등 표면.<br>
+    <b>Evidence Ledger</b> — 채점 근거·증거 스냅샷·인간 검수 서명·재검토 이력의 봉인된 원장.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     F-041 · Classic → New Quizzes 문항은행 자동 이관
+     ============================================================ -->
+<section class="shell-narrow">
+  <article class="feat" id="f-041">
+    <div class="feat-head">
+      <span class="feat-id">F-041</span>
+      <span class="feat-name">Classic → New Quizzes 문항은행 자동 이관</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">Classic Quizzes의 Question Bank를 New Quizzes Item Bank로 무손실 자동 변환한다. AI 변환 에이전트가 비호환 문항 유형(수식·매칭)을 의미 보존 방식으로 재구성하고 검증한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <!-- lanes -->
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <!-- stage 1 -->
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 이관 마법사</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">Bank 선택</text>
+
+        <!-- stage 2 -->
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Conversion Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">유형 매핑·재구성</text>
+
+        <!-- stage 3 -->
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">New Quizzes API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">Item Bank 적재</text>
+
+        <!-- stage 4 -->
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">Diff Preview UI</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">충돌·유실 리포트</text>
+
+        <!-- stage 5 -->
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Migration Ledger</text>
+
+        <!-- connectors -->
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">교수가 마법사를 누르면 변환 에이전트가 자동으로 문항을 옮기고, 무엇이 잘 옮겨졌고 무엇이 충돌했는지 미리 보여준다. 모든 변환 기록은 영구 보관되어 나중에 검증할 수 있다.</div>
+    <div class="tech">Conversion Agent는 1EdTech QTI 3.0 ↔ Canvas Item Schema 양방향 매퍼를 사용. 수식 문항은 LaTeX → MathML 정규화 후 형태소 유사도 기반 검증. Migration Ledger는 source_bank_id · target_item_id · transform_steps · checksum을 append-only로 기록.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · 수동 재입력 부담</span>
+      <span><b>Evidence</b> · diff_report · checksum</span>
+      <span><b>Source</b> · Canvas Community Article</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-042 · 학습성과(Outcomes) 및 숙달도
+       ============================================================ -->
+  <article class="feat" id="f-042">
+    <div class="feat-head">
+      <span class="feat-id">F-042</span>
+      <span class="feat-name">학습성과(Outcomes) 및 숙달도</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">교과 목표(Outcomes)를 정의·매핑·추적한다. 재구성된 LMS에서는 모든 AI 평가 결과가 성과 트리에 자동 태깅된다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 성과 트리 정의</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">매핑 선언</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Outcome Tagger</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">평가물 자동 라벨</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Outcome API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">숙달 수준 갱신</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">Mastery Heatmap</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">학생별 성과 뷰</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Outcome Results</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">학습 목표를 정해두면, AI가 자동으로 모든 과제·퀴즈에 그 목표가 어디서 측정되었는지 표시한다. 학생별 숙달 수준이 한눈에 보인다.</div>
+    <div class="tech">Outcome Tagger는 문항 텍스트 임베딩과 Outcome 설명 임베딩의 코사인 유사도(threshold 0.78)로 자동 라벨링. proficiency_ratings API와 outcome_results API로 누적 기록. 인간 교수는 라벨을 승인·기각만 한다.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>재구성</b> · 모든 AI 평가 결과 자동 태깅</span>
+      <span><b>Evidence</b> · outcome_result_id · proficiency_band</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-043 · 피드백·점수 분리 게시
+       ============================================================ -->
+  <article class="feat" id="f-043">
+    <div class="feat-head">
+      <span class="feat-id">F-043</span>
+      <span class="feat-name">피드백·점수 분리 게시</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">점수는 숨기되 첨삭만 먼저 공개한다. 학생이 수정안을 제출하면 AI 첨삭 에이전트가 자동 재채점 후 점수 공개 단계로 진행한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 첨삭 입력</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">'피드백만 게시'</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Score Gate Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">점수 노출 차단</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Post Policy API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">two-phase release</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">학생 첨삭 뷰</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">수정안 제출</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Release Timeline</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <!-- feedback loop -->
+        <path class="conn-soft" d="M580,126 C580,90 290,90 290,82"/>
+        <text x="430" y="86" class="evidence" text-anchor="middle">재제출 → 재채점 루프</text>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES + LOOP</text>
+      </svg>
+    </div>
+
+    <div class="plain">학생이 점수만 보고 피드백을 무시하는 문제를 해결한다. 먼저 코멘트만 보여주고, 학생이 수정한 뒤에야 점수가 공개된다.</div>
+    <div class="tech">Score Gate Agent가 Canvas Post Policy를 two-phase(comment_release → score_release)로 분기. 재제출 시 Co-Grader가 자동 diff 채점 → 게시 타임라인에 단계별 timestamp 기록.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · 점수만 보고 피드백 무시</span>
+      <span><b>Evidence</b> · release_phase · revision_diff</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-044 · 루브릭 자동 펼침·고정 표시
+       ============================================================ -->
+  <article class="feat" id="f-044">
+    <div class="feat-head">
+      <span class="feat-id">F-044</span>
+      <span class="feat-name">루브릭 자동 펼침·고정 표시</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">SpeedGrader 학생 전환 시에도 루브릭이 자동 펼쳐진다. AI 채점 에이전트가 기준별 초안 점수·코멘트를 사전 채워두고, 교수는 검토·확정만 수행한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 다음 학생</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">SpeedGrader 진입</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Co-Grader Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">기준별 초안 채점</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Rubric API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">상태 유지</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">자동 펼침 패널</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">초안 표시 + 승인</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Draft → Final</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">학생을 넘길 때마다 루브릭을 다시 펼치지 않아도 된다. AI가 초안 점수를 미리 채워두니 교수는 확인만 하면 된다.</div>
+    <div class="tech">SpeedGrader UI 상태를 user_pref(rubric.persist_open=true)로 유지. Co-Grader는 제출물 임베딩 → 루브릭 criterion별 LLM 점수 추론 → confidence ≥0.7만 사전 채움. 모든 draft는 human_approval 플래그 전까지 final이 아니다.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · 클릭 수·채점 시간 증가</span>
+      <span><b>Evidence</b> · draft_score · human_approved_at</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-045 · 최고점 N개 유지 평가 규칙
+       ============================================================ -->
+  <article class="feat" id="f-045">
+    <div class="feat-head">
+      <span class="feat-id">F-045</span>
+      <span class="feat-name">최고점 N개 유지 평가 규칙</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">과제 그룹에서 '최고 N개 점수만 합산' 규칙을 설정한다. 에이전트가 과제 유형(연습 vs 평가)을 판별해 적용 여부를 추천한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 그룹 규칙</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">Keep Highest N</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Policy Advisor</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">유형 판별·추천</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Group Rule API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">N·가중치 적용</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">합계 미리보기</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">학생 화면 검증</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Rule Audit</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">반복 연습 과제에서 '잘 본 N개만 점수로 인정'하는 규칙을 만들 수 있다. AI가 어떤 과제에 적용하면 좋을지 추천한다.</div>
+    <div class="tech">Policy Advisor는 과제 메타(빈도·배점·이전 통과율)로 formative/summative를 분류. assignment_groups.rules.keep_highest 필드 신규 추가. 변경 이력은 grade_change_event 원장에 기록.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · drop lowest의 부정확성</span>
+      <span><b>Evidence</b> · rule_diff · preview_snapshot</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-046 · SpeedGrader 채점
+       ============================================================ -->
+  <article class="feat" id="f-046">
+    <div class="feat-head">
+      <span class="feat-id">F-046</span>
+      <span class="feat-name">SpeedGrader 채점</span>
+      <span class="feat-cat">Assessment · Grading · Hero</span>
+    </div>
+    <p class="feat-desc">루브릭 기준에 따라 AI가 채점 초안·코멘트를 사전 생성한다. 교수는 검토·수정만 수행하며 모든 단계가 Evidence Locker에 봉인된다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 제출물 열람</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">검토 시작</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Co-Grader Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">1차 채점·근거 추출</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">AGS · Rubric API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">점수·코멘트 전송</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">SpeedGrader+ 패널</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">교수 검수·확정</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Evidence Locker</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <!-- review loop -->
+        <path class="conn-soft" d="M580,126 C580,90 290,90 290,82"/>
+        <text x="435" y="86" class="evidence" text-anchor="middle">교수 수정 → Agent 재학습</text>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES + LOOP</text>
+      </svg>
+    </div>
+
+    <div class="plain">대형 강의에서도 AI가 먼저 채점 초안을 만들어주니, 교수는 확인하고 미세 조정만 한다. 모든 채점 근거는 봉인되어 학생이 이의를 제기하면 즉시 확인 가능하다.</div>
+    <div class="tech">Co-Grader → AGS Score + Rubric Result payload 생성. evidence_payload = {model_id, prompt_hash, source_spans, rationale, confidence}. SpeedGrader+ 패널은 교수의 수정 diff를 다음 채점에 즉시 반영(RLHF style).</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Hero</b> · Co-Grader의 대표 사례</span>
+      <span><b>Evidence</b> · rationale · source_spans · human_sig</span>
+      <span><b>Pain Point</b> · 채점 시간·일관성 편차</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-047 · 성적부(Gradebook)
+       ============================================================ -->
+  <article class="feat" id="f-047">
+    <div class="feat-head">
+      <span class="feat-id">F-047</span>
+      <span class="feat-name">성적부(Gradebook) — 설명 가능 성적부</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">평가 근거·코멘트가 함께 표시되는 '설명 가능 Gradebook'으로 재설계한다. 각 셀이 Evidence Locker로 직접 연결된다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 셀 클릭</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">근거 보기</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Explain Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">근거 요약·인용</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Gradebook API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">셀↔근거 조인</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">설명 가능 셀</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">근거·코멘트 표시</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Score Ledger</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">성적표의 점수 한 칸을 누르면 그 점수가 왜 나왔는지 AI 설명과 근거 인용이 바로 펼쳐진다.</div>
+    <div class="tech">custom_gradebook_columns에 evidence_pointer 추가. 셀 hover 시 Explain Agent가 evidence_payload를 3-line 요약으로 즉시 렌더. what_if_grades는 explain mode를 동반.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>재구성</b> · 설명 가능 성적부</span>
+      <span><b>Evidence</b> · cell→evidence_pointer</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-048 · 코스 간 Outcome 이관·재사용
+       ============================================================ -->
+  <article class="feat" id="f-048">
+    <div class="feat-head">
+      <span class="feat-id">F-048</span>
+      <span class="feat-name">코스 간 Outcome 이관·재사용</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">에이전트가 Outcome 텍스트 의미 유사도를 비교해 기관 표준 Outcome으로 자동 정규화한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 내보내기</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">대상 코스 선택</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Outcome Normalizer</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">의미 유사도 매칭</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Outcome Groups API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">계층 이식</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">매핑 제안 UI</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">교수 승인·수정</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Outcome Lineage</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">한 코스에서 만든 학습 목표를 다른 코스에 그대로 복사·연결한다. AI가 비슷한 의미의 기존 목표와 자동 묶어준다.</div>
+    <div class="tech">Outcome Normalizer는 학과·기관·국가 표준(예: ABET) 임베딩 인덱스를 사용. CSV 일괄 import 시 dry-run으로 충돌 미리보기. lineage 그래프는 outcome_id → source_outcome_id 체인으로 보존.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · 코스 종속 재작성</span>
+      <span><b>Evidence</b> · outcome_lineage · similarity_score</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-049 · 그룹 단위 동료평가 배정
+       ============================================================ -->
+  <article class="feat" id="f-049">
+    <div class="feat-head">
+      <span class="feat-id">F-049</span>
+      <span class="feat-name">그룹 단위 동료평가 배정</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">AI 매칭 에이전트가 그룹 간 전공·역할 다양성을 고려해 최적 리뷰어 페어링을 추천하고 익명 처리한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 그룹 PR 활성화</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">옵션 설정</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Pairing Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">다양성 최적화</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Peer Review API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">그룹↔그룹 배정</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">진행률 대시보드</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">익명 리뷰 뷰</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Pairing Audit</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">그룹 프로젝트를 다른 그룹이 평가하도록 자동 배정한다. AI가 서로 다른 전공·관점을 가진 팀끼리 묶어준다.</div>
+    <div class="tech">Pairing Agent는 그룹 멤버 프로필 벡터 평균을 사용해 max-diversity bipartite matching. 익명화는 reviewer/target 닉네임 토큰화. pairing 결정은 audit ledger에 fairness_score와 함께 기록.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>Pain Point</b> · 그룹 PR 운영 불가</span>
+      <span><b>Evidence</b> · pairing_seed · fairness_score</span>
+    </div>
+  </article>
+
+  <!-- ============================================================
+       F-050 · Late Policy
+       ============================================================ -->
+  <article class="feat" id="f-050">
+    <div class="feat-head">
+      <span class="feat-id">F-050</span>
+      <span class="feat-name">지각·재제출 정책(Late Policy) 및 채점 기간</span>
+      <span class="feat-cat">Assessment · Grading</span>
+    </div>
+    <p class="feat-desc">정책이 학습자 컨텍스트(접근성·사정)에 따라 조건부 완화되도록 재구성한다.</p>
+
+    <div class="feat-svg">
+      <svg class="flow-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6D2E46"/></marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#028090"/></marker>
+        </defs>
+        <text x="6" y="22" class="lane-label">User</text>
+        <text x="6" y="62" class="lane-label">Agent</text>
+        <text x="6" y="102" class="lane-label">L7</text>
+        <text x="6" y="142" class="lane-label">UX</text>
+        <text x="6" y="182" class="lane-label">Ledger</text>
+
+        <rect x="60" y="6" width="130" height="36" rx="6" fill="#1E2761"/>
+        <text x="125" y="22" class="node-title" text-anchor="middle">교수: 정책 설정</text>
+        <text x="125" y="36" class="node-sub" text-anchor="middle">감점률·기간</text>
+
+        <rect x="210" y="46" width="140" height="36" rx="6" fill="#F96167"/>
+        <text x="280" y="62" class="node-title" text-anchor="middle">Context Agent</text>
+        <text x="280" y="76" class="node-sub" text-anchor="middle">접근성·사정 감지</text>
+
+        <rect x="370" y="86" width="120" height="36" rx="6" fill="#028090"/>
+        <text x="430" y="102" class="node-title" text-anchor="middle">Late Policy API</text>
+        <text x="430" y="116" class="node-sub" text-anchor="middle">조건부 완화</text>
+
+        <rect x="510" y="126" width="140" height="36" rx="6" fill="#1E2761"/>
+        <text x="580" y="142" class="node-title" text-anchor="middle">학생 알림 + 미리보기</text>
+        <text x="580" y="156" class="node-sub" text-anchor="middle">정책 투명 표시</text>
+
+        <rect x="670" y="166" width="120" height="26" rx="4" fill="#6D2E46"/>
+        <text x="730" y="183" class="node-title" text-anchor="middle">Policy Exception Log</text>
+
+        <path class="conn" d="M190,28 C200,28 200,64 210,64"/>
+        <path class="conn" d="M350,68 C360,68 360,104 370,104"/>
+        <path class="conn" d="M490,108 C500,108 500,144 510,144"/>
+        <path class="conn" d="M650,148 C660,148 660,179 670,179"/>
+        <text x="730" y="14" class="stage-tag" text-anchor="middle">5 STAGES</text>
+      </svg>
+    </div>
+
+    <div class="plain">지각 감점은 모두에게 동일하게 적용하되, 접근성·사정이 등록된 학생에게는 자동으로 완화 적용된다. 어떤 규칙이 왜 적용되었는지 학생에게 투명하게 표시된다.</div>
+    <div class="tech">Late Policy 객체에 conditional_modifier 필드 추가. Context Agent는 user_accommodations + extension_grant + grading_period_set을 결합해 effective_policy를 산출. 모든 예외는 policy_exception_log에 reason_code와 함께 기록되어 형평성 감사가 가능.</div>
+
+    <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Assessment & Evidence Store</code> · <code>Credential / Learning Record Service</code> · <code>AI Data Lab</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Preservi…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+      <span><b>재구성</b> · 컨텍스트 기반 조건부 완화</span>
+      <span><b>Evidence</b> · effective_policy · reason_code</span>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>Phase B-3 · Module 05</h5>
+      <p>F-041 → F-050 · Assessment &amp; Grading · 10 UX flows · Co-Grader + Evidence Locker pattern</p>
+    </div>
+    <div>
+      <h5>Cross-link</h5>
+      <p><a href="./06_analytics_dashboard.html">→ Module 06 · Analytics &amp; Dashboard (F-051~F-060)</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="pagenav">
+  <a href="04_discussion_collab.html" class="pn-prev"><span class="pn-label">← 이전 카테고리</span><span class="pn-title">Discussion & Collab. (F-031~040)</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="06_analytics_dashboard.html" class="pn-next"><span class="pn-label">다음 카테고리 →</span><span class="pn-title">Analytics & Dashboard (F-051~060)</span></a>
+</nav>
+</body>
+</html>

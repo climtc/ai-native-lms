@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 7 — 역할 교차 학습 공동체 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 7 / 8 · 설계 원리 P1 직접 적용</span>
+    <h1>역할 교차 학습 공동체 (Cross-Role Learning Community)</h1>
+    <p class="subtitle">학생이 교수자가 되고, 교수가 학습자가 되며, 관리자가 큐레이터가 되는 — 역할 구분 가설의 운영 환경</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 학습공동체 활성화</span>
+      <span class="hero-badge">📌 팀티칭</span>
+      <span class="hero-badge">📌 미래교육지구</span>
+      <span class="hero-badge">📌 연구실·학회 운영</span>
+      <span class="hero-badge">📌 집단지성</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+한국형 LMS는 사람을 *학생·교수·시스템 관리자* 세 칸 중 하나에 *고정* 시킵니다. 그러나 실제 학교·연구실·학회·평생학습 현장에서는 *가르치는 사람이 거의 항상 동시에 배우는 사람* 이고, *배우는 사람이 동료와 사회를 이루며 공동체를 만드는 주체* 이며, *관리자도 새 정책·새 시스템·새 데이터를 배워야 일하는 학습자* 입니다. 본 시나리오는 이 *현실에 존재하는 역할 교차* 가 LMS 안에서 *그대로 작동* 하도록 만드는 운영 환경을 다룹니다 — 본 프로젝트의 핵심 설계 원리 <b>P1 Role-Boundary Fluidity (역할 구분 가설)</b> 를 *현장 시나리오* 로 풀어낸 것입니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *3 진입 persona(student·instructor·administrator)* 를 *초기 권한·UX 진입점* 으로만 유지하고, 모든 세분 권한을 *행위(action) × 컨텍스트(context) × 책임(responsibility)* 3축 *능력 그래프(capability graph)* 로 표현한다. 같은 사람이 (a) 어느 강좌에서는 학습자, (b) 다른 강좌에서는 동료 가르침 제공자, (c) 운영 위원회에서는 정책 결정 참여자, (d) 학회 세션에서는 큐레이터 역할을 *세션 토큰 단위로 컨텍스트 스왑(context swap)* 한다. AI 에이전트는 사람과 *별도 행위자 타입(distinct actor type)* 으로 모델링되어 *튜터·동료 시뮬레이터·평가 보조* 의 위임 범위가 항상 명시된다. 외부 33 편 문헌 분석((문헌 분석 자료)) 중 88% (29/33편) 가 *역할 유동·확장·매개* 를 지지.
+</div>
+
+<h2>핵심 문제 — 한국형 LMS가 못 다루는 6 가지 현장</h2>
+<ul>
+  <li><b>동료 학습 (peer learning)</b> — 학생이 다른 학생에게 가르치는 행위가 *기록되지도 평가되지도 않음*</li>
+  <li><b>동료 평가 (peer assessment)</b> — 학생이 평가자가 되는 순간 필요한 *임시 권한·증거 양식* 부재</li>
+  <li><b>팀티칭 (team teaching)</b> — 여러 교수가 한 강좌를 *공동 주관* 할 때 *책임·자료·평가 권한* 의 공유 모델 부재</li>
+  <li><b>교수자의 학습자화</b> — 신규 AI 도구·신규 교수법 *연수* 를 받는 교수가 *학습자 행위 묶음* 으로 진입할 자리 없음</li>
+  <li><b>관리자의 학습자·큐레이터화</b> — 학과장·정책 담당자가 *연구 동향·신규 정책* 을 배우고 *동료 관리자에게 큐레이션* 하는 자리 없음</li>
+  <li><b>집단 거버넌스 (collective governance)</b> — 학생도 강좌·정책 결정에 *발언·투표* 권을 갖는 학습 공동체 모델 부재</li>
+</ul>
+
+<h2>AI-Native LMS의 해법 — 4 운영 패턴</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>① 동료 가르침 (Peer Teaching)</h4>
+    <p>학생이 *학습 사건(encounter)* 단위로 *가르침 행위* 를 등록. 동료에게 설명한 영상·문서·코드 리뷰가 *증거* 로 적재되고, *교수자 측 검증 게이트* 통과 시 *학습이력(CLR)* 에 가르침 뱃지 발급.</p>
+  </div>
+  <div class="card s2">
+    <h4>② 팀티칭 + 학습자화</h4>
+    <p>강좌의 *공동 주관 교수단(co-instructor pool)* 이 능력 그래프로 정의. 그 중 일부 강의에서는 *주 교수* 가 *수강 학습자* 로 자리 이동. AI 에이전트가 *역할 전환 알림* 과 *발언·평가 균형* 을 모니터링.</p>
+  </div>
+  <div class="card s3">
+    <h4>③ 관리자 학습 공동체</h4>
+    <p>학과장·정책 담당자가 *연구실·학회·미래교육지구* 안에서 *학습자·큐레이터* 두 능력 묶음을 동시에 활성화. 관리자끼리 *동료 학습* 하는 공간이 LMS의 1급 공간으로 존재.</p>
+  </div>
+  <div class="card">
+    <h4>④ 집단 거버넌스</h4>
+    <p>강좌·학과·기관 *정책 결정* 에 학생·교수·관리자가 *각자의 책임 가중치* 로 발언·투표. 결정 과정 자체가 *학습 사건* 으로 적재되고, *AI 모더레이터* 가 균형·요약·소수의견 보호.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>학습공동체 활성화 사업</i>(교육부·평생학습지자체)·<i>교수학습공동체(CTL/CTLD) 운영</i>·<i>팀티칭 가이드라인</i>(대학혁신지원사업)·<i>대학원 연구실 운영 표준</i>·<i>학회 신진연구자 큐레이션 프로그램</i>·<i>미래교육지구</i>(2020~ 교육부·지자체)·<i>전문적 학습공동체(PLC)</i>·<i>혁신학교 학생 자치</i>·<i>학습자 중심 평가</i> (2022 교육과정)·<i>국가평생교육진흥원 학습동아리</i>·<i>지자체 평생학습관 동아리</i>. 이 정책들은 모두 <b>역할 교차·동료 학습·집단 거버넌스</b> 를 핵심 가치로 내세우지만, *현재의 LMS 기술 인프라가 이 가치를 데이터·권한 수준에서 표현하지 못함* — 결과적으로 정책이 *현장 운영의 비공식 문서* 로만 떠다닙니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">학습공동체 활성화</span>
+  <span class="policy-chip">교수학습공동체(CTL)</span>
+  <span class="policy-chip">팀티칭</span>
+  <span class="policy-chip">전문적 학습공동체(PLC)</span>
+  <span class="policy-chip">미래교육지구</span>
+  <span class="policy-chip">연구실·학회 운영</span>
+  <span class="policy-chip">학생 자치·집단 거버넌스</span>
+  <span class="policy-chip">집단지성</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD/EC/Code.org AI Literacy Framework 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Tutor CoPilot (EdWorkingPapers 2025)</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">WCET/WICHE AI Ecosystem Framework 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Beyond Learning Outcomes (arXiv 2026)</span>
+</div>
+
+<div class="why">
+<p>한국 교육 정책의 *학습공동체·팀티칭·집단지성·학생 자치* 노선은 <b>"역할이 고정되지 않는 학습 환경"</b> 을 전제로 합니다. 그러나 현재의 한국형 LMS — Canvas·블랙보드·코스모스·LearningX·Moodle 한국화 — 는 *학생·교수·관리자 3 고정 persona* 위에 *모든 권한·UX·기록* 을 얹어, 정책이 말하는 *역할 교차* 를 시스템 안에서 표현할 자리가 없습니다.</p>
+<p>본 시스템의 <b>역할 구분 가설(P1)</b> + <b>학습 사건 1급 객체(P2)</b> + <b>구조에 의한 거버넌스(P6)</b> 가 결합되어, *같은 사람이 강좌·세션·위원회마다 다른 능력 묶음으로 등장* 하고, *그 모든 행위가 학습 사건으로 적재* 되며, *AI 에이전트가 사람과 분리된 행위자로 책임 귀속* 되는 환경이 가능해집니다. 이는 *학습공동체 활성화·팀티칭·집단지성* 정책의 *기술적 백본* 입니다.</p>
+</div>
+
+<h2>외부 문헌 evidence — 33 편 중 29 편이 역할 교차를 지지</h2>
+
+<div class="tech">
+역할 모델 분포: <b>dynamic_overlapping 8</b> · <b>expanded_triadic 19</b> · <b>agent_mediated 2</b> · triadic 4. 핵심 backing 문헌: <i>Co-designing AI-powered learning analytics</i> (57f720b56644 — 학생·교사 공동 설계자), <i>Co-designing LLM Tools for Project-Based Learning with K-12 Educators</i> (c425052ddd81 — 교사가 AI 도구 오케스트레이터), <i>Agentic AI for Education</i> (9011219602e0 — 학생·교사·기관 인텔리전스 층위 매개), <i>Artificial intelligence in educational leadership</i> (79d579bd0053 — 관리자가 정책·윤리·조직 리더십), <i>Mapping the Landscape of GenAI in Learning Analytics</i> (a7b8d92fd464 — 자동 피드백보다 인간-AI 협업 강조), <i>Beyond Automation: Socratic AI, Epistemic Agency</i> (cb85074f56dd), <i>Explainable educational assistant integrated in Moodle</i> (b043a491296b — Moodle 내부에서 학생-튜터-교사-시스템 경계 재배치). 자세히는 [(문헌 분석 자료)].
+</div>
+
+<h2>핵심 기능 매핑 (100 기능 중)</h2>
+
+<div class="feat-map">
+  <div class="fm-title">Identity &amp; Org — 다중 컨텍스트 진입·하위 역할 슬롯</div>
+  <div class="fm-ids">
+    <a href="../04_features/01_identity_org.html#F-003">F-003</a>
+    <a href="../04_features/01_identity_org.html#F-005">F-005</a>
+    <a href="../04_features/01_identity_org.html#F-006">F-006</a>
+    <a href="../04_features/01_identity_org.html#F-010">F-010</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Content — 학습자가 짓는 콘텐츠·공유 라이브러리</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-014">F-014</a>
+    <a href="../04_features/02_content.html#F-015">F-015</a>
+    <a href="../04_features/02_content.html#F-016">F-016</a>
+    <a href="../04_features/02_content.html#F-017">F-017</a>
+    <a href="../04_features/02_content.html#F-018">F-018</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Discussion &amp; Collaboration — 동료 가르침·집단 토론·그룹 편성</div>
+  <div class="fm-ids">
+    <a href="../04_features/04_discussion_collab.html#F-031">F-031</a>
+    <a href="../04_features/04_discussion_collab.html#F-032">F-032</a>
+    <a href="../04_features/04_discussion_collab.html#F-034">F-034</a>
+    <a href="../04_features/04_discussion_collab.html#F-035">F-035</a>
+    <a href="../04_features/04_discussion_collab.html#F-038">F-038</a>
+    <a href="../04_features/04_discussion_collab.html#F-039">F-039</a>
+    <a href="../04_features/04_discussion_collab.html#F-040">F-040</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Assessment &amp; Grading — 동료 평가·자기 평가·AI 평가 분리</div>
+  <div class="fm-ids">
+    <a href="../04_features/05_assessment_grading.html#F-044">F-044</a>
+    <a href="../04_features/05_assessment_grading.html#F-047">F-047</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Governance &amp; Safety — 역할·권한·감사·집단 거버넌스</div>
+  <div class="fm-ids">
+    <a href="../04_features/08_governance_safety.html#F-071">F-071</a>
+    <a href="../04_features/08_governance_safety.html#F-075">F-075</a>
+    <a href="../04_features/08_governance_safety.html#F-077">F-077</a>
+    <a href="../04_features/08_governance_safety.html#F-078">F-078</a>
+    <a href="../04_features/08_governance_safety.html#F-080">F-080</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Interop &amp; Standards — 가르침 행위의 학습이력 자산화</div>
+  <div class="fm-ids">
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+    <a href="../04_features/09_interop_standards.html#F-085">F-085</a>
+    <a href="../04_features/09_interop_standards.html#F-088">F-088</a>
+  </div>
+</div>
+
+<h2>UX 패턴 — 4 핵심 화면</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>역할 토글 카드</h4>
+    <p>화면 우상단에 *현재 활성 역할 묶음* 표시. 학생이 동료 평가를 시작하면 *평가자 행위 묶음* 이 켜지고, 끝나면 자동 회수. AI 에이전트도 같은 카드에 *행위자 명찰* 로 표시.</p>
+  </div>
+  <div class="card s2">
+    <h4>가르침 증거 카드</h4>
+    <p>학생이 동료에게 설명한 영상·문서·코드 리뷰가 *가르침 사건(teaching encounter)* 으로 적재. 교수자 측 검증 후 *학습이력(CLR)* 에 *가르침 뱃지* 발급.</p>
+  </div>
+  <div class="card s3">
+    <h4>팀티칭 책임 다이얼</h4>
+    <p>공동 주관 교수단의 *책임 분배* 를 다이얼로 시각화. 강의·평가·자료·답글 4 축의 *책임 가중치* 와 *현재 활성 주체* 가 한눈에. AI가 *불균형 알림* 을 자동 발신.</p>
+  </div>
+  <div class="card">
+    <h4>집단 거버넌스 패널</h4>
+    <p>강좌·학과·기관 정책 *발의·발언·투표* 가 한 화면에. 학생·교수·관리자 발언이 *책임 가중치* 와 *익명/실명* 옵션으로 표시. AI 모더레이터가 *균형·요약·소수의견 보호*.</p>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>본 시스템 도입 후 목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>한 사용자가 동시 보유하는 *능력 묶음(capability bundle) 수* 평균</td><td>1 (단일 persona)</td><td>≥ 3 (강좌·위원회·연구실 등)</td><td></td></tr>
+<tr><td>학생의 *가르침 사건(teaching encounter)* 학습이력 적재 비율</td><td>~ 0% (기록 없음)</td><td>≥ 60% (CLR 뱃지 발급)</td><td></td></tr>
+<tr><td>강좌당 *동료 평가 + 자기 평가 + AI 평가* 3 출처 결합 비율</td><td>~ 10% (대부분 교수 단독)</td><td>≥ 70%</td><td></td></tr>
+<tr><td>팀티칭 강좌의 *공동 주관 교수 수* (책임 분배 기록 포함)</td><td>~ 1.1 (사실상 단독)</td><td>≥ 2.5 (분배 다이얼 운영)</td><td></td></tr>
+<tr><td>관리자 *학습자 행위 묶음* 활성화율 (연 1회 이상)</td><td>~ 5%</td><td>≥ 80% (AI 도구 연수·정책 워크숍)</td><td></td></tr>
+<tr><td>정책 결정 *학습 사건 적재율* (강좌·학과·기관 단위)</td><td>~ 0%</td><td>≥ 90% (감사 로그 1급 객체)</td><td></td></tr>
+<tr><td>AI 에이전트 산출물의 *행위자 명찰(attribution badge) 부착률*</td><td>~ 0%</td><td>100% (모든 산출물)</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S5-01</b> · 다중 능력 묶음(capability bundle) 보유자의 *AI 역량 인증* 달성률</td>
+  <td>~ 20% (단일 페르소나 기준)</td>
+  <td>≥ 85% (전 묶음별 역량 기반 인증)</td>
+  <td>UNESCO AI Competency Framework for Teachers 2024 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-01</b> · 역할 교차 *감사 로그 1급 객체*의 지속 모니터링 이행률</td>
+  <td>~ 0% (감사 객체 정의 없음)</td>
+  <td>≥ 95% (정기 감사보고서 + SLA)</td>
+  <td>NIST AI RMF 1.0 (2023) (S7)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-02</b> · 가르침·평가 사건의 *학생 데이터 권리* 통제 비율</td>
+  <td>~ 30% (강좌별 정책)</td>
+  <td>100% (동의·철회·재사용·삭제 일관 기록)</td>
+  <td>UNICEF/UNESCO/GPA Data Governance for EdTech 2025 (S1)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>다른 시나리오·설계 원리와의 연결</h2>
+
+<div class="why">
+<p>본 시나리오는 <b>설계 원리 P1 Role-Boundary Fluidity</b> 를 가장 직접 적용한 운영 환경입니다. 동시에 다른 6 시나리오의 *공통 기반* 으로 기능합니다.</p>
+<ul>
+  <li><b>시나리오 1 (공유대학)</b> — 대학 간 *공동 주관 교수* 가 가능하려면 P1 능력 그래프가 *기관 경계를 넘어* 동작해야 함.</li>
+  <li><b>시나리오 2 (사범대 예비교원 실습)</b> — 예비교사가 *학습자·실습 교사* 두 능력을 동시 보유해야 함.</li>
+  <li><b>시나리오 3 (AI 리터러시)</b> — 학생끼리 *동료 가르침* 으로 AI 사용 사례를 공유.</li>
+  <li><b>시나리오 4 (강사법·비정규직 교원)</b> — 여러 강좌·여러 기관에 *복수 능력 묶음* 으로 등장.</li>
+  <li><b>시나리오 5 (고교학점제)</b> — 학생이 다기관 수강 중 일부 강좌에서 *동료 가르침* 으로 학점 보완.</li>
+  <li><b>시나리오 6 (K-MOOC 실습형)</b> — 학습 공동체 단위 *동료 코드 리뷰·자유응답 평가*.</li>
+</ul>
+<p>또한 본 시나리오는 <b>P2 (학습 사건 1급)</b>·<b>P6 (구조에 의한 거버넌스)</b>·<b>P7 (학습자 자산형 학습이력)</b> 의 *결합 동작* 을 시험하는 *integration test scenario* 입니다.</p>
+</div>
+
+<nav class="pagenav">
+  <a href="06_video_to_practice.html" class="pn-prev"><span class="pn-label">← 시나리오 6</span><span class="pn-title">K-MOOC 실습형 전환</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="08_agent_swarm_workspace.html" class="pn-next"><span class="pn-label">시나리오 8 →</span><span class="pn-title">에이전트 군집 작업공간</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v1.3 · 2026-05 · Public Edition</p></div>
+  <div><h5>이 시나리오</h5><p>역할 교차 학습 공동체 — 설계 원리 P1 적용</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a> · <a href="../../docs/specs/design_principles.md">DESIGN_PRINCIPLES</a></p></div>
+</div></footer>
+
+</body>
+</html>

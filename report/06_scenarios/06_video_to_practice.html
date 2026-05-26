@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 6 — 동영상 중심 온라인 학습을 실습 중심으로 강화 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 6 / 7</span>
+    <h1>동영상 중심 온라인 학습을 실습 중심으로 강화</h1>
+    <p class="subtitle">K-MOOC·KOCW·교내 온라인 강좌의 동영상 자원을 AI·데이터 실습으로 전환</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 K-MOOC 고도화</span>
+      <span class="hero-badge">📌 디지털 새싹</span>
+      <span class="hero-badge">📌 SW 중심대학(AI 중심대학)</span>
+      <span class="hero-badge">📌 AI 융합혁신인재양성</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+K-MOOC·KOCW·대학 온라인 강좌의 대부분은 *동영상 시청 + 객관식 퀴즈* 형식에 머물러 있습니다. 이런 형식은 *콘텐츠 전달* 에는 효과적이지만 *실습 역량* 을 길러내지 못합니다. 본 시스템은 동영상 자원을 *해체* 하지 않고 *그 위에 AI·데이터 실습 레이어* 를 추가하여, 같은 동영상이 *시청용* 에서 *실습·협업 학습경험* 으로 전환되도록 합니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *Video-as-Anchor* 패턴을 채택한다. 동영상은 *원본 보존* 상태로 두고, 그 위에 *(a) 시간 구간 단위의 AI 코파일럿 호출 지점*, *(b) 실습 환경(Code Sandbox·MCP Tool) 트리거*, *(c) 자유응답·증거 제출 폼*, *(d) 학습이력 적재(xAPI/Caliper)* 의 4계층 인터랙티브 레이어가 부착된다. 기존 K-MOOC·KOCW 콘텐츠는 *재제작 없이* 본 환경에 *연결* 만으로 실습형으로 변환된다.
+</div>
+
+<h2>핵심 문제</h2>
+<ul>
+  <li><b>형식의 정체</b> — K-MOOC·KOCW·교내 강좌가 *동영상 + 퀴즈* 형식에서 진화하지 못함</li>
+  <li><b>실습 환경 부재</b> — 동영상에서 다룬 코드·데이터를 *직접 다뤄볼* 환경이 콘텐츠 안에 없음</li>
+  <li><b>이수 측정의 형식성</b> — *시청 시간·퀴즈 점수* 만으로 학습 측정</li>
+  <li><b>대량 콘텐츠 재제작 부담</b> — 수천 개 K-MOOC 강좌를 모두 실습형으로 재제작하는 것은 비현실적</li>
+</ul>
+
+<h2>AI-Native LMS의 해법 — 동영상 위에 4계층 레이어</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>① AI 코파일럿 앵커</h4>
+    <p>동영상 시간 구간마다 *AI 코파일럿 호출 지점* 자동 부착. 학생이 막힐 때 *대화* 로 진행.</p>
+  </div>
+  <div class="card s2">
+    <h4>② 실습 환경 트리거</h4>
+    <p>동영상에서 다룬 코드·데이터를 *Code Sandbox·MCP Tool* 로 즉시 실행. 별도 설치 없이 브라우저에서.</p>
+  </div>
+  <div class="card s3">
+    <h4>③ 자유응답·증거 제출</h4>
+    <p>퀴즈가 아니라 *학생이 자기 분석·자기 코드* 를 제출. AI 보조 평가 + 동료 평가.</p>
+  </div>
+  <div class="card">
+    <h4>④ 학습이력 적재</h4>
+    <p>모든 행동을 xAPI/Caliper로 적재. *시청만이 아니라 실습·성과* 까지 학습이력에.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>K-MOOC 고도화 추진 계획</i>(2024~ NIPA)·<i>KOCW 통합</i>·<i>국가평생교육진흥원 디지털 평생학습</i>·<i>디지털 새싹</i>(2023~ 과기정통부)·<i>SW 중심대학(AI 중심대학)</i>·<i>AI 융합혁신인재양성(AICE)</i>·<i>SW·AI 융합 교육과정 개편</i>·<i>한국형 디지털 교육혁신</i>. 정부의 평생학습·디지털 인재양성 정책의 *주된 콘텐츠 자원* 인 K-MOOC·KOCW가 *실습 학습경험으로 진화* 하지 못하면 *동영상 시청 → 실습 역량 형성* 의 단절이 지속됩니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">K-MOOC 고도화</span>
+  <span class="policy-chip">KOCW 통합</span>
+  <span class="policy-chip">디지털 새싹</span>
+  <span class="policy-chip">SW 중심대학(AI 중심대학)</span>
+  <span class="policy-chip">AI 융합혁신인재양성(AICE)</span>
+  <span class="policy-chip">국가평생교육진흥원</span>
+  <span class="policy-chip">평생학습계좌제</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">1EdTech Caliper v1.2</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">IEEE/ADL xAPI</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">GenAI 고차사고 메타분석 (PMC 2025)</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Moodle XAI Tutor (Discover AI 2025)</span>
+</div>
+
+<div class="why">
+<p>정부의 디지털 평생학습·AI 인재양성 정책은 *방대한 K-MOOC·KOCW 콘텐츠 자산* 에 의존합니다. 그러나 *동영상 시청* 만으로는 *실습 역량* 이 길러지지 않아 정책 목표가 *형식적 이수* 에 머무릅니다.</p>
+<p>본 시스템은 *수천 개 기존 동영상을 재제작하지 않고* 그 위에 <b>실습·AI 협업·자유응답·학습이력</b> 4계층을 *자동 부착* 하여 *전체 콘텐츠 자산을 실습형* 으로 일거에 전환합니다. 정책 자원의 *형식 한계* 를 *기술 인프라* 로 돌파합니다.</p>
+</div>
+
+<h2>핵심 기능 매핑</h2>
+
+<div class="feat-map">
+  <div class="fm-title">동영상 콘텐츠 위 실습 레이어</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-013">F-013</a>
+    <a href="../04_features/02_content.html#F-016">F-016</a>
+    <a href="../04_features/02_content.html#F-017">F-017</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">AI 코파일럿·자유응답 평가</div>
+  <div class="fm-ids">
+    <a href="../04_features/03_assignment_quiz.html#F-027">F-027</a>
+    <a href="../04_features/05_assessment_grading.html#F-044">F-044</a>
+    <a href="../04_features/05_assessment_grading.html#F-047">F-047</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">학습 분석·재학습 루프</div>
+  <div class="fm-ids">
+    <a href="../04_features/06_analytics_dashboard.html#F-051">F-051</a>
+    <a href="../04_features/06_analytics_dashboard.html#F-053">F-053</a>
+    <a href="../04_features/06_analytics_dashboard.html#F-059">F-059</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">표준 이수·평생학습계좌</div>
+  <div class="fm-ids">
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+    <a href="../04_features/09_interop_standards.html#F-088">F-088</a>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>K-MOOC 강좌당 *실습 비율*</td><td>~ 10% (퀴즈 위주)</td><td>≥ 60% (실습·자유응답)</td><td></td></tr>
+<tr><td>학생 1인당 *동영상 + 실습 동시 운영* 시간 비율</td><td>~ 5%</td><td>≥ 40%</td><td></td></tr>
+<tr><td>실습 수행 *학습이력 인증* 발급 비율</td><td>~ 5% (수강증)</td><td>≥ 70% (CLR/뱃지)</td><td></td></tr>
+<tr><td>K-MOOC 평균 이수율 (실습 도입 후)</td><td>~ 10%</td><td>≥ 35%</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S4-01</b> · K-MOOC 실습 도입 강좌의 *교육효과 검증 강도*</td>
+  <td>전후 수강자 만족도 수준</td>
+  <td>비교집단 + 사전등록 평가계획 100% (효과크기·신뢰구간 보고)</td>
+  <td>Meta-Analysis on GenAI & Higher-Order Thinking (PMC 2025) (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S4-03</b> · 실습 제출-피드백 지연시간 + 재제출률</td>
+  <td>~ 7일 지연, 재제출 ~ 5%</td>
+  <td>≤ 24시간 지연 + 재제출 ≥ 35%</td>
+  <td>TEACH-AI Framework arXiv 2025 (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S5-03</b> · K-MOOC 강좌 루브릭에 *AI 리터러시·책임사용* 포함률</td>
+  <td>~ 5%</td>
+  <td>≥ 80% (전 신규 강좌)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5 / K-MOOC)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pagenav">
+  <a href="05_high_school_credit.html" class="pn-prev"><span class="pn-label">← 시나리오 5</span><span class="pn-title">고교학점제</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="07_role_fluidity.html" class="pn-next"><span class="pn-label">시나리오 7 →</span><span class="pn-title">역할 교차 학습 공동체</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v0.3 · 2026-05</p></div>
+  <div><h5>이 시나리오</h5><p>K-MOOC 실습형 전환</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a></p></div>
+</div></footer>
+
+</body>
+</html>

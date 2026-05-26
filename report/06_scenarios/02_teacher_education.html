@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 2 — 사범대학·교육대학 예비교원 실습 환경 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 2 / 6</span>
+    <h1>사범대학·교육대학 예비교원 실습 환경</h1>
+    <p class="subtitle">디지털 학습환경·AI 활용 학습경험 설계·우수 사례 공유를 실습하는 교원양성 실습실</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 인공지능 디지털 교과서 운영 교원 연수</span>
+      <span class="hero-badge">📌 디지털 기반 교육혁신 방안</span>
+      <span class="hero-badge">📌 교원양성체제 발전방안</span>
+      <span class="hero-badge">📌 신규교원 디지털 역량 기준</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+사범대학·교육대학의 예비교원들은 졸업 후 학교 현장에서 *인공지능 디지털 교과서(예: 중학생에게 제공할 인공지능이 연결된 과학실험 프로젝트)·AI 도구·디지털 학습환경*을 운영해야 합니다. 그런데 양성 과정에서는 이런 환경을 *실제로 다뤄볼 기회*가 제한적입니다. AI-Native LMS는 예비교원이 *학습경험을 직접 설계·운영·평가하고 동료의 우수 사례를 공유*하는 *실습실*로 기능합니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *Agent Authoring Workbench* 의 교육 특화 버전을 제공한다. 예비교원은 (a) AI 에이전트를 직접 빌드하고, (b) 합성 학생과 시뮬레이션 수업을 운영하고, (c) 동료 예비교원·지도교수가 평가하고, (d) 우수 학습경험을 *공유 마켓플레이스* 에 등록한다. 모든 활동은 *학습이력(W3C VC)* 으로 기록되어 임용·실습 평가에 활용 가능.
+</div>
+
+<h2>핵심 문제</h2>
+<ul>
+  <li><b>현장-양성 격차</b> — 학교 현장에는 인공지능 디지털 교과서(예: 중학생용 인공지능 연결 과학실험 프로젝트)와 AI 도구가 빠르게 도입되는데 양성 과정의 실습 환경이 따라가지 못함</li>
+  <li><b>실습 환경 부재</b> — 예비교원이 *진짜 AI 학습환경* 을 만들어 보고 실패해 볼 *안전한 실습실* 이 거의 없음</li>
+  <li><b>설계 역량의 추상성</b> — 학습경험 설계를 *글로 배우지만 만들어 본 경험은 적음*</li>
+  <li><b>우수 사례 공유 부재</b> — 한 예비교원의 실습 결과가 다른 예비교원에게 전수되지 않음</li>
+</ul>
+
+<h2>AI-Native LMS의 해법 — 4단계 실습 사이클</h2>
+
+<div class="grid grid-3">
+  <div class="card s1">
+    <h4>① 빌드 (Build)</h4>
+    <p>예비교원이 *Agent Authoring Workbench* 로 자기 수업용 AI 에이전트를 만든다. SKILL.md 한 파일 편집으로 30분 안에 완성.</p>
+  </div>
+  <div class="card s2">
+    <h4>② 시뮬레이션 (Simulate)</h4>
+    <p>합성 학생 페르소나(다양한 학년·이해도·정서)와 *모의 수업* 을 운영. 실수해도 안전한 환경.</p>
+  </div>
+  <div class="card s3">
+    <h4>③ 평가 (Review)</h4>
+    <p>동료 예비교원·지도교수가 *교수학적 루브릭* 으로 평가. AITutor-EvalKit 기준 자동 채점 보조.</p>
+  </div>
+  <div class="card">
+    <h4>④ 공유 (Share)</h4>
+    <p>우수 학습경험을 *Skill Library* 에 등록. 다른 예비교원이 Fork 해 자기 맥락에 맞춰 개작.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>인공지능 디지털 교과서(예: 중학생에게 제공할 인공지능이 연결된 과학실험 프로젝트) 도입 교원 연수</i>(2024~2025, 전체 교사 약 40만 명 대상)·<i>디지털 기반 교육혁신 방안</i>(교육부 2023)·<i>교원양성체제 발전방안</i>(2023, 사범대학·교육대학 개편)·<i>2022 개정 교육과정 운영 교원 역량 강화</i>·<i>K-에듀파인 대학 연계</i>. 한국교원교육학회·KICE·KEDI 보고서 다수가 "예비교원의 *실제 디지털 학습환경 운영 경험* 부재"를 지속 지적해 왔습니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">인공지능 디지털 교과서 운영 교원 연수</span>
+  <span class="policy-chip">디지털 기반 교육혁신 방안</span>
+  <span class="policy-chip">교원양성체제 발전방안</span>
+  <span class="policy-chip">2022 개정 교육과정</span>
+  <span class="policy-chip">신규교원 디지털 역량 기준</span>
+  <span class="policy-chip">교원자격검정령 디지털 역량</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD/EC/Code.org AI Literacy Framework 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Teaching the Teachers (arXiv 2025)</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">RAND Teachers GenAI Survey 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD Governing with AI 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">US ED AI &amp; Future of Teaching 2023</span>
+</div>
+
+<div class="why">
+<p>인공지능 디지털 교과서(예: 중학생용 인공지능 연결 과학실험 프로젝트) 도입 정책이 *교사의 운영 역량* 에 의존하는데, 그 역량은 *양성 단계의 실습*에서 길러져야 합니다. 본 시스템은 *사범대학·교육대학의 실습실*로 기능하여 <b>예비교원이 졸업 전에 수십·수백 개의 AI 에이전트를 직접 빌드·운영·개선해 보는 경험</b>을 제공합니다.</p>
+<p>이 실습 누적량 자체가 <b>교원양성 정책의 정량적 성과 지표</b>가 될 수 있고, *인공지능 디지털 교과서(예: 중학교 과학실험 시뮬레이션) 운영 교원 연수*의 *전제 학습환경*으로도 활용됩니다. 정책 성공을 위해 *실습 가능한 환경* 의 보장이 필수입니다.</p>
+</div>
+
+<h2>핵심 기능 매핑</h2>
+
+<div class="feat-map">
+  <div class="fm-title">Agent Authoring·실습 (Stage 1 핵심)</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-014">F-014</a>
+    <a href="../04_features/03_assignment_quiz.html#F-022">F-022</a>
+    <a href="../04_features/03_assignment_quiz.html#F-025">F-025</a>
+    <a href="../04_features/05_assessment_grading.html#F-046">F-046</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">시뮬레이션 (합성 학생·동료평가)</div>
+  <div class="fm-ids">
+    <a href="../04_features/03_assignment_quiz.html#F-028">F-028</a>
+    <a href="../04_features/04_discussion_collab.html#F-035">F-035</a>
+    <a href="../04_features/04_discussion_collab.html#F-039">F-039</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">우수 사례 공유 (Library·Fork)</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-015">F-015</a>
+    <a href="../04_features/02_content.html#F-018">F-018</a>
+    <a href="../04_features/06_analytics_dashboard.html#F-055">F-055</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">학습이력·역량 증빙 (Outcome·CLR)</div>
+  <div class="fm-ids">
+    <a href="../04_features/05_assessment_grading.html#F-049">F-049</a>
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>예비교원 1명당 *직접 빌드한 AI 에이전트* 수 (졸업 전)</td><td>0~1</td><td>≥ 20</td><td></td></tr>
+<tr><td>예비교원 학습경험 *시뮬레이션 운영* 수</td><td>~5 (모의 수업)</td><td>≥ 50</td><td></td></tr>
+<tr><td>우수 사례 *공유 마켓* 등록 누적</td><td>없음</td><td>5,000+ (전국 양성기관 통합)</td><td></td></tr>
+<tr><td>임용 후 인공지능 디지털 교과서 운영 자기효능감 (자기보고)</td><td>~ 45%</td><td>≥ 80%</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S5-01</b> · 예비교원 AI 역량 인증 달성률 (졸업 시점)</td>
+  <td>~ 15% (선택 과목)</td>
+  <td>≥ 90% (필수 인증 + 수업설계 산출물)</td>
+  <td>UNESCO AI Competency Framework for Teachers 2024 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S4-02</b> · 임용 후 1년차 교사 *반복 업무 시간 감소율*</td>
+  <td>baseline 수업 외 행정 12~15시간/주</td>
+  <td>≥ 30% 감소 + 피드백·개별지원 시간 동시 증가</td>
+  <td>Tutor CoPilot — EdWorkingPapers 2025 (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S3-01</b> · 예비교원이 빌드한 에이전트의 *제품 안전기준 통과율*</td>
+  <td>n/a (게이트 없음)</td>
+  <td>≥ 95% (연령적합성·환각 차단·출처 표시)</td>
+  <td>UK DfE Generative AI Product Safety Standards 2025 (S3)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pagenav">
+  <a href="01_shared_university.html" class="pn-prev"><span class="pn-label">← 시나리오 1</span><span class="pn-title">공유대학 LMS</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="03_ai_literacy.html" class="pn-next"><span class="pn-label">시나리오 3 →</span><span class="pn-title">AI 리터러시 강화</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v1.3 · 2026-05 · Public Edition</p></div>
+  <div><h5>이 시나리오</h5><p>사범대·교육대 실습 환경 · 인공지능 디지털 교과서(예: 중학생용 인공지능 연결 과학실험 프로젝트) 연계</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a> · <a href="../05_demo_embedded.html">데모</a></p></div>
+</div></footer>
+
+</body>
+</html>

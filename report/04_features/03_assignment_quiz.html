@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 · Assignment & Quiz — AI-Native LMS 100 기능</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#sitemap">사이트맵</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell">
+    <h1>03 · Assignment & Quiz</h1>
+    <p class="subtitle">과제·퀴즈 9개 기능의 AI-Native UX 흐름 — User → Agent → L7 Gate → Generative UX → Ledger</p>
+    <div class="hero-meta">
+      <span class="hero-badge">9 features (F-022 ~ F-030)</span>
+      <span class="hero-badge">학습자-과제-에이전트 상호작용</span>
+      <span class="hero-badge">v0.3 · 2026-05</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section>
+    <span class="sec-tag">Category Brief</span>
+    <h2>이 카테고리가 다루는 것</h2>
+    <p>학생이 과제를 제출하고 퀴즈에 응시하는 모든 흐름을 AI-Native 관점에서 재설계한다. 핵심은 <b>답안 분석·힌트 생성·유사도 검사·적응형 출제</b>를 수행하는 에이전트, 그리고 그 결과가 학습자 권리를 침해하지 않도록 검증하는 <b>L7 Gate</b>(권한·접근성·학문적 정직성), 마지막으로 사람이 검토·수정할 수 있도록 결과를 그리는 <b>Generative UX</b>다. 모든 행위는 <b>Ledger</b>에 누적되어 채점 근거·이의신청·감사에 사용된다.</p>
+  </section>
+
+  <section>
+
+    <!-- F-022 -->
+    <article class="feat" id="F-022">
+      <div class="feat-head">
+        <span class="feat-id">F-022</span>
+        <span class="feat-name">기한 연장·예외(Override) 처리</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">특정 학생·분반·그룹에 한해 과제·퀴즈의 기한·시도 횟수·시간을 개별 조정하는 기능.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-022 UX flow">
+          <defs>
+            <marker id="a022" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <!-- stage boxes -->
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <!-- arrows -->
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a022)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a022)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a022)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a022)"/>
+          <!-- labels -->
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <!-- content -->
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 사정 신호</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">(접근성/지각)</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">예외 자동 제안</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">LMS 로그 분석</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">권한·정책 검증</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">RBAC + 접근성</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">Override 패널</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">교수 1-클릭 승인</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">사유·승인자</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">감사 기록</text>
+          <!-- bottom caption -->
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">학습자 상황 신호 → 에이전트 자동 제안 → 권한 검증 → 교수 승인 → 감사 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">학생마다 사정이 다릅니다. 시험 일정을 놓쳤거나, 장애 학생이라 시간이 더 필요할 수 있습니다. AI 에이전트가 학생의 출석·접근성 정보를 보고 "이 학생은 48시간 연장이 필요해 보입니다"라고 먼저 제안하면, 교수님은 클릭 한 번으로 승인합니다. 누가 언제 왜 연장을 받았는지는 자동으로 기록됩니다.</div>
+
+      <div class="tech">에이전트: Override Recommender Agent (학습자 컨텍스트 신호 수집). 도구: <code>assignment_overrides</code> API · <code>new_quizzes_accommodations</code> · <code>blackout_dates</code>. 표준: WCAG 2.1 AA 접근성 메타데이터, 1EdTech Caliper 이벤트로 사유·승인 로그.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Override Recommender</span>
+        <span><b>주요 표준</b> Caliper · WCAG 2.1 AA</span>
+        <span><b>출처</b> Canvas assignment_override · quiz_extensions API</span>
+      </div>
+    </article>
+
+    <!-- F-023 -->
+    <article class="feat" id="F-023">
+      <div class="feat-head">
+        <span class="feat-id">F-023</span>
+        <span class="feat-name">퀴즈 및 문항 은행</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">객관식·주관식·매칭 등 다양한 문항을 출제·관리하고 응시·자동채점·재시도를 지원하는 기능.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-023 UX flow">
+          <defs>
+            <marker id="a023" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a023)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a023)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a023)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a023)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수: 출제 의도</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">학습목표 + 난이도</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">문항 자동 생성</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">+ 적응형 출제</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">변별도 캘리브</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">표절·편향 검사</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">문항 프리뷰</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">교수 검수 UI</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">Item Bank</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 응시 통계</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">학습목표 입력 → AI 문항 생성·캘리브레이션 → 교수 검수 → 은행 적재</text>
+        </svg>
+      </div>
+
+      <div class="plain">매번 시험 문제를 새로 만들기는 힘듭니다. AI가 학습 목표와 난이도만 알려주면 문항을 자동으로 만들고, 너무 쉬운지·어려운지도 미리 계산합니다. 교수님은 만들어진 문제를 보고 수정·승인만 하면 되고, 좋은 문제는 '문항 은행'에 저장돼 다음 학기에도 재사용됩니다.</div>
+
+      <div class="tech">에이전트: Item Generation Agent + Difficulty Calibrator. 도구: <code>quiz_questions</code> · <code>new_quizzes</code> · <code>assessment_question_banks</code> · QTI 2.1 변환. 표준: IMS QTI 2.1, 변별도(IRT) 메타 임베딩.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Item Generator · Calibrator</span>
+        <span><b>주요 표준</b> IMS QTI 2.1</span>
+        <span><b>출처</b> Canvas quizzes/new_quizzes API</span>
+      </div>
+    </article>
+
+    <!-- F-024 -->
+    <article class="feat" id="F-024">
+      <div class="feat-head">
+        <span class="feat-id">F-024</span>
+        <span class="feat-name">과제(Assignment) 생성 및 제출</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">텍스트·파일·미디어·URL·외부 도구 등 다양한 유형의 과제를 발행하고 학생이 제출·재제출·코멘트하는 기능.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-024 UX flow">
+          <defs>
+            <marker id="a024" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a024)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a024)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a024)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a024)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 제출</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">텍스트/파일/URL</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">답안 분석</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">자연어 명세 매칭</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">제출 정책 검증</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">기한·재제출·그룹</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">제출 확인 카드</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">개선 힌트 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">Submission</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 자동 채점 큐</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">학생 제출 → AI 답안 분석 → 정책 검증 → 즉시 힌트 → 채점 큐 적재</text>
+        </svg>
+      </div>
+
+      <div class="plain">학생이 과제를 제출하면 AI가 답안을 빠르게 살펴서 "이 부분이 빠진 것 같아요"처럼 즉각적인 힌트를 줍니다. 기한이 지났는지, 그룹 과제 규칙을 지켰는지도 자동으로 확인합니다. 학생은 제출 직후 어떤 부분을 보완해야 할지 알 수 있고, 교수는 깔끔하게 정리된 제출물을 받게 됩니다.</div>
+
+      <div class="tech">에이전트: Submission Analyzer + Hint Generator. 도구: <code>assignments</code> · <code>submissions</code> · <code>submission_comments</code> API, 자연어 명세 파서. 표준: Caliper Assessment Profile, LTI Advantage AGS 1.0.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Submission Analyzer · Hint Gen</span>
+        <span><b>주요 표준</b> LTI AGS 1.0 · Caliper</span>
+        <span><b>출처</b> Canvas assignment/submission API + Guides</span>
+      </div>
+    </article>
+
+    <!-- F-025 -->
+    <article class="feat" id="F-025">
+      <div class="feat-head">
+        <span class="feat-id">F-025</span>
+        <span class="feat-name">Quizzes / New Quizzes 출제</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">객관식·서술형·매칭·핫스팟·시뮬레이션 등 다양한 문항 유형을 시간제한·셔플·재시도로 운영.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-025 UX flow">
+          <defs>
+            <marker id="a025" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a025)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a025)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a025)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a025)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 응시</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">시간 제한 + 셔플</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">난이도 동적 조정</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">약점 기반 차기 문항</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">응시 무결성</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">시간·시도 검증</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">적응형 응시 화면</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">정답 표시 정책 적용</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">응시 로그</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">난이도 궤적</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">학생 응시 → AI 약점 기반 차기 문항 선택 → 무결성 검증 → 응시 → 궤적 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">예전 퀴즈는 모두에게 똑같은 문제를 똑같은 순서로 줬습니다. AI-Native 퀴즈는 학생이 한 문제 틀리면 약점에 맞춘 다음 문제를 자동으로 골라줍니다. 학생마다 다른 시험지를 풀게 되고, 결과는 그저 점수가 아니라 "어떤 개념을 약하게 알고 있는지"의 지도가 됩니다.</div>
+
+      <div class="tech">에이전트: Adaptive Quiz Engine (베이지안 학습자 모델). 도구: <code>new_quizzes</code> · <code>new_quiz_items</code> · <code>quiz_statistics</code>. 표준: IMS QTI 3.0, IRT 기반 항목 반응 이론, Caliper Assessment.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Adaptive Quiz Engine</span>
+        <span><b>주요 표준</b> IMS QTI 3.0 · IRT</span>
+        <span><b>출처</b> Canvas Instructor Guide — New Quizzes</span>
+      </div>
+    </article>
+
+    <!-- F-026 -->
+    <article class="feat" id="F-026">
+      <div class="feat-head">
+        <span class="feat-id">F-026</span>
+        <span class="feat-name">다중 유형 평가 문항 뱅크</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">객관식·단답·서술·코드·수식·드래그앤드롭 등 다양한 유형 문항을 카테고리·난이도별로 저장·재사용.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-026 UX flow">
+          <defs>
+            <marker id="a026" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a026)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a026)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a026)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a026)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수: 의미 검색</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">"이차방정식 응용"</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">임베딩 매칭</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">유사도 + 난이도</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">라이선스 검증</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">QTI 호환 체크</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">추천 문항 카드</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">정답률·변별도 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">은행 메타데이터</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 사용 이력</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">의미 검색 → 임베딩 매칭 → 라이선스/QTI 검증 → 추천 카드 → 사용 이력 누적</text>
+        </svg>
+      </div>
+
+      <div class="plain">문항이 수천 개 쌓이면 원하는 걸 찾기 어렵습니다. AI는 문항의 '뜻'을 이해해서 "이차방정식 응용 문제" 같은 말로 검색해도 가장 비슷한 문항을 찾아줍니다. 추천된 문항은 과거 정답률과 함께 표시되니, 교수는 너무 쉬운/어려운 문항을 피할 수 있습니다.</div>
+
+      <div class="tech">에이전트: Semantic Item Retriever + Calibration Auditor. 도구: 벡터 임베딩 DB · <code>assessment_question_banks</code> · QTI 변환 라이브러리. 표준: IMS QTI 2.1/3.0, Caliper Assessment Profile.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Semantic Retriever · Calibration Auditor</span>
+        <span><b>주요 표준</b> IMS QTI · Caliper</span>
+        <span><b>출처</b> PMC LMS Framework · Assessment Systems</span>
+      </div>
+    </article>
+
+    <!-- F-027 -->
+    <article class="feat" id="F-027">
+      <div class="feat-head">
+        <span class="feat-id">F-027</span>
+        <span class="feat-name">원격 감독(Proctoring) 통합</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">락다운 브라우저·카메라·신원확인을 결합한 원격 시험감독 도구를 LMS 시험에 결합.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-027 UX flow">
+          <defs>
+            <marker id="a027" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a027)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a027)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a027)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a027)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생: 신원 확인</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">카메라 + 환경 잠금</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">이상행동 탐지</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">+ 신뢰도 점수</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">프라이버시·이의</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">FERPA + 인간 결정</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">플래그 + 영상 증거</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">이의신청 패널</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">감독 로그</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">법적 증빙</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">신원 확인 → AI 이상행동 탐지 → 프라이버시 게이트 → 인간 검토 → 감독 로그</text>
+        </svg>
+      </div>
+
+      <div class="plain">원격 시험에서 누가 부정행위를 했는지 가려내야 하지만, AI가 잘못 판단하면 학생에게 큰 피해가 갑니다. AI는 의심스러운 장면만 골라 "이 부분을 한번 봐주세요"라고 알리고, 최종 판단은 반드시 사람이 합니다. 학생은 언제든 이의신청을 할 수 있습니다.</div>
+
+      <div class="tech">에이전트: Behavior Anomaly Detector (false-positive 통제). 도구: LTI 1.3 외부 감독 도구(Respondus·Honorlock) · WebRTC 영상 캡처. 표준: LTI Advantage Deep Linking 2.0, FERPA/GDPR 데이터 보존 정책.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Behavior Anomaly Detector</span>
+        <span><b>주요 표준</b> LTI 1.3 · FERPA</span>
+        <span><b>출처</b> Adapt IT Assessment Excellence 2024</span>
+      </div>
+    </article>
+
+    <!-- F-028 -->
+    <article class="feat" id="F-028">
+      <div class="feat-head">
+        <span class="feat-id">F-028</span>
+        <span class="feat-name">코스 페이싱(Course Pacing) 학습 일정 자동화</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">학생 등록일 기준으로 모듈·과제 마감일을 자동 분배해 개인별 학습 페이스를 부여.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-028 UX flow">
+          <defs>
+            <marker id="a028" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a028)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a028)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a028)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a028)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 등록</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 학습 가용시간</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">적응형 페이스</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">수행 데이터 실시간</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">학사일정 충돌</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">휴일/시험 회피</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">개인 학습 캘린더</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">학생 오버라이드 가능</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">페이스 변경 로그</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">자동/수동 구분</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">등록 → AI 페이스 자동 분배 → 일정 충돌 회피 → 개인 캘린더 → 변경 이력</text>
+        </svg>
+      </div>
+
+      <div class="plain">학생마다 등록 시점이 다르거나, 어떤 학생은 빠르게 다른 학생은 천천히 배워야 합니다. AI가 학생의 학습 속도를 실시간으로 보고 마감일을 자동으로 다시 짜줍니다. 마치 개인 트레이너처럼, 학생의 페이스에 맞춰 일정을 조정합니다.</div>
+
+      <div class="tech">에이전트: Adaptive Pacing Agent (학습자 수행 회귀 모델). 도구: <code>course_pacing</code> · <code>blackout_dates</code> · 학생 활동 로그. 표준: IMS Caliper 1.2 학습 이벤트, iCal 캘린더 출력.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Adaptive Pacing Agent</span>
+        <span><b>주요 표준</b> IMS Caliper · iCal</span>
+        <span><b>출처</b> Canvas Instructor Guide — Course Pacing</span>
+      </div>
+    </article>
+
+    <!-- F-029 -->
+    <article class="feat" id="F-029">
+      <div class="feat-head">
+        <span class="feat-id">F-029</span>
+        <span class="feat-name">동료평가(Peer Review)</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">학생들이 서로의 제출물을 익명/실명으로 평가하고 피드백을 남기는 기능.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-029 UX flow">
+          <defs>
+            <marker id="a029" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a029)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a029)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a029)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a029)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 리뷰 작성</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">동료 제출물</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">매칭 + 리뷰 코칭</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">AI 1차 리뷰 초안</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">익명성·품질</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">표절/공격성 필터</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">루브릭 리뷰 폼</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">상호 피드백 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">리뷰 메타</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">기여도/품질 점수</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">매칭 → AI 리뷰 코칭 → 익명성·품질 검증 → 루브릭 폼 → 기여도 누적</text>
+        </svg>
+      </div>
+
+      <div class="plain">친구의 과제를 평가하는 건 어렵습니다. AI가 먼저 "이 부분이 좋습니다"처럼 1차 리뷰를 보여주면, 학생은 이를 참고해 자기 의견을 더합니다. 또 AI는 학생이 너무 짧게 쓰거나 공격적인 표현을 쓰면 부드럽게 코칭해 줍니다. 결과적으로 학생은 좋은 피드백을 주는 법도 배웁니다.</div>
+
+      <div class="tech">에이전트: Peer Matcher + Review Quality Coach. 도구: <code>peer_reviews</code> · <code>moderated_grading</code> · <code>assessment_request</code>. 표준: IMS Caliper Annotation Profile, 익명성 토큰화.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Peer Matcher · Review Coach</span>
+        <span><b>주요 표준</b> IMS Caliper · 익명화 정책</span>
+        <span><b>출처</b> Canvas peer_reviews API</span>
+      </div>
+    </article>
+
+    <!-- F-030 -->
+    <article class="feat" id="F-030">
+      <div class="feat-head">
+        <span class="feat-id">F-030</span>
+        <span class="feat-name">문제은행(Item Banks / Question Banks)</span>
+        <span class="feat-cat">Assignment & Quiz</span>
+      </div>
+      <p class="feat-desc">재사용 가능한 문항을 카테고리·태그·아웃컴별로 저장·공유·랜덤 추출하는 풀.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-030 UX flow">
+          <defs>
+            <marker id="a030" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a030)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a030)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a030)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a030)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수: 학습목표</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">아웃컴 태그 선택</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">의미 기반 추천</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">임베딩 + 유사도</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">공유 권한·중복</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">은행 라이선스</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">랜덤 출제 그룹</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">미리보기 + 차감</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">출제 이력</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 정답률 갱신</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">학습목표 → 의미 기반 추천 → 권한·중복 검증 → 랜덤 출제 → 정답률 누적</text>
+        </svg>
+      </div>
+
+      <div class="plain">문제은행에는 수년간 모인 수천 개 문항이 있습니다. AI는 단순히 키워드만 보지 않고, 문항이 다루는 '개념'을 이해해서 비슷한 문항을 그룹화합니다. 교수님이 "오늘은 응용 문제만 출제"라고 하면 의미를 알아듣고 무작위 출제 풀을 자동으로 만듭니다.</div>
+
+      <div class="tech">에이전트: Semantic Bank Curator (문항 임베딩 인덱서). 도구: 벡터 DB · <code>assessment_question_banks</code> · Outcome 매핑. 표준: IMS QTI 메타데이터, 1EdTech Outcome 2.1.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>AI Data Lab</code> · <code>Assessment & Evidence Store</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Semantic Bank Curator</span>
+        <span><b>주요 표준</b> IMS QTI · Outcome 2.1</span>
+        <span><b>출처</b> Canvas Admin Guide — Item Banks</span>
+      </div>
+    </article>
+
+  </section>
+
+
+<nav class="pagenav">
+  <a href="02_content.html" class="pn-prev"><span class="pn-label">← 이전 카테고리</span><span class="pn-title">Content (F-011~021)</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="04_discussion_collab.html" class="pn-next"><span class="pn-label">다음 카테고리 →</span><span class="pn-title">Discussion & Collab. (F-031~040)</span></a>
+</nav>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>AI-Native LMS · 100 Features</h5>
+      <p>03 Assignment & Quiz · 9 features (F-022 ~ F-030)</p>
+    </div>
+    <div>
+      <h5>Navigate</h5>
+      <p><a href="02_content.html">← 02 Content</a> · <a href="04_discussion_collab.html">04 Discussion & Collaboration →</a></p>
+    </div>
+    <div>
+      <h5>Build</h5>
+      <p>v0.3 · 2026-05 · Phase B-1 Agent</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

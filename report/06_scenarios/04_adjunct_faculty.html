@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 4 — 비정규직 교원의 자기 자원 관리 환경 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 4 / 6</span>
+    <h1>비정규직 교원의 자기 자원 관리 환경</h1>
+    <p class="subtitle">강사·시간강사·박사후·산학협력교수가 자기 학습자원을 자기 소유로 관리하는 교수학습지원환경</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 강사법 (고등교육법)</span>
+      <span class="hero-badge">📌 학문후속세대 지원</span>
+      <span class="hero-badge">📌 강사 처우 개선</span>
+      <span class="hero-badge">📌 박사후 연구원 지원</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+대학의 정규직 교원은 자기 대학의 레거시 LMS에 학습자원을 관리합니다. 그러나 *비정규직 교원* — 시간강사·겸임교원·박사후 연구원·산학협력교수 — 은 *여러 대학을 옮겨다니거나 단기간 머무는* 경우가 많아, 자기 자원을 *한 대학 시스템에 묶어두기 어렵습니다*. 본 시스템은 그들이 *자기 자원을 자기 소유로* 관리하고, 필요할 때 *어느 대학 LMS와도 연결*할 수 있는 교수학습지원환경을 제공합니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *Personal Workspace* + *Portable Resource Bundle* 모델을 제공한다. 비정규직 교원은 자기 강의자료·과제·루브릭·AI 에이전트·학생 피드백 패턴을 *자기 워크스페이스* 에 보관하고, 필요 시 *LTI 1.3 Tool* 또는 *Common Cartridge / CASE / CLR* 패키지로 export 하여 다른 대학 LMS에 연결한다. 학생 학습이력은 *대학에 귀속* 되지만 자원은 *교원 자산*.
+</div>
+
+<h2>핵심 문제</h2>
+<ul>
+  <li><b>자원 소유의 비대칭성</b> — 정규직은 대학 LMS에 자원 누적, 비정규직은 학기 종료 시 자원이 *대학에 묶이거나 사라짐*</li>
+  <li><b>다대학 이동의 비효율</b> — 한 강사가 3~5개 대학을 운영할 때 *대학마다 자료 재업로드*</li>
+  <li><b>전문성 축적 단절</b> — 강사가 만든 우수 자료가 학기 종료 후 *접근 권한 상실*</li>
+  <li><b>경력·증빙의 단편화</b> — 어느 대학에서 무엇을 가르쳤는지 증빙을 *대학별로* 받아야 함</li>
+</ul>
+
+<h2>AI-Native LMS의 해법</h2>
+
+<div class="grid grid-3">
+  <div class="card s1">
+    <h4>Personal Workspace</h4>
+    <p>비정규직 교원이 *개인 계정* 으로 가입. 자기 강의자료·과제·AI 에이전트·루브릭·피드백 패턴을 영구 보관. 학기·대학·강좌가 종료되어도 자원은 본인 소유.</p>
+  </div>
+  <div class="card s2">
+    <h4>Portable Resource Bundle</h4>
+    <p>한 강의를 *번들* 로 패키지화 — Common Cartridge·CASE·CLR 표준. 어느 대학 LMS와도 *LTI 1.3 Tool* 로 연결 가능. 학교가 바뀌어도 자원 재사용 0 비용.</p>
+  </div>
+  <div class="card s3">
+    <h4>경력 자산화 (CLR)</h4>
+    <p>가르친 강좌·운영한 AI 에이전트·학생 평가 결과를 *교원 학습이력 카드(W3C VC)* 로 발급. 다른 대학 채용·재계약 시 *증빙*.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>고등교육법 개정 강사법 (2019 시행)</i>·<i>강사 처우 개선 종합대책</i>·<i>학문후속세대 지원(BK21·박사후 연구원)</i>·<i>대학혁신지원사업 강사 활용 가이드</i>·<i>비정규직 교원 사회보장 강화</i>·<i>국립대학 강사 처우 가이드라인</i>. 강사법 도입 이후 비정규직 교원의 *처우는 개선*되었으나 *자기 자원 관리·경력 증빙 환경* 은 여전히 미비합니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">강사법(고등교육법)</span>
+  <span class="policy-chip">강사 처우 개선 종합대책</span>
+  <span class="policy-chip">학문후속세대 지원</span>
+  <span class="policy-chip">BK21 · 박사후 연구원</span>
+  <span class="policy-chip">대학혁신지원사업 강사 활용</span>
+  <span class="policy-chip">국립대학 강사 가이드라인</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Europass ELM v3.3</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">European Digital Credentials</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">1EdTech Edu-API</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD Governing with AI 2025</span>
+</div>
+
+<div class="why">
+<p>강사법은 비정규직 교원의 *고용 안정* 을 제도화했지만, *교수학습 자원 관리·경력 축적* 의 기술적 인프라는 공백입니다. 우수한 강의를 만들어도 *학기·대학을 옮길 때마다 자원이 사라지면* 교원의 전문성이 누적되지 않습니다.</p>
+<p>본 시스템은 <b>비정규직 교원이 자기 자원을 자기 소유로 평생 보관·이식·증빙하는 인프라</b> 를 제공하여 강사법의 *실효성을 자원·경력 차원* 에서 보장합니다. 정책의 *기술적 미완 영역* 을 채웁니다.</p>
+</div>
+
+<h2>핵심 기능 매핑</h2>
+
+<div class="feat-map">
+  <div class="fm-title">Personal Workspace · 자기 자원 관리</div>
+  <div class="fm-ids">
+    <a href="../04_features/01_identity_org.html#F-002">F-002</a>
+    <a href="../04_features/01_identity_org.html#F-010">F-010</a>
+    <a href="../04_features/02_content.html#F-018">F-018</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Portable Resource (Common Cartridge·LTI)</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-019">F-019</a>
+    <a href="../04_features/09_interop_standards.html#F-081">F-081</a>
+    <a href="../04_features/09_interop_standards.html#F-083">F-083</a>
+    <a href="../04_features/09_interop_standards.html#F-089">F-089</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">경력·역량 증빙 (CLR·VC)</div>
+  <div class="fm-ids">
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+    <a href="../04_features/05_assessment_grading.html#F-049">F-049</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">다대학 운영 지원</div>
+  <div class="fm-ids">
+    <a href="../04_features/10_admin_operations.html#F-091">F-091</a>
+    <a href="../04_features/10_admin_operations.html#F-100">F-100</a>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>학기 종료 후 자기 자원 보유율</td><td>~ 10% (USB·개인 클라우드)</td><td>100% (Personal Workspace)</td><td></td></tr>
+<tr><td>다대학 운영 시 자원 재사용 시간 (강의당)</td><td>5~10시간</td><td>≤ 30분 (LTI·Bundle)</td><td></td></tr>
+<tr><td>강의 경력 *통합 증빙* 발급 비율</td><td>거의 없음</td><td>≥ 80% (CLR·VC)</td><td></td></tr>
+<tr><td>강사 *전문성 누적* 만족도 (자기보고)</td><td>~ 30%</td><td>≥ 75%</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S3-02</b> · 강사 자원의 *데이터 이동성·종료권* 보장 비율</td>
+  <td>~ 10% (개인 클라우드 의존)</td>
+  <td>100% (계약·API export 테스트 통과)</td>
+  <td>U.S. OMB M-25-22 (2025) · SETDA 2025 (S3 / 강사법)</td>
+</tr>
+<tr>
+  <td><b>KPI-S2-03</b> · 강사 1인의 다대학 운영 시 *프라이버시-상호운용 균형 점수*</td>
+  <td>대학별 별도 계약·점수 불통</td>
+  <td>≥ 80점 (영향평가·공유협약 통합)</td>
+  <td>1EdTech/LAB-C Six Steps for Learning Analytics 2025 (S2)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-03</b> · 강사 자원·에이전트의 *공급자 투명성 자료* 제출률</td>
+  <td>~ 0%</td>
+  <td>≥ 90% (모델카드·하청목록·사고보고)</td>
+  <td>WCET/WICHE AI Education Policy & Practice Ecosystem 2025 (S7)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pagenav">
+  <a href="03_ai_literacy.html" class="pn-prev"><span class="pn-label">← 시나리오 3</span><span class="pn-title">AI 리터러시</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="05_high_school_credit.html" class="pn-next"><span class="pn-label">시나리오 5 →</span><span class="pn-title">고교학점제</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v0.3 · 2026-05</p></div>
+  <div><h5>이 시나리오</h5><p>비정규직 교원 자원 관리</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a></p></div>
+</div></footer>
+
+</body>
+</html>

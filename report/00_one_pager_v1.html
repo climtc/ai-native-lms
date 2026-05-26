@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI-Native LMS · One-Pager v1.0 · 2026-05-25</title>
+<meta name="description" content="AI-Native LMS 연구 프리프린트의 1페이지 요약 (v1.0). 7 가설 · 8 시나리오 · 7-Layer · 100 기능 · 3 Stage 로드맵.">
+<style>
+  @page { size: A4 portrait; margin: 10mm; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color: #1A1F36;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body { padding: 12mm; font-size: 9.5pt; line-height: 1.35; }
+  .sheet { max-width: 190mm; margin: 0 auto; }
+
+  header.hero {
+    border-top: 4px solid #1E2761;
+    border-bottom: 1px solid #D5D9E2;
+    padding: 8px 0 10px;
+    margin-bottom: 10px;
+  }
+  .vbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .vbar .tag {
+    font-size: 8pt;
+    letter-spacing: 0.05em;
+    color: #5A6478;
+    text-transform: uppercase;
+  }
+  .vbar .ver {
+    font-size: 8pt;
+    color: #6D2E46;
+    font-weight: 700;
+  }
+  h1 {
+    font-size: 16pt;
+    margin: 0 0 2px;
+    color: #1E2761;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-size: 10pt;
+    color: #3A4256;
+    margin: 0;
+  }
+  .meta-row {
+    margin-top: 6px;
+    font-size: 8.5pt;
+    color: #5A6478;
+  }
+  .meta-row b { color: #1A1F36; }
+
+  section { margin-bottom: 9px; }
+  h2 {
+    font-size: 10.5pt;
+    color: #1E2761;
+    margin: 0 0 4px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #D5D9E2;
+  }
+  .vision {
+    background: #F4F6FA;
+    border-left: 3px solid #1E2761;
+    padding: 6px 10px;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .vision b { color: #6D2E46; }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .threecol {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  ul.row {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.row li {
+    padding: 2px 0;
+    border-bottom: 1px dotted #E4E7EE;
+    font-size: 9pt;
+  }
+  ul.row li:last-child { border-bottom: 0; }
+  ul.row li .id {
+    display: inline-block;
+    min-width: 28px;
+    font-weight: 700;
+    color: #065A82;
+  }
+  ul.row li .name { color: #1A1F36; }
+  ul.row li .desc {
+    display: block;
+    font-size: 7.5pt;
+    color: #5A6478;
+    margin-left: 28px;
+    margin-top: 1px;
+  }
+
+  .arch {
+    background: #FAFBFD;
+    border: 1px solid #E4E7EE;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 9pt;
+    color: #1A1F36;
+  }
+  .arch b { color: #1E2761; }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .feat-grid .cell {
+    background: #F4F6FA;
+    border-radius: 3px;
+    padding: 4px 5px;
+    font-size: 8pt;
+    line-height: 1.25;
+  }
+  .feat-grid .cell b {
+    display: block;
+    color: #1E2761;
+    font-size: 7.5pt;
+    margin-bottom: 1px;
+  }
+
+  .stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .stage {
+    border: 1px solid #D5D9E2;
+    border-top: 3px solid #1E2761;
+    border-radius: 3px;
+    padding: 5px 7px;
+    font-size: 8.5pt;
+  }
+  .stage.s2 { border-top-color: #065A82; }
+  .stage.s3 { border-top-color: #6D2E46; }
+  .stage .when {
+    font-size: 7.5pt;
+    color: #5A6478;
+    margin-bottom: 1px;
+  }
+  .stage .what {
+    font-weight: 700;
+    color: #1A1F36;
+    font-size: 9pt;
+    margin-bottom: 3px;
+  }
+  .stage .kpi {
+    margin: 0;
+    padding-left: 14px;
+    font-size: 7.8pt;
+    color: #3A4256;
+  }
+  .stage .kpi li { margin-bottom: 1px; }
+
+  footer.foot {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #D5D9E2;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    font-size: 7.8pt;
+    color: #3A4256;
+  }
+  footer.foot code {
+    font-family: "SF Mono", "Menlo", Consolas, monospace;
+    font-size: 7.4pt;
+    color: #1E2761;
+    background: #F4F6FA;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+  footer.foot .license {
+    text-align: right;
+  }
+  footer.foot .license .badge {
+    display: inline-block;
+    background: #1E2761;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+  }
+  footer.foot a {
+    color: #065A82;
+    text-decoration: none;
+  }
+
+  @media print {
+    body { padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="hero">
+  <div class="vbar">
+    <span class="tag">AI-Native LMS Research · One-Pager</span>
+    <span class="ver">v1.0 · 2026-05-25</span>
+  </div>
+  <h1>AI-Native LMS : 비전·로드맵·기초 기능·구현 전략</h1>
+  <p class="sub">교수·연구자·학생이 자기 일에 맞는 AI 에이전트를 직접 만들어 쓰는 대학 학습 환경</p>
+  <div class="meta-row">
+    저자 <b>WanChul Lim</b> · [GitHub Issues](../../issues) &nbsp;|&nbsp; 보고서 <code>report/index.html</code> &nbsp;|&nbsp; 분석 자료 <b>369편</b> &nbsp;|&nbsp; 라이선스 <b>CC-BY-4.0</b>
+  </div>
+</header>
+
+<section>
+  <h2>한 문장 비전 — Stage 3 도달 시</h2>
+  <div class="vision">
+    한국의 대학·고교·평생교육 기관이 <b>자기 학생을 위한 AI 에이전트 군집</b>을 자체적으로 빌드·운영하고, 학생은 기관을 옮겨도 <b>자기 학습이력·자기 에이전트·자기 자원</b>을 그대로 가져가는 <b>공공재형 인지 인프라(public cognitive commons)</b> 위에서 학습한다. 정부의 8대 교육 정책은 본 시스템을 <b>공통 기술 백본</b>으로 삼아 운영된다.
+  </div>
+</section>
+
+<section>
+  <h2>7 가설 (H1–H7)</h2>
+  <div class="twocol">
+    <ul class="row">
+      <li><span class="id">H1</span> <span class="name">Multi-Agent-per-User · 사용자 1인당 다수 에이전트</span></li>
+      <li><span class="id">H2</span> <span class="name">Ephemeral Scaffolding · 임시 스캐폴딩 수명주기</span></li>
+      <li><span class="id">H3</span> <span class="name">Novel Learning Experience · 제3의 학습 양식</span></li>
+      <li><span class="id">H4</span> <span class="name">학습경험의 공통 요소(common elements) 정의 필요</span></li>
+    </ul>
+    <ul class="row">
+      <li><span class="id">H5</span> <span class="name">교육과정 = 학습경험의 집합 (curriculum-as-experiences)</span></li>
+      <li><span class="id">H6</span> <span class="name">현실 세계 문제가 샌드박스로 들어와 학습경험이 된다</span></li>
+      <li><span class="id">H7</span> <span class="name">학습 데이터 = 학생 행위 기반 고해상도 데이터</span></li>
+      <li><span class="id">·</span> <span class="name">v1.0 — H4~H7 evidence backing · 반증 가능성 · 트레이서빌리티 매트릭스 보강</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>8 적용 시나리오 — 한국 교육 정책 ↔ 기술 백본</h2>
+  <div class="twocol">
+    <ul class="row">
+      <li><span class="id">S1</span> <span class="name">공유대학 — 대학간 공동교육과정 / 글로컬대학30</span></li>
+      <li><span class="id">S2</span> <span class="name">사범대·교육대 — 예비교원 AI 학습환경 실습실</span></li>
+      <li><span class="id">S3</span> <span class="name">AI 리터러시 — 전공 무관 보편 AI·데이터 실습</span></li>
+      <li><span class="id">S4</span> <span class="name">강사·박사후·산학교수 — 자기 자원 관리 환경 (강사법)</span></li>
+    </ul>
+    <ul class="row">
+      <li><span class="id">S5</span> <span class="name">고교학점제 — 다기관 수강·학교밖 학습 자동 인정</span></li>
+      <li><span class="id">S6</span> <span class="name">K-MOOC·KOCW — 동영상 강의의 실습 중심 전환</span></li>
+      <li><span class="id">S7</span> <span class="name">Cross-Role — 역할 교차 학습 공동체 (Role-Boundary)</span></li>
+      <li><span class="id">S8</span> <span class="name">Agent Swarm — 에이전트 군집 + 임시 스캐폴딩 (H1·H2·H3)</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>7-Layer 아키텍처</h2>
+  <div class="arch">
+    <b>L1</b> Domain Core (Actor·LearningEvent·CompetencyGraph·Resource·Encounter) &nbsp;·&nbsp;
+    <b>L2</b> Foundation Models (Primary AGI-grade FM + Secondary SLM + 3종 RAG) &nbsp;·&nbsp;
+    <b>L3</b> LLM Gateway (능력 라우팅·Prefill-Decode 분리·Multi-tenant LoRA) &nbsp;·&nbsp;
+    <b>L4</b> Agent Runtime (메모리 3계층·반성·계획·다중 에이전트 비순차 협력) &nbsp;·&nbsp;
+    <b>L5</b> Pedagogical Orchestration (Planner·Composer·Tutor·Co-Grader·Guardian) &nbsp;·&nbsp;
+    <b>L6</b> Adaptive UX / Generative UI (Screen Graph → React) &nbsp;·&nbsp;
+    <b>L7</b> Governance &amp; Safety (권한 그래프·게이팅·감사·가드레일 · NIST AI RMF · 한국 AI 기본법)
+  </div>
+</section>
+
+<section>
+  <h2>100 기초 기능 — 10 카테고리</h2>
+  <div class="feat-grid">
+    <div class="cell"><b>C1 · 10</b>Identity &amp; Org</div>
+    <div class="cell"><b>C2 · 11</b>Content</div>
+    <div class="cell"><b>C3 · 9</b>Assignment &amp; Quiz</div>
+    <div class="cell"><b>C4 · 10</b>Discussion &amp; Collaboration</div>
+    <div class="cell"><b>C5 · 10</b>Assessment &amp; Grading</div>
+    <div class="cell"><b>C6 · 10</b>Analytics &amp; Dashboard</div>
+    <div class="cell"><b>C7 · 10</b>Communication &amp; Notification</div>
+    <div class="cell"><b>C8 · 10</b>Governance &amp; Safety</div>
+    <div class="cell"><b>C9 · 10</b>Interop &amp; Standards (xAPI·Caliper·LTI·CLR·CASE)</div>
+    <div class="cell"><b>C10 · 10</b>Admin &amp; Operations</div>
+  </div>
+</section>
+
+<section>
+  <h2>3 Stage 로드맵 — 핵심 마일스톤</h2>
+  <div class="stages">
+    <div class="stage s1">
+      <div class="when">~ 2026.12 · Stage 1</div>
+      <div class="what">Rapid Self-Build</div>
+      <ul class="kpi">
+        <li>Time-to-First-Agent ≤ 30분</li>
+        <li>내부 알파 5 → 30명</li>
+        <li>재현성 ≥ 95% · L7 Safety ≥ 95%</li>
+        <li>사전 자료 수집 계획 가동</li>
+      </ul>
+    </div>
+    <div class="stage s2">
+      <div class="when">2027 · Stage 2</div>
+      <div class="what">Ecosystem to 10K Agents</div>
+      <ul class="kpi">
+        <li>활성 빌더 ≥ 300명</li>
+        <li>누적 에이전트 ≥ 10,000</li>
+        <li>실제 수업 1,000+ · 운영 대학 5+</li>
+        <li>안정성 ≥ 99.5%</li>
+      </ul>
+    </div>
+    <div class="stage s3">
+      <div class="when">2028 ~ · Stage 3</div>
+      <div class="what">Solid Modular External Deployment</div>
+      <ul class="kpi">
+        <li>3A — LTI 부착물 5종 · 5개 LMS</li>
+        <li>3B — 통합 서비스 20+ 대학</li>
+        <li>3C — SaaS · 학습이력 마이그레이션 무손실 100%</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>
+    <b>인용 (Citation).</b>
+    Lim, WanChul Lim (2026). <i>AI-Native LMS : 비전·로드맵·기초 기능·구현 전략</i>, v1.0, AI-Native LMS Research. Licensed under CC-BY-4.0.
+    <br>
+    BibTeX <code>\cite{wanchul2026ainativelms}</code> · <a href="../CITATION.bib">CITATION.bib</a> · <a href="../CITATION.cff">CITATION.cff</a>
+    <br>
+    <b>v1.0 신규.</b> H4~H7 evidence backing · 반증 가능성·실패 모드 · Stage 1 사전 자료 수집 계획 · 7×100 트레이서빌리티 매트릭스 · 인용 메타데이터 표준화.
+  </div>
+  <div class="license">
+    <span class="badge">CC&nbsp;BY&nbsp;4.0</span>
+    <br>
+    <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>
+    <br>
+    <a href="../LICENSE">LICENSE</a> · [GitHub Issues](../../issues)
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

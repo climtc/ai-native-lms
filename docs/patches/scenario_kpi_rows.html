@@ -1,0 +1,216 @@
+<!--
+  scenario_kpi_rows.html
+  8 시나리오 × 25 KPI(S0~S7) 매핑 패치 행 모음.
+
+  공통 표기 규칙:
+    - KPI ID 는 굵게: <b>KPI-SX-XX</b>.
+    - 한국 정책 chip 은 유지하고, 국제 근거 셀에 OECD·1EdTech·UNESCO·NIST·UK DfE·ITU·World Bank·Agnelli 등을 1줄로 기록.
+    - 현재값이 추정 불가일 때는 "—" 로 표기.
+
+  KPI 정의는 docs/evidence/national_policy_kpi.md 참조.
+-->
+
+<!-- ============================================================
+     S1 · 01_shared_university.html
+     ============================================================ -->
+<section data-scenario="S1_shared_university">
+<tr>
+  <td><b>KPI-S2-01</b> · 공유대학 권역 표준 기반 학습·행정 데이터 연계율</td>
+  <td>~ 35% (대학별 자체 API)</td>
+  <td>≥ 95% (OneRoster·Edu-API·CLR 2.0 적합)</td>
+  <td>1EdTech Edu-API 2025 · OneRoster (S2 / 글로컬대학30)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-03</b> · 권역 공동 거버넌스 운영도 (상설위원회·이의제기 처리)</td>
+  <td>운영 협약 수준</td>
+  <td>분기 1회 이상 상설위원회 + 학생·강사 대표 참여 100%</td>
+  <td>OECD Governing with AI 2025 (S1 / 글로컬대학30 RIS)</td>
+</tr>
+<tr>
+  <td><b>KPI-S6-02</b> · 권역 합산 총소유비용 대비 교육성과 (학생 1인당 비용)</td>
+  <td>대학별 별도 구축 (n × 비용)</td>
+  <td>1/N 수렴 + 학기 효과크기 보고</td>
+  <td>OECD/Agnelli AI Adoption in Education 2025 (S6)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S2 · 02_teacher_education.html
+     ============================================================ -->
+<section data-scenario="S2_teacher_education">
+<tr>
+  <td><b>KPI-S5-01</b> · 예비교원 AI 역량 인증 달성률 (졸업 시점)</td>
+  <td>~ 15% (선택 과목)</td>
+  <td>≥ 90% (필수 인증 + 수업설계 산출물)</td>
+  <td>UNESCO AI Competency Framework for Teachers 2024 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S4-02</b> · 임용 후 1년차 교사 *반복 업무 시간 감소율*</td>
+  <td>baseline 수업 외 행정 12~15시간/주</td>
+  <td>≥ 30% 감소 + 피드백·개별지원 시간 동시 증가</td>
+  <td>Tutor CoPilot — EdWorkingPapers 2025 (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S3-01</b> · 예비교원이 빌드한 에이전트의 *제품 안전기준 통과율*</td>
+  <td>n/a (게이트 없음)</td>
+  <td>≥ 95% (연령적합성·환각 차단·출처 표시)</td>
+  <td>UK DfE Generative AI Product Safety Standards 2025 (S3)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S3 · 03_ai_literacy.html
+     ============================================================ -->
+<section data-scenario="S3_ai_literacy">
+<tr>
+  <td><b>KPI-S5-02</b> · 학생 AI 리터러시 수행평가 + 자기 제작 앱·분석물 보유율</td>
+  <td>~ 10% (특정 전공)</td>
+  <td>≥ 80% (전공 무관, 1학기 1산출물 이상)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S5-03</b> · 과목 학습목표·루브릭에 *책임 있는 AI 사용* 명시율</td>
+  <td>~ 20%</td>
+  <td>≥ 95% (전 교양 과목 통합 루브릭)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S0-02</b> · 보편 AI 리터러시의 *공공 디지털 인프라* 정당화 문서 충실도</td>
+  <td>전공별 보고서 수준</td>
+  <td>학생 격차 baseline + 공개 문제정의 보고서 100%</td>
+  <td>ITU/Giga Digital Public Infrastructure for Education 2025 (S0)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S4 · 04_adjunct_faculty.html
+     ============================================================ -->
+<section data-scenario="S4_adjunct_faculty">
+<tr>
+  <td><b>KPI-S3-02</b> · 강사 자원의 *데이터 이동성·종료권* 보장 비율</td>
+  <td>~ 10% (개인 클라우드 의존)</td>
+  <td>100% (계약·API export 테스트 통과)</td>
+  <td>U.S. OMB M-25-22 (2025) · SETDA 2025 (S3 / 강사법)</td>
+</tr>
+<tr>
+  <td><b>KPI-S2-03</b> · 강사 1인의 다대학 운영 시 *프라이버시-상호운용 균형 점수*</td>
+  <td>대학별 별도 계약·점수 불통</td>
+  <td>≥ 80점 (영향평가·공유협약 통합)</td>
+  <td>1EdTech/LAB-C Six Steps for Learning Analytics 2025 (S2)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-03</b> · 강사 자원·에이전트의 *공급자 투명성 자료* 제출률</td>
+  <td>~ 0%</td>
+  <td>≥ 90% (모델카드·하청목록·사고보고)</td>
+  <td>WCET/WICHE AI Education Policy & Practice Ecosystem 2025 (S7)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S5 · 05_high_school_credit.html
+     ============================================================ -->
+<section data-scenario="S5_high_school_credit">
+<tr>
+  <td><b>KPI-S2-01</b> · 학교·외부기관 간 표준 데이터 연계율 (학적·이수)</td>
+  <td>~ 20% (수기·CSV)</td>
+  <td>≥ 95% (OneRoster·CLR·Edu-API conformance)</td>
+  <td>1EdTech Edu-API 2025 · OneRoster (S2 / 고교학점제)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-02</b> · 미성년 학습자 데이터 권리·동의·감사 가능성</td>
+  <td>학교별 동의서</td>
+  <td>100% (DPIA + 접근권한 감사로그 + 학생·보호자 동의 기록)</td>
+  <td>UNICEF Innocenti/UNESCO/GPA Data Governance for EdTech 2025 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S6-01</b> · 지역·소득·장애별 *학교밖 이수 격차* 감소율</td>
+  <td>도시-비도시 격차 ~ 3배</td>
+  <td>≤ 1.3배 + 보조기술 접근성 100%</td>
+  <td>OECD/Agnelli AI Adoption in Education 2025 (S6)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S6 · 06_video_to_practice.html
+     ============================================================ -->
+<section data-scenario="S6_video_to_practice">
+<tr>
+  <td><b>KPI-S4-01</b> · K-MOOC 실습 도입 강좌의 *교육효과 검증 강도*</td>
+  <td>전후 수강자 만족도 수준</td>
+  <td>비교집단 + 사전등록 평가계획 100% (효과크기·신뢰구간 보고)</td>
+  <td>Meta-Analysis on GenAI & Higher-Order Thinking (PMC 2025) (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S4-03</b> · 실습 제출-피드백 지연시간 + 재제출률</td>
+  <td>~ 7일 지연, 재제출 ~ 5%</td>
+  <td>≤ 24시간 지연 + 재제출 ≥ 35%</td>
+  <td>TEACH-AI Framework arXiv 2025 (S4)</td>
+</tr>
+<tr>
+  <td><b>KPI-S5-03</b> · K-MOOC 강좌 루브릭에 *AI 리터러시·책임사용* 포함률</td>
+  <td>~ 5%</td>
+  <td>≥ 80% (전 신규 강좌)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5 / K-MOOC)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S7 · 07_role_fluidity.html
+     ============================================================ -->
+<section data-scenario="S7_role_fluidity">
+<tr>
+  <td><b>KPI-S5-01</b> · 다중 능력 묶음(capability bundle) 보유자의 *AI 역량 인증* 달성률</td>
+  <td>~ 20% (단일 페르소나 기준)</td>
+  <td>≥ 85% (전 묶음별 역량 기반 인증)</td>
+  <td>UNESCO AI Competency Framework for Teachers 2024 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-01</b> · 역할 교차 *감사 로그 1급 객체*의 지속 모니터링 이행률</td>
+  <td>~ 0% (감사 객체 정의 없음)</td>
+  <td>≥ 95% (정기 감사보고서 + SLA)</td>
+  <td>NIST AI RMF 1.0 (2023) (S7)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-02</b> · 가르침·평가 사건의 *학생 데이터 권리* 통제 비율</td>
+  <td>~ 30% (강좌별 정책)</td>
+  <td>100% (동의·철회·재사용·삭제 일관 기록)</td>
+  <td>UNICEF/UNESCO/GPA Data Governance for EdTech 2025 (S1)</td>
+</tr>
+</section>
+
+
+<!-- ============================================================
+     S8 · 08_agent_swarm_workspace.html
+     ============================================================ -->
+<section data-scenario="S8_agent_swarm">
+<tr>
+  <td><b>KPI-S1-01</b> · 군집 에이전트 *위험분류·영향평가·인간감독* 적용률</td>
+  <td>~ 5% (단일 챗봇 기준)</td>
+  <td>100% (전 활성 에이전트 위험등록부 등재)</td>
+  <td>NIST AI RMF Generative AI Profile 2024 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-04</b> · 진단·계획·평가 등 *고영향 에이전트 출력*의 인간 검토·override 보장률</td>
+  <td>~ 10%</td>
+  <td>≥ 95% (override 로그 + 이의제기 절차)</td>
+  <td>UNICEF Guidance on AI and Children 3.0 2025 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-01</b> · 군집 운영 중 *모델 성능·안전·편향* 지속 모니터링 대시보드 가동률</td>
+  <td>n/a</td>
+  <td>≥ 99% (정기 감사 + 변경 이력 100%)</td>
+  <td>NIST AI RMF 1.0 (2023) (S7)</td>
+</tr>
+<tr>
+  <td><b>KPI-S2-02</b> · 학습 이벤트 스트림 (Caliper/xAPI) 누락률·지연시간</td>
+  <td>~ 30% 누락 (이벤트 정의 없음)</td>
+  <td>누락 ≤ 1% · 지연 ≤ 5초 · actor-verb-object 유효성 ≥ 99%</td>
+  <td>1EdTech Caliper Analytics 2024 · IEEE/ADL xAPI 2025 (S2)</td>
+</tr>
+</section>

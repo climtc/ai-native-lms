@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 3 — 전공 무관 AI·데이터 리터러시 실습 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 3 / 8 · 본 보고서 디폴트 시나리오</span>
+    <h1>모든 전공의 모든 학생에게 교양수준의 AI 리터러시 실습 학습경험</h1>
+    <p class="subtitle">AI를 *사고 대상* 으로(D1 Meta) + *도구* 로(D2 Use) + *위험원* 으로(D3 Risk) — 전공 무관 *교양수준* 3 차원 통합 학습</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 대한민국 AI 행동계획 2026~2028</span>
+      <span class="hero-badge">📌 디지털 인재양성 종합방안</span>
+      <span class="hero-badge">📌 전공 무관 AI 보편 실습 환경</span>
+      <span class="hero-badge">📌 K-디지털 교육 인재</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+모든 전공의 모든 학생에게 *교양수준* 의 AI·데이터 실습 학습경험을 제공해야 한다는 정책 수요가 빠르게 커지고 있습니다. 그런데 기존 온라인 강좌(K-MOOC·MOOC·교양 강의)는 대부분 *동영상 시청 + 객관식 퀴즈* 의 한정된 형식이라 *교양수준 AI 리터러시 환경* 의 요건을 충족하지 못합니다. 본 시스템은 학생이 *AI 에이전트와 직접 협업하며 데이터를 다루는 교양수준 실습 학습경험* 을 표준으로 제공합니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *Code Sandbox*(Python/Jupyter 등)와 *MCP 도구 카탈로그*(데이터 검색·시각화·모델 추론·평가)를 학습경험 unit 안에 통합한다. 학생은 강의 동영상 시청 → AI 코파일럿과 *대화형 실습* → 자기 데이터·코드 산출물 생성 → 자동 채점(HAL/AITutor-EvalKit 기반) → 학습이력(CLR)에 등재의 4단계 경험을 한 환경에서 완료한다.
+</div>
+
+<h2>AI 리터러시 — AI 리터러시가 본 보고서의 디폴트 교육 시나리오로 설정됨</h2>
+<p class="plain">본 보고서가 사용하는 *AI 리터러시* 는 다음 3 차원을 함께 포괄한다. 단일 *AI 도구 사용법* 이 아니라 *AI를 사고 대상으로 + 도구로 + 위험원으로* 다루는 능력의 묶음이다. 전체 정의는 <a href="../../docs/specs/ai_literacy_definition.md"><code>(설계 원리 문서)</code></a> 참조.</p>
+
+<div class="grid grid-3">
+  <div class="card f1">
+    <span class="tag" style="background:#E8F0E8;color:#2C5F2D">D1</span>
+    <h4>Meta-AI (사고 대상)</h4>
+    <p>AI 자체를 *공부의 대상*으로 두고 따져 묻기. 무엇으로 학습됐는가·무엇을 못 하는가·평가는 어떻게 하는가·내가 지금 무엇을 위임하고 있는가.</p>
+  </div>
+  <div class="card f2">
+    <span class="tag" style="background:#E0EDF5;color:#065A82">D2</span>
+    <h4>AI-in-Use (도구)</h4>
+    <p>자기 *전공·일·생활* 의 실제 문제를 AI 도구와 함께 풀기. 문제 분해 → 도구 선택 → 프롬프트 설계 → 결과 검증 → 반복 개선의 작업 흐름.</p>
+  </div>
+  <div class="card f3">
+    <span class="tag" style="background:#F0E2E8;color:#6D2E46">D3</span>
+    <h4>AI-Risk (위험원)</h4>
+    <p>AI가 *문제 발생원* 일 가능성. 환각·편향·과의존·프라이버시·저작권·자기주체성 약화를 *식별·완화*. 거버넌스·정책·학칙·동의 가드.</p>
+  </div>
+</div>
+
+<h2>교양수준의 의미</h2>
+<p class="plain">
+본 시나리오의 *교양수준* 은 *전공 심화 수준* 의 반대말이 아니라 *전공 무관 모든 학생이 도달해야 할 기본 수준* 을 뜻한다. 인문·사회·자연·공학·예술·의약·교육·체육 어느 전공이든 학생은 자기 전공의 *실제 과업 하나* 에 AI를 *적용·검증·위험 대응* 할 수 있는 수준에 도달해야 한다. 단순 *AI 도구 사용법 강의* 가 아니라 *전공 맥락에서 D1·D2·D3 통합 능력을 1학기 안에 가시적으로 형성* 하는 것이 본 시나리오의 *교양수준* 정의다.
+</p>
+
+<h2>8 전공군별 적용 매트릭스</h2>
+<table>
+  <thead><tr><th>전공군</th><th>D1 Meta 핵심 질문</th><th>D2 Use 대표 과업</th><th>D3 Risk 핵심 위험</th></tr></thead>
+  <tbody>
+    <tr><td><b>인문</b></td><td>AI 텍스트 생성의 *저자성*</td><td>1차 자료 분석·번역·코퍼스</td><td>저작권·해석 환각·정전 편향</td></tr>
+    <tr><td><b>예술</b></td><td>생성 모델의 *창작성·훈련 데이터*</td><td>콘셉트·스케치·음향 보조</td><td>저작권·스타일 도용·노동 가치</td></tr>
+    <tr><td><b>사회</b></td><td>알고리즘 *공정성·차별*</td><td>설문 분석·정책 시뮬·인터뷰 코딩</td><td>편향·대표성·집단 영향</td></tr>
+    <tr><td><b>자연</b></td><td>모델의 *예측 신뢰도와 인과*</td><td>실험 데이터·논문 정리·코드</td><td>데이터 누출·재현성·검증 부족</td></tr>
+    <tr><td><b>공학</b></td><td>LLM의 *코드 한계와 검증 비용*</td><td>설계·코드·계산·문서</td><td>보안 취약점·환각 코드·과의존</td></tr>
+    <tr><td><b>의약</b></td><td>*임상 의사결정* 책임 경계</td><td>문헌 종합·환자 설명·논문</td><td>의료 환각·프라이버시·자기진단 위험</td></tr>
+    <tr><td><b>교육</b></td><td>AI 튜터의 *교수학습관계* 변화</td><td>수업 설계·평가·학생 피드백</td><td>과의존·평가 형식화·자기효능감</td></tr>
+    <tr><td><b>체육·예체능</b></td><td>AI 코칭의 *몸 감각·실연*과의 차이</td><td>자세 분석·계획·기록</td><td>부상 오판·체화 지식 약화</td></tr>
+  </tbody>
+</table>
+
+<h2>본 보고서의 디폴트 시나리오로 채택된 이유</h2>
+<p class="plain">본 시나리오는 *데모(Agent Authoring Workbench)·시뮬레이터·탐색기* 의 디폴트 시나리오로 채택됐다. 이유는 (1) <i>대학 모든 전공</i> 학생을 포괄하는 가장 일반적 학습 맥락이고, (2) AI-Native LMS의 9 에이전트 카테고리 중 <i>A0·A1·A3·A6</i> 4 카테고리를 모두 활용하며, (3) <i>전공 무관 모든 학생에게 보편 실습 학습환경</i> 을 제공하는 가장 직접적인 적용 경로이기 때문이다.</p>
+
+<h2>핵심 문제</h2>
+<ul>
+  <li><b>형식 빈곤</b> — 대부분의 온라인 AI/데이터 교양 강좌가 동영상+퀴즈 형식에 머물러 *실습 부재*</li>
+  <li><b>실습 환경 진입장벽</b> — 비전공자가 Python·Jupyter·데이터셋 다루는 환경을 직접 설치·운영하기 어려움</li>
+  <li><b>전공별 맥락화 부재</b> — 인문·예술·보건·법학 등 전공별 *데이터/AI 활용 맥락* 에 맞는 학습경험 부족</li>
+  <li><b>평가의 형식성</b> — 객관식 퀴즈로는 실습 역량을 측정 불가</li>
+</ul>
+
+<h2>AI-Native LMS의 해법</h2>
+
+<div class="grid grid-3">
+  <div class="card s1">
+    <h4>교양수준 실습 환경 내장</h4>
+    <p>코드 샌드박스(Python·SQL·R) + 데이터셋 라이브러리 + 시각화 도구가 학습경험 unit에 내장. 학생은 별도 설치 없이 브라우저에서 즉시 *교양수준 AI 리터러시 환경* 에 접속해 실습.</p>
+  </div>
+  <div class="card s2">
+    <h4>AI 코파일럿 협업</h4>
+    <p>각 실습마다 *학습 도우미 에이전트* 가 함께. 답을 주지 않고 *Socratic 질문* 으로 학생의 사고를 유도. 학습 동안 학생이 *AI와 협업하는 법* 자체를 배움.</p>
+  </div>
+  <div class="card s3">
+    <h4>전공 맥락 매핑</h4>
+    <p>한 학습경험을 *전공별 맥락* 으로 분기. 예: 데이터 분석 실습을 *문학과는 텍스트 코퍼스로*, *간호학과는 환자 차트로*, *경영학과는 매출 데이터로*. AI가 자동 맥락화.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>대한민국 인공지능 행동계획 2026~2028</i> — *전 국민 AI 활용 역량* 항목·<i>디지털 인재양성 종합방안</i>(2022, 2030년까지 디지털 인재 100만 명 양성)·<i>K-디지털 교육 인재</i>·<i>대학혁신지원사업 AI·SW 교육 트랙</i>·<i>SW 중심대학(AI 중심대학) 사업</i>·<i>AI 융합혁신인재양성 사업(AICE)</i>. 정부 정책의 정량 목표(100만)는 *전공 무관 모든 학생* 에게 *교양수준 AI 리터러시 환경* 을 보편 제공해야 달성 가능하지만, 현재의 *전공 분리 + 동영상 형식* 구조에서는 도달이 어려운 상태입니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">AI 행동계획 2026~2028</span>
+  <span class="policy-chip">디지털 인재양성 종합방안</span>
+  <span class="policy-chip">전공 무관 AI 보편 실습</span>
+  <span class="policy-chip">SW 중심대학(AI 중심대학)</span>
+  <span class="policy-chip">AI 융합혁신인재양성</span>
+  <span class="policy-chip">대학혁신지원사업 AI·SW 트랙</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD/EC/Code.org AI Literacy Framework 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">UNESCO AI Competency Framework</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">AI Literacy K-12·HE (arXiv 2025)</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD/Fondazione Agnelli AI Adoption 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Beyond Learning Outcomes (arXiv 2026)</span>
+</div>
+
+<div class="why">
+<p>*전공 무관 모든 학생* 에게 *교양수준 AI 리터러시 실습 환경* 을 *보편적으로* 제공하는 학습환경이 필요합니다. 동영상 중심 K-MOOC·교양 강좌만으로는 *실습 역량* 자체가 형성되지 않습니다.</p>
+<p>본 시스템은 *교양수준 AI 리터러시 환경* (실습 샌드박스 + AI 코파일럿 + 전공 맥락 자동 매핑)을 한 플랫폼으로 제공하여 <b>한 학생이 학기당 수십 개의 AI/데이터 실습을 완료하고 학습이력으로 증빙</b>받는 환경을 만듭니다. 이것이 *교양수준 AI 리터러시* 의 <b>확장 가능한 보편 학습환경</b>입니다.</p>
+</div>
+
+<h2>핵심 기능 매핑</h2>
+
+<div class="feat-map">
+  <div class="fm-title">실습 환경 (Sandbox·Tool Catalog)</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-013">F-013</a>
+    <a href="../04_features/02_content.html#F-017">F-017</a>
+    <a href="../04_features/03_assignment_quiz.html#F-026">F-026</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">AI 코파일럿·튜터</div>
+  <div class="fm-ids">
+    <a href="../04_features/03_assignment_quiz.html#F-027">F-027</a>
+    <a href="../04_features/04_discussion_collab.html#F-033">F-033</a>
+    <a href="../04_features/06_analytics_dashboard.html#F-053">F-053</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">실습 평가·자동 채점</div>
+  <div class="fm-ids">
+    <a href="../04_features/05_assessment_grading.html#F-044">F-044</a>
+    <a href="../04_features/05_assessment_grading.html#F-047">F-047</a>
+    <a href="../04_features/05_assessment_grading.html#F-049">F-049</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">학습이력·역량 인증</div>
+  <div class="fm-ids">
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+    <a href="../04_features/09_interop_standards.html#F-090">F-090</a>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>신입생 대상 *교양수준 AI 리터러시* 이수율</td><td>N/A</td><td>≥ 95% (전공 무관 전원)</td><td></td></tr>
+<tr><td>학기당 *실습형* AI/데이터 학습경험 수 (1인당)</td><td>~ 1~3 (특정 전공만)</td><td>≥ 10 (전공 무관)</td><td></td></tr>
+<tr><td>학생 *AI 협업* 실시간 세션 (학기당)</td><td>거의 없음</td><td>≥ 30회</td><td></td></tr>
+<tr><td>실습 결과 *학습이력 인증* 비율</td><td>~ 10%</td><td>≥ 80% (CLR 발급)</td><td></td></tr>
+<tr><td>전공 무관 *보편 AI 실습 환경* 의 확산 (참여 대학 비율)</td><td>제한적</td><td>핵심 인프라</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S5-02</b> · 학생 AI 리터러시 수행평가 + 자기 제작 앱·분석물 보유율</td>
+  <td>~ 10% (특정 전공)</td>
+  <td>≥ 80% (전공 무관, 1학기 1산출물 이상)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S5-03</b> · 과목 학습목표·루브릭에 *책임 있는 AI 사용* 명시율</td>
+  <td>~ 20%</td>
+  <td>≥ 95% (전 교양 과목 통합 루브릭)</td>
+  <td>OECD/EC/Code.org AI Literacy Framework 2025 (S5)</td>
+</tr>
+<tr>
+  <td><b>KPI-S0-02</b> · 보편 AI 리터러시의 *공공 디지털 인프라* 정당화 문서 충실도</td>
+  <td>전공별 보고서 수준</td>
+  <td>학생 격차 baseline + 공개 문제정의 보고서 100%</td>
+  <td>ITU/Giga Digital Public Infrastructure for Education 2025 (S0)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pagenav">
+  <a href="02_teacher_education.html" class="pn-prev"><span class="pn-label">← 시나리오 2</span><span class="pn-title">사범대·교육대 실습</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="04_adjunct_faculty.html" class="pn-next"><span class="pn-label">시나리오 4 →</span><span class="pn-title">비정규직 교원 자원 관리</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v1.3 · 2026-05 · Public Edition</p></div>
+  <div><h5>이 시나리오</h5><p>AI 리터러시 · 전공 무관 보편 실습</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a></p></div>
+</div></footer>
+
+</body>
+</html>

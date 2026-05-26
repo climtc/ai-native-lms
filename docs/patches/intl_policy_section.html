@@ -1,0 +1,143 @@
+<!-- ====================== INTL POLICY ====================== -->
+<!-- 국제 정책 정당화 절 — 5 영역(G1~G5) 카드 + 종합 표.
+     본문 인용 출처는 docs/evidence/national_policy.md 참조. -->
+<section id="intl-policy" style="background:var(--bg-soft)">
+  <div class="shell">
+    <span class="sec-tag">Global Justification</span>
+    <h2 id="intl-policy">국제 정책 정당화 — OECD·EU·World Bank·UNESCO·ITU</h2>
+
+    <div class="plain">
+      한국 정책(글로컬대학30·강사법·고교학점제·AI 기본법·K-MOOC 등) 정렬에 더해, AI-Native LMS는 <b>국제 정책 프레임워크</b>와도 동등한 학술 근거 위에 선다. 국내 정책이 *왜 한국에서 지금 필요한가* 를 설명한다면, 국제 프레임워크는 *왜 이것을 단일 앱이 아닌 국가 인프라(public infrastructure) 차원에서 다뤄야 하는가* 를 설명한다. 본 절은 OECD·EU·World Bank·UNESCO·ITU·NIST·1EdTech가 2023~2026년 발표한 47편의 정책·표준 문헌(본문 확보 34편, evidence span 267건)을 5 영역으로 묶어 본 시스템 설계와 정렬한다.
+    </div>
+
+    <div class="tech">
+       OECD는 <i>Digital Education Outlook</i>·<i>Education Policy Outlook</i>·<i>Governing with AI</i>를 통해 회원국 교육 거버넌스 표준을 제시한다. European Commission은 <i>Applying AI Strategy</i>·<i>European Learning Model v3.3</i>으로 EU 수준 디지털 자격·역량 표준을 운영한다. World Bank의 <i>Digital Progress and Trends Report 2025</i>는 글로벌 디지털 공공인프라 투자 방향을 정의한다. ITU/Giga는 <i>Digital Public Infrastructure for Education</i>으로 교육을 DPI 문법에 편입한다. 표준화 기관 측면에서 1EdTech(Caliper·Edu-API), IEEE/ADL(xAPI), NIST(AI RMF 1.0·GenAI Profile)는 본 시스템의 기술 사양·위험관리·조달 기준의 직접 근거가 된다.
+    </div>
+
+    <!-- 5 영역 카드 -->
+    <div class="grid grid-2" style="margin-top:18px">
+
+      <div class="card f1">
+        <span class="tag" style="background:#E8F0E8;color:#2C5F2D">G1</span>
+        <h4>국가전략·공공가치·디지털교육 전환</h4>
+        <p class="plain"><b>핵심 명제.</b> AI-Native LMS는 개별 기관 구매 대상이 아니라 <i>국가 차원의 공공 디지털 교육 인프라</i>로 다뤄져야 한다.</p>
+        <ul>
+          <li>OECD, <i>Digital Education Outlook 2026</i> — GenAI·디지털교육 생태계의 국가 거버넌스 (<a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/oecd-digital-education-outlook-2026_940e0dd8/062a7394-en.pdf">OECD 2026</a>)</li>
+          <li>European Commission, <i>Applying AI Strategy</i> 2025 — 교육·디지털역량의 AI 전환 연동</li>
+          <li>World Bank, <i>Digital Progress and Trends Report 2025: Strengthening AI Foundations</i> — AI-ready 공공서비스를 위한 연결성·데이터·인재 투자</li>
+          <li>ITU/Giga, <i>Building the Case for a Digital Public Infrastructure for Education</i> 2025 — 교육 DPI 정의</li>
+          <li>OECD, <i>Education Policy Outlook 2025</i> — 회복력·디지털전환·AI 원칙 비교</li>
+        </ul>
+        <p><b>본 시스템 정렬.</b> L1 Encounter·L7 Governance·로드맵 Stage 3(국가 인프라 정착).</p>
+      </div>
+
+      <div class="card f2">
+        <span class="tag" style="background:#E0EDF5;color:#065A82">G2</span>
+        <h4>기술 인프라·상호운용성·교육데이터 기반</h4>
+        <p class="plain"><b>핵심 명제.</b> 국가 정책은 <i>표준·데이터·신원·동의·조달·적합성 검증</i>을 통해 공통 기반을 만들어야 한다.</p>
+        <ul>
+          <li>1EdTech/LAB-C, <i>Six Steps for Effective Learning Analytics Implementation in Postsecondary Education</i> 2025</li>
+          <li>SETDA, <i>Five EdTech Quality Indicators in State Procurement Processes</i> 2025 — 안전·근거·포용·사용성·상호운용</li>
+          <li>1EdTech, <i>Caliper Analytics Specification v1.2</i> 2024 — 학습이벤트 공통 프로파일</li>
+          <li>IEEE/ADL, <i>Experience API (xAPI) Standard</i> 2025 — actor-verb-object statement·LRS</li>
+          <li>European Commission/Europass, <i>European Learning Model v3.3 · European Digital Credentials</i> 2025</li>
+          <li>1EdTech, <i>Edu-API: Standard Model for Integration of Core Education Enterprise Data</i> 2025</li>
+        </ul>
+        <p><b>본 시스템 정렬.</b> L2 Activity Registry·L4 Evidence Store(xAPI/Caliper)·L8 Procurement Profile·co-refer sync 인터페이스.</p>
+      </div>
+
+      <div class="card f3">
+        <span class="tag" style="background:#F0E2E8;color:#6D2E46">G3</span>
+        <h4>교육효과·교수학습·AI 리터러시</h4>
+        <p class="plain"><b>핵심 명제.</b> 효과 평가는 <i>학습성과만이 아니라 인지·agency·정서·윤리·교사 역량</i>까지 포괄해야 한다.</p>
+        <ul>
+          <li>arXiv 2026, <i>AI in Education Beyond Learning Outcomes: Cognition, Agency, Emotion, and Ethics</i></li>
+          <li>PMC/Education Sciences 2025, <i>Does GenAI Improve Higher-Order Thinking? Meta-Analysis of 29 Experiments</i></li>
+          <li>arXiv 2025, <i>AI Literacy in K-12 and Higher Education in the Wake of GenAI: Integrative Review</i></li>
+          <li>arXiv 2025, <i>Teaching the Teachers: Building GenAI Literacy in Higher Ed Instructors</i></li>
+          <li>OECD/European Commission/Code.org, <i>AI Literacy Framework for Primary and Secondary Education</i> 2025</li>
+          <li>RAND/Amplify, <i>2025 Survey on Teachers' Use of GenAI in Teaching</i></li>
+        </ul>
+        <p><b>본 시스템 정렬.</b> AI 리터러시 D1·D2·D3 정의(보고서 비전 절)·시나리오 3(전공 무관 리터러시)·H4~H5 가설(고차사고·교수자 지원).</p>
+      </div>
+
+      <div class="card s1">
+        <span class="tag" style="background:#F5E8D0;color:#8B5A2B">G4</span>
+        <h4>거버넌스·위험·책임성·윤리</h4>
+        <p class="plain"><b>핵심 명제.</b> 국가는 <i>개인정보·편향·안전·과의존·조달책임·인간감독</i>을 통제할 제도 역량을 갖춰야 한다.</p>
+        <ul>
+          <li>OECD, <i>Governing with Artificial Intelligence: State of Play and Way Forward</i> 2025 — governance·data·infra·skills·procurement·partnerships</li>
+          <li>WCET/WICHE, <i>AI Education Policy &amp; Practice Ecosystem Framework</i> 2025</li>
+          <li>NIST, <i>AI Risk Management Framework: Generative AI Profile</i> (NIST AI 600-1) 2024</li>
+          <li>NIST, <i>AI Risk Management Framework 1.0</i> (NIST AI 100-1) 2023</li>
+          <li>U.S. Department of Education, <i>Artificial Intelligence and the Future of Teaching and Learning</i> 2023</li>
+          <li>AI Safety Institute, <i>International AI Safety Report</i> 2025</li>
+        </ul>
+        <p><b>본 시스템 정렬.</b> L7 Governance·H6 위험관리 가설·반증가능성 절(프롬프트 인젝션·데이터 유출·허위정보 모니터링).</p>
+      </div>
+
+      <div class="card s2" style="grid-column: span (다수)">
+        <span class="tag" style="background:#E8E0F0;color:#4B2E83">G5</span>
+        <h4>정책 실행·평가역량·단계적 검증</h4>
+        <p class="plain"><b>핵심 명제.</b> 정책은 <i>파일럿 → 연구개발 → 현장 검증 → 확산 → 지속개선</i>의 단계별 평가 체계로 검증 가능하게 설계돼야 한다.</p>
+        <ul>
+          <li>Discover AI 2025, <i>Explainable Educational Assistant Integrated in Moodle: Automated Semantic Assessment and Adaptive Tutoring</i></li>
+          <li>EdWorkingPapers 2025, <i>Tutor CoPilot: A Human-AI Approach for Scaling Real-Time Expertise</i></li>
+          <li>arXiv 2026, <i>Are Agents Ready to Teach? A Multi-Stage Benchmark for Real-World Teaching Workflows</i></li>
+          <li>arXiv 2025, <i>Integrating Generative AI into LMS: Reshaping Learning and Instructional Design</i></li>
+          <li>Frontiers in Education 2025, <i>Building Responsible AI Chatbot Platforms in Higher Education: Evidence-based Framework</i></li>
+        </ul>
+        <p><b>본 시스템 정렬.</b> 3-Stage 로드맵(Stage 1 Workbench → Stage 2 시뮬레이션 검증 → Stage 3 국가 인프라)·반증가능성 절·8 시나리오 KPI 매핑.</p>
+      </div>
+    </div>
+
+    <!-- 종합 표 -->
+    <h3 style="margin-top:28px">국제 정책 5 영역 종합 — 대표 출처·핵심 논점·본 시스템 적용</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:8%">영역</th>
+            <th style="width:24%">대표 출처</th>
+            <th style="width:38%">핵심 논점</th>
+            <th style="width:30%">본 시스템 적용 컴포넌트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>G1</b><br><span class="plain">국가전략</span></td>
+            <td>OECD <i>Digital Education Outlook 2026</i> · World Bank <i>Digital Progress 2025</i> · ITU/Giga <i>DPI for Education 2025</i></td>
+            <td>AI 교육 도구는 단일 앱이 아니라 연결성·개방표준·안전한 접근을 갖춘 디지털 공공인프라로 다뤄야 한다.</td>
+            <td>L1 Encounter · L7 Governance · 로드맵 Stage 3 · 비전 F2(Cognition-as-Infrastructure)</td>
+          </tr>
+          <tr>
+            <td><b>G2</b><br><span class="plain">기술 인프라</span></td>
+            <td>1EdTech <i>Caliper</i>·<i>Edu-API</i> · IEEE/ADL <i>xAPI</i> · Europass <i>ELM v3.3</i> · SETDA <i>5 EdTech Quality Indicators</i></td>
+            <td>국가 LMS는 학습이벤트·자격·SIS·성과 데이터를 공통 표준으로 묶고, 조달 기준에 안전·근거·상호운용을 내장해야 한다.</td>
+            <td>L2 Activity Registry · L4 Evidence Store · L8 Procurement Profile · co-refer sync</td>
+          </tr>
+          <tr>
+            <td><b>G3</b><br><span class="plain">교육효과·리터러시</span></td>
+            <td>OECD/EC/Code.org <i>AI Literacy Framework 2025</i> · GenAI 고차사고 메타분석(PMC 2025) · arXiv <i>Beyond Learning Outcomes 2026</i></td>
+            <td>효과 평가는 인지·agency·정서·윤리를 포괄하고, AI 리터러시는 이해·창작·관리·설계 역량으로 구조화돼야 한다.</td>
+            <td>AI 리터러시 D1·D2·D3 정의 · 시나리오 3 · H4(고차사고) · H5(교수자 지원)</td>
+          </tr>
+          <tr>
+            <td><b>G4</b><br><span class="plain">거버넌스·위험</span></td>
+            <td>NIST <i>AI RMF 1.0</i>·<i>GenAI Profile</i> · OECD <i>Governing with AI 2025</i> · US ED <i>AI and Future of Teaching 2023</i></td>
+            <td>프롬프트 인젝션·데이터 유출·허위정보·과의존을 정량 모니터링 항목으로 전환하고, 인간감독·조달책임을 제도화한다.</td>
+            <td>L7 Governance · H6 위험관리 · 반증가능성 절 · 감사 ledger</td>
+          </tr>
+          <tr>
+            <td><b>G5</b><br><span class="plain">실행·평가</span></td>
+            <td>Tutor CoPilot(EdWorkingPapers 2025) · <i>Are Agents Ready to Teach?</i>(arXiv 2026) · Moodle XAI 통합(Discover AI 2025)</td>
+            <td>파일럿·벤치마크·실시간 인간-AI 검증을 통해 시스템 전환을 단계적으로 입증해야 한다.</td>
+            <td>3-Stage 로드맵 · Stage 2 시뮬레이션 검증 · 8 시나리오 KPI</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="plain" style="margin-top:14px">총괄. 한국 정책(글로컬대학30·강사법·고교학점제·AI 기본법·인공지능행동계획 2026~2028)은 *왜 한국에서 지금 이 시스템이 필요한가* 를 정당화하고, 국제 정책(OECD·EU·World Bank·ITU·NIST·1EdTech)은 *왜 이것을 단일 앱이 아닌 표준·데이터·거버넌스를 갖춘 국가 인프라로 다뤄야 하는가* 를 정당화한다. 두 층위는 본 보고서의 100 기능·7 가설·8 시나리오·3 스테이지 로드맵에 동일하게 흐른다.</p>
+  </div>
+</section>

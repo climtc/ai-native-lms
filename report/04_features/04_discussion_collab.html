@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 · Discussion & Collaboration — AI-Native LMS 100 기능</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#sitemap">사이트맵</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell">
+    <h1>04 · Discussion & Collaboration</h1>
+    <p class="subtitle">토론·협업 10개 기능의 AI-Native UX 흐름 — User → Agent → L7 Gate → Generative UX → Ledger</p>
+    <div class="hero-meta">
+      <span class="hero-badge">10 features (F-031 ~ F-040)</span>
+      <span class="hero-badge">다중 사용자 + 모더레이터 에이전트</span>
+      <span class="hero-badge">v0.3 · 2026-05</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section>
+    <span class="sec-tag">Category Brief</span>
+    <h2>이 카테고리가 다루는 것</h2>
+    <p>토론·협업·화상 수업·공지처럼 <b>여러 사용자가 동시에 상호작용</b>하는 모든 흐름을 다룬다. 핵심은 <b>모더레이터 에이전트</b>(토론 균형·요약·이탈자 감지)와 <b>동료 매칭 에이전트</b>(그룹 편성·역할 분담)다. L7 Gate는 익명성·발언 권한·외부 도구(LTI) 신뢰성을 검증하고, Generative UX는 토론 트리·협업 문서·자동 자막·라이브 캘린더를 그리며, Ledger는 기여도·발언 시간·요약본을 누적해 교수자가 협력 학습 지표를 한눈에 볼 수 있게 한다.</p>
+  </section>
+
+  <section>
+
+    <!-- F-031 -->
+    <article class="feat" id="F-031">
+      <div class="feat-head">
+        <span class="feat-id">F-031</span>
+        <span class="feat-name">협업 문서 및 폴(Polls)</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">Google Docs·Office 365 등 외부 협업 문서와 실시간 폴(Polls)을 코스에 연결해 공동 작업·즉시 응답을 받는 기능.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-031 UX flow">
+          <defs>
+            <marker id="a031" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a031)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a031)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a031)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a031)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수 폴 실행</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">학생들 응답</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">AI 공동저자</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">즉시 결과 해석</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">외부 도구 신뢰</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">OAuth + 소유권</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">실시간 차트</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">+ 토론 시드 제안</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">응답 분포</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 문서 변경 이력</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">폴 실행 → AI 결과 해석·공동저자 모드 → 외부 도구 검증 → 실시간 차트 → 이력 누적</text>
+        </svg>
+      </div>
+
+      <div class="plain">수업 중 "어떤 답이 맞을까요?" 같은 즉석 투표를 띄우면 학생들이 휴대폰으로 응답합니다. AI가 결과를 보고 "절반이 헷갈리고 있어요, 이 개념을 다시 짚어보세요"라고 즉시 해설해 줍니다. Google Docs 같은 협업 문서에서도 AI가 같이 글을 쓰며 학생들을 도와줍니다.</div>
+
+      <div class="tech">에이전트: Live Poll Interpreter + Collaborative Co-Author. 도구: <code>polls</code> · <code>poll_sessions</code> · <code>collaborations</code> · Google Docs / MS 365 OAuth. 표준: LTI 1.3 Deep Linking, OAuth 2.0 외부 도구 토큰.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Poll Interpreter · Co-Author</span>
+        <span><b>주요 표준</b> LTI 1.3 · OAuth 2.0</span>
+        <span><b>출처</b> Canvas polling/collaborations API</span>
+      </div>
+    </article>
+
+    <!-- F-032 -->
+    <article class="feat" id="F-032">
+      <div class="feat-head">
+        <span class="feat-id">F-032</span>
+        <span class="feat-name">협업(Collaborations) 문서 공동 편집</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">Google Docs·Microsoft 365 등 외부 협업 도구를 코스 내에서 공동 작성·편집.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-032 UX flow">
+          <defs>
+            <marker id="a032" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a032)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a032)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a032)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a032)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생들 공동 편집</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">팀 보고서</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">AI 공동 저자</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">초안·요약·번역</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">기여도 분리</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">AI vs 사람 표시</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">차이·코멘트 UI</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">실시간 협업 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">버전 이력</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 작성자 메타</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">공동 편집 → AI 공저 + 기여도 분리 → 협업 UI → 버전·작성자 이력</text>
+        </svg>
+      </div>
+
+      <div class="plain">팀 보고서를 같이 쓸 때 AI도 한 명의 팀원처럼 참여합니다. 초안을 만들어주거나, 영어로 된 자료를 번역해 주거나, 긴 글을 요약합니다. 다만 누가 어떤 부분을 썼는지 확실히 표시되어, 나중에 "내 기여도가 얼마나 되는지" 명확하게 알 수 있습니다.</div>
+
+      <div class="tech">에이전트: Collaborative Co-Author + Contribution Tracker. 도구: <code>collaborations</code> API · Google Docs / MS 365 OAuth · CRDT 충돌 해결. 표준: LTI 1.3 Deep Linking, Caliper Annotation Profile.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Co-Author · Contribution Tracker</span>
+        <span><b>주요 표준</b> LTI 1.3 · Caliper</span>
+        <span><b>출처</b> Canvas Collaborations Guide</span>
+      </div>
+    </article>
+
+    <!-- F-033 -->
+    <article class="feat" id="F-033">
+      <div class="feat-head">
+        <span class="feat-id">F-033</span>
+        <span class="feat-name">공지(Announcements)</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">코스·섹션·그룹 단위로 공지 메시지를 RSS·이메일·앱 알림과 함께 일괄 전달.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-033 UX flow">
+          <defs>
+            <marker id="a033" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a033)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a033)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a033)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a033)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수 공지 작성</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">대상 + 예약</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">개인화 요약</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">학생 맥락별 변환</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">대상·민감도</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">FERPA 필터</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">개인화 알림 카드</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">RSS/Email/Push</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">발송 + 확인</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">읽음/응답 이력</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">공지 작성 → AI 학생별 맞춤 요약 → 민감도 검증 → 멀티채널 발송 → 확인 이력</text>
+        </svg>
+      </div>
+
+      <div class="plain">교수님이 긴 공지를 올리면 AI가 학생마다 다르게 요약해 줍니다. 예를 들어 "이번 주 시험 일정"이라는 공지를 보면, 이미 다 알고 있는 학생에게는 짧게, 처음 보는 학생에게는 자세하게 보여줍니다. 학생은 자기에게 꼭 필요한 정보만 깔끔하게 받게 됩니다.</div>
+
+      <div class="tech">에이전트: Announcement Personalizer (학생 컨텍스트 분류기). 도구: <code>announcements</code> · <code>account_notifications</code> · <code>announcement_external_feeds</code>. 표준: RSS 2.0, IMS Caliper Notification, WCAG 2.1.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Announcement Personalizer</span>
+        <span><b>주요 표준</b> RSS 2.0 · Caliper</span>
+        <span><b>출처</b> Canvas Announcements API + Guides</span>
+      </div>
+    </article>
+
+    <!-- F-034 -->
+    <article class="feat" id="F-034">
+      <div class="feat-head">
+        <span class="feat-id">F-034</span>
+        <span class="feat-name">동시 편집 협업 문서/위키</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">여러 학습자가 같은 문서·위키를 실시간 공동 편집하고 버전 이력을 보존.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-034 UX flow">
+          <defs>
+            <marker id="a034" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a034)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a034)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a034)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a034)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">동시 편집</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">팀 위키</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">충돌 머지</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">+ 표절 검토</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">기여도 측정</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">사람/AI 분리</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">변경·코멘트 UI</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">해결 표시·되돌리기</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">위키 버전</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 작성자 식별</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">동시 편집 → AI 충돌 머지·표절 점검 → 기여도 분리 → 협업 UI → 변경 이력</text>
+        </svg>
+      </div>
+
+      <div class="plain">여러 학생이 같은 문서를 동시에 쓰면 자주 충돌이 납니다. AI가 자동으로 충돌을 합쳐주고, 혹시 인터넷에서 복사한 문장은 없는지도 살펴봅니다. 누가 얼마나 썼는지가 명확해서 무임승차가 어렵고, 옛 버전으로 되돌리기도 쉽습니다.</div>
+
+      <div class="tech">에이전트: Conflict Merger + Plagiarism Scanner + Contribution Tracker. 도구: CRDT (Yjs/Automerge) · 위키 버전 DB · 표절 검사 API. 표준: IMS Caliper Annotation, Markdown/HTML 위키 표준.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Merger · Plagiarism · Tracker</span>
+        <span><b>주요 표준</b> CRDT · Caliper</span>
+        <span><b>출처</b> EDUCAUSE 2025 Horizon Report</span>
+      </div>
+    </article>
+
+    <!-- F-035 -->
+    <article class="feat" id="F-035">
+      <div class="feat-head">
+        <span class="feat-id">F-035</span>
+        <span class="feat-name">그룹(Groups) 구성 및 그룹 작업 공간</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">학습자를 그룹으로 분할하여 그룹 공지·페이지·파일·토론·과제를 독립적으로 운영.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-035 UX flow">
+          <defs>
+            <marker id="a035" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a035)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a035)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a035)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a035)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수 그룹 세트</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">학생 프로파일 입력</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">동료 매칭 AI</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">강점·다양성 편성</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">공정성 검증</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">편향 + 동의</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">그룹 작업공간</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">+ 역할 카드</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">그룹 메타</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 편성 근거</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">그룹 세트 → AI 동료 매칭 → 공정성 검증 → 작업공간 + 역할 → 편성 근거 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">팀 프로젝트는 누구와 함께하는지가 중요합니다. AI가 학생들의 강점·관심사·학습 스타일을 보고 균형 잡힌 팀을 자동 추천합니다. "이 학생은 발표를, 저 학생은 분석을 잘 한다"처럼 역할도 제안하니, 모두가 자기 자리를 찾기 쉽습니다.</div>
+
+      <div class="tech">에이전트: Peer Matcher + Role Assigner. 도구: <code>groups</code> · <code>group_categories</code> · 학습자 프로파일 DB. 표준: IMS LIS 그룹 모델, Caliper Group Profile, 편향 감사 로그.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Peer Matcher · Role Assigner</span>
+        <span><b>주요 표준</b> IMS LIS · Caliper</span>
+        <span><b>출처</b> Canvas Groups Guide</span>
+      </div>
+    </article>
+
+    <!-- F-036 -->
+    <article class="feat" id="F-036">
+      <div class="feat-head">
+        <span class="feat-id">F-036</span>
+        <span class="feat-name">회의(Conferences) 실시간 화상 수업</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">BigBlueButton 등으로 실시간 화상 강의·화면 공유·녹화·다중 발표자를 운영.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-036 UX flow">
+          <defs>
+            <marker id="a036" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a036)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a036)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a036)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a036)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">교수·학생 참여</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">실시간 화상</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">AI 부조교</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">자막 + Q&A 보조</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">녹화·프라이버시</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">동의 + 보존정책</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">실시간 자막 패널</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">발언 시각화</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">학습 노트</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">자동 요약 + 녹화</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">화상 수업 → AI 부조교 자막·Q&A → 프라이버시 검증 → 자막 UI → 학습 노트 자동 생성</text>
+        </svg>
+      </div>
+
+      <div class="plain">화상 수업 중에 AI가 자동으로 자막을 달아주고, 학생이 채팅으로 질문하면 간단한 건 즉시 답해줍니다. 수업이 끝나면 AI가 핵심 내용을 요약한 학습 노트를 자동으로 만들어 코스에 올립니다. 결석한 학생도 무엇이 있었는지 빠르게 따라잡을 수 있습니다.</div>
+
+      <div class="tech">에이전트: Live Captioning + Q&A Assistant + Note Summarizer. 도구: <code>conferences</code> · BigBlueButton · WebRTC · Whisper STT. 표준: IMS LTI 1.3, WCAG 2.1 자막, FERPA 녹화 보존.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Captioner · Q&A Assistant · Summarizer</span>
+        <span><b>주요 표준</b> LTI 1.3 · WCAG 2.1</span>
+        <span><b>출처</b> Canvas Conferences Guide</span>
+      </div>
+    </article>
+
+    <!-- F-037 -->
+    <article class="feat" id="F-037">
+      <div class="feat-head">
+        <span class="feat-id">F-037</span>
+        <span class="feat-name">동기 화상 강의(웹컨퍼런싱) 내장</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">Zoom·BigBlueButton·Teams 등을 LMS 코스에서 직접 예약·실행·녹화·자막 처리.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-037 UX flow">
+          <defs>
+            <marker id="a037" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a037)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a037)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a037)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a037)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">Zoom·Teams 시작</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">LMS 일정에서</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">회의록·발언분석</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">자동 다국어 번역</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">출석 자동 캡처</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">+ 외부 도구 토큰</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">녹화 + 챕터 UI</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">모바일 참여 카드</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">출석 + 발언시간</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">활동 데이터 통합</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">미팅 시작 → AI 회의록·번역 → 출석 자동 캡처 → 녹화 챕터 → 활동 데이터 누적</text>
+        </svg>
+      </div>
+
+      <div class="plain">Zoom이나 Teams 같은 외부 화상 도구도 LMS 안에서 바로 쓸 수 있습니다. 출석은 자동으로 체크되고, 다국어 자막이 실시간으로 나오며, 녹화본은 챕터별로 나뉘어 학생들이 원하는 부분만 다시 볼 수 있습니다. 누가 얼마나 발언했는지도 자동 분석돼 교수님 부담을 줄여줍니다.</div>
+
+      <div class="tech">에이전트: Meeting Note Generator + Multilingual Captioner + Attendance Capturer. 도구: <code>conferences</code> · LTI 1.3 외부 도구(Zoom/Teams) · Caliper 이벤트 통합. 표준: LTI Advantage 1.3, IMS Caliper 1.2.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Note Gen · Captioner · Attendance</span>
+        <span><b>주요 표준</b> LTI Advantage 1.3 · Caliper</span>
+        <span><b>출처</b> Blackboard LMS Evaluation 2024</span>
+      </div>
+    </article>
+
+    <!-- F-038 -->
+    <article class="feat" id="F-038">
+      <div class="feat-head">
+        <span class="feat-id">F-038</span>
+        <span class="feat-name">토론(Discussion) 게시판</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">토론 주제·그룹 토론·평가형 토론·익명 토론, 스레드 답글·좋아요·구독을 지원.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-038 UX flow">
+          <defs>
+            <marker id="a038" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a038)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a038)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a038)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a038)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">학생 토론 게시</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">스레드 답글</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">모더레이터 AI</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">균형·요약·시드 질문</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">유해·익명성</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">정책 필터</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">토론 트리·맵</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">발언 평등성 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">토론 메타</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">참여도/요약</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">토론 게시 → AI 모더레이터 균형·요약 → 유해성 필터 → 토론 트리 → 참여도 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">토론 게시판은 종종 몇 명만 떠들고 나머지는 조용합니다. AI 진행자가 발언이 적은 학생에게 부드럽게 질문을 던지고, 너무 길어진 토론은 핵심만 요약해 새로운 학생도 쉽게 참여하게 합니다. 모두가 골고루 참여하는 건강한 토론이 가능해집니다.</div>
+
+      <div class="tech">에이전트: Discussion Moderator + Thread Summarizer + Equality Tracker. 도구: <code>discussion_topics</code> · 익명 토큰 매핑 · 유해성 분류기. 표준: IMS Caliper Annotation, Discussion Forum Profile.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Moderator · Summarizer · Equality Tracker</span>
+        <span><b>주요 표준</b> IMS Caliper</span>
+        <span><b>출처</b> Canvas Discussion Topics API + Guides</span>
+      </div>
+    </article>
+
+    <!-- F-039 -->
+    <article class="feat" id="F-039">
+      <div class="feat-head">
+        <span class="feat-id">F-039</span>
+        <span class="feat-name">다단계 토론·그룹 워크스페이스</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">코스·섹션·소그룹 단위로 토론 스레드와 협업 작업공간을 분리·관리.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-039 UX flow">
+          <defs>
+            <marker id="a039" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a039)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a039)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a039)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a039)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">팀별 다단계 스레드</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">답글·인용</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">협력 학습 지표</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">이탈자 탐지</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">그룹 권한</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">팀 단위 스코프</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">팀 페이지 + 채점</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">+ 흐름 시각화</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">기여도 지표</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 토론 흐름</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">팀별 스레드 → AI 협력지표·이탈자 탐지 → 그룹 권한 검증 → 시각화 UI → 기여도 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">대형 강의에서 팀별로 따로 토론을 하면 누가 잘 참여하는지 보기 어렵습니다. AI가 각 팀의 토론을 지켜보다 "이 학생은 일주일째 말이 없네요"라고 교수에게 알리고, 토론 흐름을 시각적으로 보여줍니다. 교수님은 어디에 개입해야 할지 한눈에 알 수 있습니다.</div>
+
+      <div class="tech">에이전트: Team Activity Monitor + Dropout Detector + Flow Visualizer. 도구: <code>discussion_topics</code> · <code>groups</code> · 그래프 시각화. 표준: IMS Caliper Discussion Profile, 협력 학습 메타데이터.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Activity Monitor · Dropout Detector</span>
+        <span><b>주요 표준</b> IMS Caliper</span>
+        <span><b>출처</b> Gartner Peer Insights · Blackboard Learn 2024</span>
+      </div>
+    </article>
+
+    <!-- F-040 -->
+    <article class="feat" id="F-040">
+      <div class="feat-head">
+        <span class="feat-id">F-040</span>
+        <span class="feat-name">실시간 화상·콘퍼런스 연동</span>
+        <span class="feat-cat">Discussion & Collaboration</span>
+      </div>
+      <p class="feat-desc">BigBlueButton 등 화상 회의 도구를 코스에 임베드해 수업·튜터링 세션을 운영.</p>
+
+      <div class="feat-svg">
+        <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-040 UX flow">
+          <defs>
+            <marker id="a040" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#5A6478"/>
+            </marker>
+          </defs>
+          <rect x="10"  y="60" width="140" height="80" rx="8" fill="#1E2761"/>
+          <rect x="170" y="60" width="140" height="80" rx="8" fill="#F96167"/>
+          <rect x="330" y="60" width="140" height="80" rx="8" fill="#6D2E46"/>
+          <rect x="490" y="60" width="140" height="80" rx="8" fill="#028090"/>
+          <rect x="650" y="60" width="140" height="80" rx="8" fill="#131838"/>
+          <line x1="150" y1="100" x2="170" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a040)"/>
+          <line x1="310" y1="100" x2="330" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a040)"/>
+          <line x1="470" y1="100" x2="490" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a040)"/>
+          <line x1="630" y1="100" x2="650" y2="100" stroke="#5A6478" stroke-width="2" marker-end="url(#a040)"/>
+          <text x="80"  y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2761">User</text>
+          <text x="240" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#F96167">Agent</text>
+          <text x="400" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#6D2E46">L7 Gate</text>
+          <text x="560" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#028090">Generative UX</text>
+          <text x="720" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#131838">Ledger</text>
+          <text x="80"  y="95"  text-anchor="middle" font-size="11" fill="#FFF">튜터링 세션 시작</text>
+          <text x="80"  y="115" text-anchor="middle" font-size="10" fill="#CADCFC">교수·소그룹</text>
+          <text x="240" y="95"  text-anchor="middle" font-size="11" fill="#FFF">세션 요약 AI</text>
+          <text x="240" y="115" text-anchor="middle" font-size="10" fill="#FFE7E8">자막 + 하이라이트</text>
+          <text x="400" y="95"  text-anchor="middle" font-size="11" fill="#FFF">녹화 보존 정책</text>
+          <text x="400" y="115" text-anchor="middle" font-size="10" fill="#FFF">동의 + 보존 기한</text>
+          <text x="560" y="95"  text-anchor="middle" font-size="11" fill="#FFF">세션 카드 + 챕터</text>
+          <text x="560" y="115" text-anchor="middle" font-size="10" fill="#FFF">핵심 질문 표시</text>
+          <text x="720" y="95"  text-anchor="middle" font-size="11" fill="#FFF">참여 로그</text>
+          <text x="720" y="115" text-anchor="middle" font-size="10" fill="#CADCFC">+ 자동 노트</text>
+          <text x="400" y="180" text-anchor="middle" font-size="11" fill="#5A6478" font-style="italic">튜터링 시작 → AI 자막·하이라이트 → 녹화 정책 → 챕터 카드 → 참여+노트 기록</text>
+        </svg>
+      </div>
+
+      <div class="plain">교수님과 1대1 또는 소그룹 튜터링도 LMS 안에서 바로 열 수 있습니다. AI가 대화를 듣고 자막을 만들면서, 중요한 부분은 자동으로 하이라이트하고 핵심 질문을 골라줍니다. 세션이 끝나면 깔끔한 정리 노트가 코스에 저장돼 복습용으로 활용할 수 있습니다.</div>
+
+      <div class="tech">에이전트: Session Summarizer + Highlight Extractor + Captioner. 도구: <code>conferences</code> · BigBlueButton REST · Whisper STT · 챕터링 알고리즘. 표준: LTI 1.3, WCAG 2.1 자막, FERPA 보존.</div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Generative Activity Workspace</code> · <code>Learner-built App Studio</code> · <code>Tool / Agent Connector Layer</code></div><ol class="ev-list"><li><span class="ev-id">simclass_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.naacl-long.520.pdf" target="_blank" rel="noopener">Simulating Classroom Education with LLM-Empowered Agents</a><div class="ev-sum">core classroom simulation baseline for the agent harness</div></li><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">teaching_sim_formative_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.aimecon-main.23.pdf" target="_blank" rel="noopener">Generative AI Teaching Simulations as Formative Assessment Tools within Pre…</a><div class="ev-sum">model for rehearsal and formative assessment of teaching practice</div></li></ol></div>
+  <div class="feat-meta">
+        <span><b>관여 에이전트</b> Summarizer · Highlight · Captioner</span>
+        <span><b>주요 표준</b> LTI 1.3 · WCAG 2.1 · FERPA</span>
+        <span><b>출처</b> Canvas web_conference / conferences API</span>
+      </div>
+    </article>
+
+  </section>
+
+
+<nav class="pagenav">
+  <a href="03_assignment_quiz.html" class="pn-prev"><span class="pn-label">← 이전 카테고리</span><span class="pn-title">Assignment & Quiz (F-022~030)</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="05_assessment_grading.html" class="pn-next"><span class="pn-label">다음 카테고리 →</span><span class="pn-title">Assessment & Grading (F-041~050)</span></a>
+</nav>
+</main>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>AI-Native LMS · 100 Features</h5>
+      <p>04 Discussion & Collaboration · 10 features (F-031 ~ F-040)</p>
+    </div>
+    <div>
+      <h5>Navigate</h5>
+      <p><a href="03_assignment_quiz.html">← 03 Assignment & Quiz</a> · <a href="05_assessment_grading.html">05 Assessment & Grading →</a></p>
+    </div>
+    <div>
+      <h5>Build</h5>
+      <p>v0.3 · 2026-05 · Phase B-1 Agent</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

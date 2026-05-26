@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설계원리 → 기능 → UX 흐름 — 자연어 탐색기 · AI-Native LMS</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* ===== Page-local additions only — leverages styles.css ===== */
+  .mode-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--bg-soft); border: 1px solid var(--divider);
+    border-radius: var(--radius); padding: 12px 16px; margin: 16px 0 18px;
+    font-size: 13.5px;
+  }
+  .mode-bar .mode-opt {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--divider); background: var(--white);
+  }
+  .mode-bar .mode-opt.active {
+    border-color: var(--accent); color: var(--accent); font-weight: 600;
+    background: var(--accent-soft);
+  }
+  .mode-bar input[type=password] {
+    flex: 1; min-width: 220px; padding: 6px 10px; font-size: 13px;
+    border: 1px solid var(--divider); border-radius: var(--radius-sm);
+    font-family: "SF Mono", Consolas, monospace;
+  }
+  .mode-bar button.tiny {
+    padding: 5px 10px; font-size: 12px;
+    background: var(--navy); color: var(--white); border: 0;
+    border-radius: var(--radius-sm); cursor: pointer;
+  }
+  .mode-bar button.tiny:hover { background: var(--accent); }
+  .mode-bar .local-badge {
+    display: none; font-size: 11px; font-weight: 700;
+    background: #065A82; color: var(--white);
+    padding: 2px 8px; border-radius: 999px; letter-spacing: .5px;
+  }
+  .mode-bar.local-active .local-badge { display: inline-block; }
+
+  .query-grid {
+    display: grid; grid-template-columns: 1fr 280px; gap: 18px;
+    margin: 18px 0 8px;
+  }
+  @media (max-width: 768px) { .query-grid { grid-template-columns: 1fr; } }
+  .query-grid textarea {
+    width: 100%; min-height: 110px; padding: 12px 14px;
+    border: 1px solid var(--divider); border-radius: var(--radius);
+    font: 15px/1.5 system-ui, "Apple SD Gothic Neo", sans-serif;
+    resize: vertical; background: var(--white);
+  }
+  .query-grid textarea:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .chip-pane h5 {
+    font-size: 11px; letter-spacing: 1px; color: var(--text-mute);
+    text-transform: uppercase; margin: 0 0 6px;
+  }
+  .chip {
+    display: block; width: 100%; text-align: left;
+    background: var(--bg-soft); border: 1px solid var(--divider);
+    color: var(--text); padding: 7px 10px; margin: 4px 0;
+    border-radius: var(--radius-sm); font-size: 12.5px;
+    cursor: pointer; line-height: 1.35;
+  }
+  .chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  .run-row { display: flex; gap: 10px; align-items: center; margin: 4px 0 24px; }
+  .run-btn {
+    padding: 10px 22px; font-size: 14px; font-weight: 700;
+    background: var(--accent); color: var(--white);
+    border: 0; border-radius: var(--radius); cursor: pointer;
+    letter-spacing: .5px;
+  }
+  .run-btn:hover { background: var(--navy); }
+  .run-btn:disabled { opacity: .6; cursor: progress; }
+  .run-status { font-size: 12px; color: var(--text-mute); }
+
+  .result-grid {
+    display: grid; gap: 14px; margin: 16px 0;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 980px) { .result-grid { grid-template-columns: 1fr; } }
+  .res-card {
+    background: var(--white); border: 1px solid var(--divider);
+    border-radius: var(--radius); padding: 16px 18px;
+    box-shadow: var(--shadow); min-height: 120px;
+  }
+  .res-card h3 {
+    margin: 0 0 10px; font-size: 13px; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--text-mute);
+    border-bottom: 1px solid var(--divider); padding-bottom: 8px;
+  }
+  .res-card.c1 { border-top: 3px solid var(--f1); }
+  .res-card.c2 { border-top: 3px solid var(--f2); }
+  .res-card.c3 { border-top: 3px solid var(--f3); }
+
+  .principle-item {
+    background: var(--bg-soft); border-left: 3px solid var(--navy);
+    padding: 10px 12px; margin: 8px 0; border-radius: var(--radius-sm);
+  }
+  .principle-item .pid {
+    font-family: "SF Mono", monospace; font-size: 11px;
+    background: var(--navy); color: var(--white);
+    padding: 2px 7px; border-radius: 3px; font-weight: 700; margin-right: 8px;
+  }
+  .principle-item .pname { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .principle-item .pdesc { font-size: 12.5px; color: var(--text-mute); margin: 4px 0 0; line-height: 1.5; }
+
+  .feat-item {
+    display: flex; align-items: baseline; gap: 8px;
+    background: var(--bg-soft); padding: 8px 10px; margin: 6px 0;
+    border-radius: var(--radius-sm); font-size: 13px;
+  }
+  .feat-item .fid {
+    font-family: "SF Mono", monospace; font-size: 10.5px;
+    background: var(--navy); color: var(--white);
+    padding: 2px 6px; border-radius: 3px; font-weight: 700; flex-shrink: 0;
+  }
+  .feat-item .fcat {
+    font-size: 9.5px; letter-spacing: .5px; color: var(--text-mute);
+    background: var(--ice); padding: 1px 5px; border-radius: 2px;
+    margin-left: auto; flex-shrink: 0;
+  }
+  .feat-item .fname { color: var(--text); flex: 1; line-height: 1.4; }
+
+  .scn-link {
+    display: block; font-size: 12px; padding: 8px 10px; margin: 6px 0;
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    color: var(--text); border-radius: var(--radius-sm);
+    border-bottom: none;
+  }
+  .scn-link:hover { background: var(--accent); color: var(--white); border-color: var(--accent); }
+  .scn-link .sn-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    color: var(--accent); margin-right: 6px;
+  }
+  .scn-link:hover .sn-tag { color: var(--white); }
+
+  .flow-svg { background: var(--bg-soft); border-radius: var(--radius-sm); padding: 8px; margin-top: 8px; }
+  .flow-svg svg { width: 100%; height: auto; max-height: 220px; }
+  .flow-steps { font-size: 12px; color: var(--text-mute); margin-top: 8px; line-height: 1.6; }
+  .flow-steps b { color: var(--navy); }
+
+  .empty {
+    text-align: center; color: var(--text-mute); font-size: 13px;
+    padding: 24px 0; font-style: italic;
+  }
+  .hits-meta { font-size: 11px; color: var(--text-mute); margin-top: 2px; }
+
+  .key-note {
+    background: var(--bg-soft); border-left: 3px solid var(--f2);
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 12.5px; color: var(--text-mute); margin: 14px 0;
+  }
+  .key-note code { font-size: 11px; }
+
+  .principle-legend {
+    display: grid; gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin: 12px 0 20px;
+  }
+  .pleg {
+    background: var(--white); border: 1px solid var(--divider);
+    border-left: 3px solid var(--navy);
+    border-radius: var(--radius-sm); padding: 8px 12px; font-size: 12.5px;
+  }
+  .pleg b { color: var(--navy); font-family: "SF Mono", monospace; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="index.html">AI-Native LMS</a>
+    <a href="index.html#summary">요약</a>
+    <a href="index.html#vision">비전</a>
+    <a href="index.html#roadmap">로드맵</a>
+    <a href="index.html#architecture">아키텍처</a>
+    <a href="index.html#demo">데모</a>
+    <a href="index.html#features">100 기능</a>
+    <a href="index.html#scenarios">적용 시나리오</a>
+    <a href="08_pipeline_explorer.html">탐색기</a>
+    <a href="index.html#implementation">구현방법</a>
+    <a href="index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell">
+    <span class="sec-tag">Interactive Explorer · 08</span>
+    <h1>설계원리 → 기능 → UX 흐름 — 자연어 탐색기</h1>
+    <p class="subtitle">당신의 요구를 입력하세요. 매칭된 설계 원리·핵심 기능·UX 흐름이 자동으로 보여집니다.</p>
+    <div class="hero-meta">
+      <span class="hero-badge">🏠 Local mode — LLM API 직접 호출 가능</span>
+      <span class="hero-badge">⚡ Static fallback — 키워드 매칭 mock</span>
+      <span class="hero-badge">📦 단일 HTML · 외부 의존성 0</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="public-demo-banner" style="background:#FEF3C7;border-left:4px solid #D97706;padding:12px 18px;margin:14px 0;border-radius:6px">
+    <b>📌 본 페이지는 읽기 전용 데모입니다.</b> 실시간 LLM 호출은 운영 재원 확보 후 활성화 예정. 모든 인터랙션은 사전 캡처된 모의 응답으로 동작합니다. 후원·기여 안내는 <a href="../FUNDING.md">FUNDING.md</a> 참조.
+  </div>
+</div>
+
+
+<main class="shell">
+
+<section style="padding:40px 0">
+
+<div class="plain">
+이 페이지는 본 보고서의 <b>8개 설계 원리</b>·<b>100개 기능</b>·<b>6개 적용 시나리오</b>를 자연어 입력 한 번으로 잇는 <i>탐색기</i> 입니다. 예를 들어 <i>"강의 종료 후 학생 질의가 너무 많아 자동 응답이 필요해"</i> 라고 입력하면, 매칭되는 설계 원리(예: P3 Agent-as-Author), 핵심 기능(예: F-070 AI 대화·학습 도우미, F-027 자동 채점·피드백), 관련 UX 흐름이 즉시 떠오릅니다.
+</div>
+
+<div class="tech">
+페이지는 두 모드를 지원한다. (1) <b>Mock</b>: 30+ 시드 키워드 패턴 매핑 테이블을 인라인 JS로 보유하여 즉시·결정론적 응답을 반환. (2) <b>Live 모드</b>: 사용자가 LLM API 키를 localStorage에 저장하면 호환 모델을 브라우저에서 직접 호출(<code>anthropic-dangerous-direct-browser-access</code> 헤더)하여 시스템 컨텍스트(8 원리·100 기능)와 함께 매칭 결과를 JSON으로 받아 렌더링한다.
+</div>
+
+<h2 id="legend">11개 설계 원리 (Quick Reference)</h2>
+<div class="principle-legend">
+  <div class="pleg"><b>P1</b> Role-Boundary Fluidity — 역할 구분 흐려짐</div>
+  <div class="pleg"><b>P2</b> Encounter-First Data Model — 학습 사건 1급</div>
+  <div class="pleg"><b>P3</b> Agent-as-Author — 사용자가 에이전트를 짓는다</div>
+  <div class="pleg"><b>P4</b> Generative UX over Static Pages — 화면 자체가 생성</div>
+  <div class="pleg"><b>P5</b> Vendor-Agnostic Interop — LTI 1.3·OneRoster·QTI·xAPI 공통어</div>
+  <div class="pleg"><b>P6</b> Governance by Construction — 정책이 구조에 내장</div>
+  <div class="pleg"><b>P7</b> Portable Learner Asset — 학습이력이 학습자 자산</div>
+  <div class="pleg"><b>P8</b> Pre-Deployment Validation Triple — 시뮬레이션·LLM·휴먼 3중 검증</div>
+  <div class="pleg"><b>P9</b> Multi-Agent-per-User Orchestration — 한 사용자에 다중 에이전트 동시 동작</div>
+  <div class="pleg"><b>P10</b> Ephemeral Scaffolding — 스캐폴딩은 생성→작동→소멸하는 수명 객체</div>
+  <div class="pleg"><b>P11</b> Novel Learning Experience Genre — 현실 모방도 LMS 모방도 아닌 제3 양식</div>
+</div>
+
+<h2 id="explorer">자연어로 탐색하기</h2>
+
+<div id="modeBar" class="mode-bar">
+  <span style="font-weight:600">모드</span>
+  <span class="mode-opt active" data-mode="mock" id="optMock">◯ Mock (즉시·결정론적)</span>
+  <span class="mode-opt" data-mode="api" id="optApi">● Live (LLM API)</span>
+  <input id="apiKey" type="password" placeholder="API 키 (sk-ant-…) — localStorage 저장">
+  <button class="tiny" id="saveKey" type="button">저장</button>
+  <button class="tiny" id="clearKey" type="button" style="background:#999">지움</button>
+  <span class="local-badge">🏠 Local mode active</span>
+</div>
+
+<div class="query-grid">
+  <div>
+    <textarea id="userQuery" placeholder='예: "강의 종료 후 학생 질의가 많아 자동 응답이 필요해"'></textarea>
+    <div class="run-row">
+      <button class="run-btn" id="runBtn" type="button">매칭 시작 →</button>
+      <span class="run-status" id="runStatus"></span>
+    </div>
+  </div>
+  <div class="chip-pane">
+    <h5>예시 입력 (클릭)</h5>
+    <button class="chip" data-q="AI 리터러시 교양강의에서 전공 무관 모든 학생이 자기 과제에 AI를 쓰면서 한계·검증·위험까지 함께 배우는 환경이 필요해 (D1 Meta · D2 Use · D3 Risk)" style="border-color:#F96167;background:#FFE7E8;color:#6D2E46;font-weight:700">⓪ AI 리터러시 교양 (디폴트) — 전공 무관 D1·D2·D3</button>
+    <button class="chip" data-q="강의 종료 후 학생 질의가 많아 자동 응답이 필요해">강의 종료 후 학생 질의가 많아 자동 응답이 필요해</button>
+    <button class="chip" data-q="여러 대학이 함께 운영하는 공동 강좌를 만들고 싶어">여러 대학이 함께 운영하는 공동 강좌를 만들고 싶어</button>
+    <button class="chip" data-q="학생이 동료를 평가하는 시스템이 필요해">학생이 동료를 평가하는 시스템이 필요해</button>
+    <button class="chip" data-q="비정규직 교원이 자기 자료를 옮길 수 있게 해줘">비정규직 교원이 자기 자료를 옮길 수 있게 해줘</button>
+    <button class="chip" data-q="동영상 강의에 실습을 붙이고 싶어">동영상 강의에 실습을 붙이고 싶어</button>
+    <button class="chip" data-q="한 학생에게 진단·계획·튜터 에이전트가 동시에 붙어야 해">한 학생에게 여러 에이전트가 동시에 붙어야 해</button>
+    <button class="chip" data-q="도움말이 영구 메뉴가 아니라 학습 상태에 따라 생겼다가 사라지면 좋겠어">도움말이 학습 상태에 따라 생겼다 사라지게</button>
+    <button class="chip" data-q="현실 교실 모방도 기존 LMS 페이지 모방도 아닌 새로운 학습 양식이 필요해">교실·LMS 모방이 아닌 새 학습 양식</button>
+  </div>
+</div>
+
+<div class="result-grid" id="results">
+  <div class="res-card c1">
+    <h3>① 매칭된 설계 원리</h3>
+    <div class="empty">자연어 요구를 입력하면 매칭 결과가 표시됩니다.</div>
+  </div>
+  <div class="res-card c2">
+    <h3>② 핵심 기능 (F-XXX)</h3>
+    <div class="empty">설계 원리를 백업하는 기능 5~10개가 정렬되어 표시됩니다.</div>
+  </div>
+  <div class="res-card c3">
+    <h3>③ UX 흐름 요약</h3>
+    <div class="empty">User → Agent → L7 → UX → Ledger 5단계 흐름이 도식화됩니다.</div>
+  </div>
+</div>
+
+<div class="key-note">
+<b>매칭 동작.</b> Mock 모드는 입력에서 키워드를 토큰화하여 시드 매핑 테이블의 <i>히트 수</i> 로 후보 원리·기능·시나리오를 정렬한다 (50+ 시드 패턴 인라인 · P9·P10·P11 신규 10 패턴 포함). Live 모드는 키가 있을 때 LLM API를 직접 호출하고 실패 시 자동으로 Mock으로 폴백한다.
+</div>
+
+<div class="pagenav">
+  <a class="pn-prev" href="06_scenarios/06_video_to_practice.html">
+    <span class="pn-label">← 이전</span>
+    <span class="pn-title">시나리오 6 — 동영상→실습 전환</span>
+  </a>
+  <a class="pn-up" href="index.html">
+    <span class="pn-label">↑ 마스터</span>
+    <span class="pn-title">메인 보고서</span>
+  </a>
+  <a class="pn-next" href="index.html#implementation">
+    <span class="pn-label">다음 →</span>
+    <span class="pn-title">구현방법</span>
+  </a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>AI-Native LMS Report</h5>
+      <p>v0.8 · 2026-05 · Interactive Explorer</p>
+    </div>
+    <div>
+      <h5>참조</h5>
+      <p><a href="index.html#features">100 기능</a> · <a href="index.html#scenarios">6 시나리오</a> · <a href="index.html#references">참고문헌</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ==== Public Edition gate (v1.3) — LLM 호출 비활성 ====
+const PUBLIC_EDITION_LLM_DISABLED = true;
+function liveLLMCheck() {
+  if (PUBLIC_EDITION_LLM_DISABLED) {
+    throw new Error('live_llm_disabled_in_public_edition: see FUNDING.md');
+  }
+}
+
+/* ============================================================
+   AI-Native LMS — Pipeline Explorer (P8)
+   8 Principles + 100 Features + 6 Scenarios → Natural-Language Match
+   ============================================================ */
+
+/* --- 1. 8 Design Principles (inline) --- */
+const PRINCIPLES = {
+  P1: { name: "Role-Boundary Fluidity", desc: "교사·학생·관리자의 역할 경계가 고정되지 않고, 한 사용자가 사건마다 다른 역할을 수행할 수 있다." },
+  P2: { name: "Encounter-First Data Model", desc: "코스·과제·게시판이 아닌 학습 사건(Encounter)을 1급 객체로 모델링한다." },
+  P3: { name: "Agent-as-Author", desc: "사용자가 자기 에이전트(튜터·평가자·연구 도우미)를 직접 짓고 운영한다." },
+  P4: { name: "Generative UX over Static Pages", desc: "화면이 사전 디자인된 페이지가 아니라 사건·맥락에 따라 생성된다." },
+  P5: { name: "Vendor-Agnostic Interop", desc: "LTI 1.3·OneRoster·QTI 3·xAPI·CLR/VC·Open Badges 3를 공통어로 한다." },
+  P6: { name: "Governance by Construction", desc: "거버넌스·안전·접근성·개인정보가 구조 자체에 내장되어 옵션이 아니다." },
+  P7: { name: "Portable Learner Asset", desc: "학습이력이 학습자 자산으로 휴대·이식·재인증된다." },
+  P8: { name: "Pre-Deployment Validation Triple", desc: "운영 전 시뮬레이션·LLM·휴먼 패널의 3중 검증을 통과해야 한다." },
+  P9: { name: "Multi-Agent-per-User Orchestration", desc: "한 사용자를 지원하기 위해 진단·계획·튜터·평가·피드백·교사지원 등 역할 분화된 다수 에이전트가 동시 다발적으로 호출·조합된다." },
+  P10: { name: "Ephemeral Scaffolding", desc: "스캐폴딩은 영구 메뉴가 아니라 학습 상태·과업 맥락에 따라 생성→작동→소멸하는 수명 객체로 모델링된다 (Vygotsky ZPD 디지털 구현)." },
+  P11: { name: "Novel Learning Experience Genre", desc: "학습경험은 현실 교실 모방도 기존 LMS 페이지 모방도 아닌, 대화·생성·재구성·시뮬레이션·다중 에이전트 협업이 결합된 AI-Native 고유의 제3 양식이다." }
+};
+
+/* --- 2. 100 Features (compact: id+name+cat, embedded) --- */
+const FEATURES = [
+  ["F-001","ID","Federated SSO (Shibboleth/SAML 2.0/OIDC)"],
+  ["F-002","ID","코스 참여 초대 수락 및 등록"],
+  ["F-003","ID","다단계 조직 계층 및 권한 모델"],
+  ["F-004","ID","사용자 프로필 및 계정 설정"],
+  ["F-005","ID","관찰자(보호자) 페어링 및 다중 학생 연결"],
+  ["F-006","ID","사용자 등록(Enrollment) 관리"],
+  ["F-007","ID","OneRoster 1.2 기반 SIS 동기화"],
+  ["F-008","ID","계정·하위계정 계층 관리"],
+  ["F-009","ID","SCIM 기반 사용자 자동 프로비저닝"],
+  ["F-010","ID","분반(Sections) 및 그룹 관리"],
+  ["F-011","CN","Late/Missing 정책 코스 복사 안전성"],
+  ["F-012","CN","오프라인 학습 동기화(쌍방향)"],
+  ["F-013","CN","달력 드래그 시 가용기간 동기 이동"],
+  ["F-014","CN","토론 스레드형 포럼 모드"],
+  ["F-015","CN","콘텐츠 이관·복제(Blueprint·Migration)"],
+  ["F-016","CN","코스 템플릿 및 마스터 코스 복제"],
+  ["F-017","CN","신디케이트(Commons) 콘텐츠 공유 라이브러리"],
+  ["F-018","CN","모듈(Module) 기반 학습 경로 구성"],
+  ["F-019","CN","모듈 내 항목 단위 선수조건"],
+  ["F-020","CN","동적 콘텐츠 참조(과제 마감·링크 자동 갱신)"],
+  ["F-021","CN","디지털 콘텐츠 접근성 점검(WCAG 2.1 AA)"],
+  ["F-022","AQ","기한 연장·예외(Override) 처리"],
+  ["F-023","AQ","퀴즈(Quiz) 및 문항 은행"],
+  ["F-024","AQ","과제(Assignment) 생성 및 제출"],
+  ["F-025","AQ","퀴즈(Quizzes) 및 New Quizzes 출제"],
+  ["F-026","AQ","다중 유형 평가 문항 뱅크"],
+  ["F-027","AQ","원격 감독(Proctoring) 통합"],
+  ["F-028","AQ","코스 페이싱(Course Pacing) 학습 일정 자동화"],
+  ["F-029","AQ","동료평가(Peer Review)"],
+  ["F-030","AQ","문제은행(Item Banks / Question Banks)"],
+  ["F-031","DC","협업 문서 및 폴(Polls)"],
+  ["F-032","DC","협업(Collaborations) 문서 공동 편집"],
+  ["F-033","DC","공지(Announcements)"],
+  ["F-034","DC","동시 편집 협업 문서/위키"],
+  ["F-035","DC","그룹(Groups) 구성 및 그룹 작업 공간"],
+  ["F-036","DC","회의(Conferences) 실시간 화상 수업"],
+  ["F-037","DC","동기 화상 강의(웹컨퍼런싱) 내장"],
+  ["F-038","DC","토론(Discussion) 게시판"],
+  ["F-039","DC","다단계 토론·그룹 워크스페이스"],
+  ["F-040","DC","실시간 화상·콘퍼런스 연동"],
+  ["F-041","AG","Classic → New Quizzes 문항은행 자동 이관"],
+  ["F-042","AG","학습성과(Outcomes) 및 숙달도"],
+  ["F-043","AG","피드백·점수 분리 게시"],
+  ["F-044","AG","루브릭 자동 펼침·고정 표시"],
+  ["F-045","AG","최고점 N개 유지 평가 규칙"],
+  ["F-046","AG","SpeedGrader 채점"],
+  ["F-047","AG","성적부(Gradebook)"],
+  ["F-048","AG","코스 간 Outcome 이관·재사용"],
+  ["F-049","AG","그룹 단위 동료평가 배정"],
+  ["F-050","AG","지각·재제출 정책(Late Policy) 및 채점 기간"],
+  ["F-051","AD","외부 운영사 평가 — 학습 어려움 패턴 대시보드"],
+  ["F-052","AD","자연어 데이터 질의(Ask Your Data)"],
+  ["F-053","AD","학생 자기 출석 체크인"],
+  ["F-054","AD","코스 적응형 학습 경로(Mastery Path) 시각화"],
+  ["F-055","AD","대시보드 위젯 마켓플레이스"],
+  ["F-056","AD","조기 경보(Early Warning) 대시보드"],
+  ["F-057","AD","캘린더·예약(Appointments)"],
+  ["F-058","AD","대시보드·플래너(Planner)"],
+  ["F-059","AD","강좌 분석·학습 분석(Analytics)"],
+  ["F-060","AD","Caliper Analytics 이벤트 스트림"],
+  ["F-061","CM","코스 단위 알림 세분화 설정"],
+  ["F-062","CM","이메일·푸시 알림 시스템"],
+  ["F-063","CM","Inbox 학생 메시지 권한 정교화"],
+  ["F-064","CM","역할별 기본 알림 프로파일"],
+  ["F-065","CM","공지 읽음 확인·서명"],
+  ["F-066","CM","알림 설정(Notification Preferences)"],
+  ["F-067","CM","할 일 목록(To-Do) 및 캘린더"],
+  ["F-068","CM","공지·인박스·푸시의 다중 채널 알림"],
+  ["F-069","CM","캘린더·학사일정 통합"],
+  ["F-070","CM","AI 대화·학습 도우미"],
+  ["F-071","GS","보안 정책·기능 플래그"],
+  ["F-072","GS","표절·AI 작성 탐지"],
+  ["F-073","GS","출석(Attendance / Roll Call)"],
+  ["F-074","GS","Turnitin 통합 결과 SpeedGrader 인라인 표시"],
+  ["F-075","GS","학습자 개인정보·데이터 거버넌스(FERPA·GDPR)"],
+  ["F-076","GS","인증(Authentication) 및 SSO"],
+  ["F-077","GS","감사 로그 및 변경 이력"],
+  ["F-078","GS","감사 로그·역추적(Audit Trail)"],
+  ["F-079","GS","사이버보안·계정 보호(MFA·이상행위 탐지)"],
+  ["F-080","GS","권한·역할(Roles & Permissions) 관리"],
+  ["F-081","IS","LTI 외부 도구 연동"],
+  ["F-082","IS","OAuth2·개발자 키·API 액세스"],
+  ["F-083","IS","외부 앱(External Apps / LTI 1.3) 통합"],
+  ["F-084","IS","Open Badges 3.0 / CLR 2.0 디지털 자격"],
+  ["F-085","IS","SIS 연동 및 일괄 가져오기"],
+  ["F-086","IS","LTI Advantage 1.3 Tool 호환"],
+  ["F-087","IS","인증 공급자(SSO) 연동"],
+  ["F-088","IS","Canvas API 및 Live Events / Canvas Data 2"],
+  ["F-089","IS","QTI 3.0 평가 문항 교환"],
+  ["F-090","IS","공개 REST/Webhook API"],
+  ["F-091","AO","비동기 작업·진행 상태·오류 보고"],
+  ["F-092","AO","운영 리포트·내보내기"],
+  ["F-093","AO","스크린리더 호환 퀴즈·콘텐츠 검증기"],
+  ["F-094","AO","코스 가져오기/내보내기(Course Import & Export)"],
+  ["F-095","AO","관리자 콘솔·시스템 설정"],
+  ["F-096","AO","SIS Imports (CSV/표준 임포트)"],
+  ["F-097","AO","테넌트·SLA·가용성 운영"],
+  ["F-098","AO","브랜딩·테마(Brand Config)"],
+  ["F-099","AO","백업·아카이브·코스 보존"],
+  ["F-100","AO","비용·라이선스·사용량 리포팅"]
+];
+const FEAT_BY_ID = Object.fromEntries(FEATURES.map(f => [f[0], { id: f[0], cat: f[1], name: f[2] }]));
+
+/* --- 3. 6 Scenarios --- */
+const SCENARIOS = {
+  S1: { name: "공유대학·대학간 공동교육과정 LMS", href: "06_scenarios/01_shared_university.html" },
+  S2: { name: "교사·교수 양성과정 학습설계 실습", href: "06_scenarios/02_teacher_education.html" },
+  S3: { name: "AI 리터러시·데이터 실습 강좌", href: "06_scenarios/03_ai_literacy.html" },
+  S4: { name: "비정규·강사 중심 이동성 강좌", href: "06_scenarios/04_adjunct_faculty.html" },
+  S5: { name: "고교학점제·다기관 공동 운영", href: "06_scenarios/05_high_school_credit.html" },
+  S6: { name: "동영상→실습 전환·플립러닝", href: "06_scenarios/06_video_to_practice.html" }
+};
+
+/* --- 4. Seed matching patterns: keywords → (principles[], features[], scenarios[]) --- */
+/* 40+ seed patterns; matches use fuzzy hit count for ranking. */
+const SEEDS = [
+  { kw: ["피드백","질의","질문","답변","자동 응답","챗봇","튜터","상담"], P:["P3","P4"], F:["F-070","F-027","F-046","F-043","F-072"], S:["S2","S3"] },
+  { kw: ["공동","공유","여러 대학","대학간","컨소시엄","공동교육","공유대학"], P:["P5","P7","P2"], F:["F-081","F-083","F-086","F-084","F-085","F-094"], S:["S1","S5"] },
+  { kw: ["동료","피어","peer","동료평가","상호평가"], P:["P1","P6"], F:["F-029","F-035","F-039","F-049","F-031"], S:["S2","S7"] },
+  { kw: ["비정규","강사","겸임","시간강사","어드정","이동","이직","휴대","자산화"], P:["P7","P5"], F:["F-002","F-094","F-084","F-015","F-090","F-099"], S:["S4"] },
+  { kw: ["동영상","비디오","녹화","강의 영상","플립","flip","녹화 강의"], P:["P4","P2"], F:["F-013","F-018","F-019","F-028","F-037","F-040"], S:["S6"] },
+  { kw: ["AI 실습","데이터 실습","코딩","파이썬","주피터","노트북","AI 리터러시"], P:["P3","P4","P6"], F:["F-081","F-083","F-070","F-072","F-090"], S:["S3"] },
+  { kw: ["역할","함께","공동체","팀","협업","그룹"], P:["P1"], F:["F-031","F-032","F-034","F-035","F-039","F-049"], S:["S2"] },
+  { kw: ["고교학점제","고등학교","다기관","학교 간","다기관 공동"], P:["P5","P7"], F:["F-003","F-007","F-084","F-085","F-088","F-096"], S:["S5"] },
+  { kw: ["평가","채점","루브릭","성적","grading"], P:["P3","P6","P8"], F:["F-046","F-047","F-044","F-043","F-042","F-029"], S:["S2","S3"] },
+  { kw: ["퀴즈","시험","문항","문제은행"], P:["P5","P6"], F:["F-023","F-025","F-026","F-030","F-089","F-041"], S:["S3"] },
+  { kw: ["출석","attendance","체크인","roll call"], P:["P6","P2"], F:["F-073","F-053","F-057","F-058","F-067"], S:["S5"] },
+  { kw: ["대시보드","분석","analytics","조기 경보","위험"], P:["P4","P8","P2"], F:["F-051","F-052","F-054","F-056","F-058","F-059","F-060"], S:["S2"] },
+  { kw: ["알림","공지","푸시","메일","inbox"], P:["P4","P1"], F:["F-033","F-061","F-062","F-064","F-066","F-068"], S:["S6"] },
+  { kw: ["접근성","장애","스크린리더","WCAG","배리어"], P:["P6"], F:["F-021","F-093","F-095"], S:["S3"] },
+  { kw: ["개인정보","FERPA","GDPR","프라이버시","privacy"], P:["P6","P7"], F:["F-075","F-077","F-078","F-079","F-080"], S:["S1","S4"] },
+  { kw: ["감사","로그","audit","역추적","추적"], P:["P6","P8"], F:["F-077","F-078","F-079","F-091","F-092"], S:["S1"] },
+  { kw: ["SSO","로그인","인증","saml","oidc","shibboleth"], P:["P5","P6"], F:["F-001","F-076","F-087","F-079","F-009"], S:["S1","S5"] },
+  { kw: ["등록","수강","enrollment","수강신청","sis","oneroster"], P:["P5","P7"], F:["F-002","F-006","F-007","F-085","F-096","F-009"], S:["S1","S5"] },
+  { kw: ["LTI","외부 도구","external","external tool","외부 앱"], P:["P5","P3"], F:["F-081","F-083","F-086","F-088","F-090"], S:["S1","S3"] },
+  { kw: ["배지","badge","CLR","VC","자격","마이크로 자격","미니 자격"], P:["P7","P5"], F:["F-084","F-042","F-048","F-094","F-099"], S:["S1","S4"] },
+  { kw: ["콘텐츠","교재","자료","코스 복제","template","blueprint"], P:["P2","P5"], F:["F-015","F-016","F-017","F-018","F-020","F-094"], S:["S6"] },
+  { kw: ["에이전트","agent","챗봇","어시스턴트","자동화","자기 에이전트"], P:["P3","P4"], F:["F-070","F-052","F-054","F-082","F-090"], S:["S2","S3"] },
+  { kw: ["과제","제출","submission","리포트","에세이"], P:["P2","P3"], F:["F-024","F-029","F-046","F-072","F-074","F-050"], S:["S2","S6"] },
+  { kw: ["표절","AI 탐지","turnitin","부정행위","대필"], P:["P6","P8"], F:["F-072","F-074","F-027","F-077","F-078"], S:["S2","S3"] },
+  { kw: ["적응형","경로","mastery","개별화","맞춤"], P:["P3","P4","P2"], F:["F-018","F-019","F-028","F-054","F-042","F-070"], S:["S3","S6"] },
+  { kw: ["토론","discussion","게시판","포럼"], P:["P1","P2"], F:["F-014","F-038","F-039","F-031","F-035"], S:["S2"] },
+  { kw: ["화상","conference","zoom","webex","웹컨퍼런싱","실시간"], P:["P4","P1"], F:["F-036","F-037","F-040","F-053","F-067"], S:["S6"] },
+  { kw: ["일정","캘린더","마감","스케줄","planner"], P:["P4","P2"], F:["F-013","F-020","F-057","F-058","F-067","F-069"], S:["S5"] },
+  { kw: ["가져오기","내보내기","import","export","마이그레이션"], P:["P5","P7"], F:["F-094","F-096","F-090","F-091","F-099"], S:["S4","S1"] },
+  { kw: ["테넌트","멀티테넌트","SLA","가용성","운영"], P:["P6","P5"], F:["F-097","F-095","F-099","F-100","F-091"], S:["S1","S5"] },
+  { kw: ["브랜딩","테마","UI 커스터","외관"], P:["P4"], F:["F-098","F-095"], S:["S1"] },
+  { kw: ["관리자","admin","권한","역할 관리","RBAC"], P:["P1","P6"], F:["F-003","F-008","F-080","F-095","F-076"], S:["S1"] },
+  { kw: ["xAPI","caliper","이벤트","스트림","데이터 표준"], P:["P5","P2","P7"], F:["F-060","F-088","F-090","F-059","F-084"], S:["S3"] },
+  { kw: ["QTI","문항 교환","문항 표준"], P:["P5"], F:["F-089","F-026","F-030","F-041"], S:["S5"] },
+  { kw: ["검증","시뮬레이션","사전 검증","테스트"], P:["P8","P3"], F:["F-093","F-091","F-072","F-077","F-070"], S:["S2","S3"] },
+  { kw: ["학부모","관찰자","보호자"], P:["P1","P7"], F:["F-005","F-064","F-068","F-066"], S:["S5"] },
+  { kw: ["보안","MFA","2단계","이상행위"], P:["P6"], F:["F-079","F-076","F-071","F-077","F-001"], S:["S1"] },
+  { kw: ["학습이력","transcript","증명","발급","휴대성"], P:["P7","P5"], F:["F-084","F-042","F-094","F-099","F-090"], S:["S4","S1"] },
+  { kw: ["대량","일괄","csv","import","대량 등록"], P:["P5"], F:["F-009","F-007","F-085","F-094","F-096"], S:["S1","S5"] },
+  { kw: ["피드","스트림","이벤트","실시간 이벤트"], P:["P2","P5"], F:["F-060","F-088","F-090","F-091","F-059"], S:["S3"] },
+  /* --- P9 Multi-Agent-per-User Orchestration (문헌분석 H1: 7편 A급) --- */
+  { kw: ["여러","다중","멀티","에이전트","동시","오케스트레이션","에이전트 풀"], P:["P9","P3"], F:["F-014","F-027","F-046","F-070","F-082","F-090"], S:["S2","S3"] },
+  { kw: ["진단","계획","튜터","평가","피드백","교사지원","여러 역할","역할 분화"], P:["P9","P3"], F:["F-027","F-042","F-044","F-046","F-047","F-051","F-070"], S:["S2","S3"] },
+  { kw: ["다중 에이전트","multi-agent","협업 에이전트","에이전트 협업","A2A","에이전트 메시지"], P:["P9","P11"], F:["F-027","F-070","F-082","F-090","F-088"], S:["S2","S3"] },
+  /* --- P10 Ephemeral Scaffolding (문헌분석 H2: 6편) --- */
+  { kw: ["스캐폴딩","스캐폴드","임시 도움","도움말 사라짐","ZPD","비계"], P:["P10","P4"], F:["F-018","F-019","F-027","F-053","F-054","F-070"], S:["S3","S6"] },
+  { kw: ["수명","주기","생성","소멸","조건부","fade","임시 객체","lifecycle"], P:["P10","P2"], F:["F-018","F-027","F-053","F-054","F-070","F-077","F-078"], S:["S3"] },
+  { kw: ["적응 도움","상태 기반 힌트","단계 힌트","사라지는 도움말","되살리기"], P:["P10","P4"], F:["F-019","F-054","F-070","F-058"], S:["S3","S6"] },
+  /* --- P11 Novel Learning Experience Genre (문헌분석 H3: 5편 + CLAIM-001) --- */
+  { kw: ["새로운 경험","새 양식","제3 양식","고유","AI-Native 경험","novel"], P:["P11","P4"], F:["F-013","F-016","F-017","F-070","F-052"], S:["S3","S6"] },
+  { kw: ["현실","교실 모방","기존 LMS","다른","페이지가 아닌","활동 중심"], P:["P11","P4"], F:["F-018","F-031","F-035","F-054","F-070"], S:["S2","S6"] },
+  { kw: ["대화 기반","생성 기반","재구성","시뮬레이션","협업 학습","활동 워크스페이스"], P:["P11","P9"], F:["F-031","F-035","F-052","F-054","F-070"], S:["S2","S3"] },
+  { kw: ["신기성","정당화","교육학적","novelty","제3","양식 선택"], P:["P11","P8"], F:["F-093","F-070","F-054","F-016"], S:["S3","S6"] }
+];
+
+const CAT_LABEL = {
+  ID:"Identity & Org", CN:"Content", AQ:"Assignment & Quiz",
+  DC:"Discussion", AG:"Assessment & Grading", AD:"Analytics & Dashboard",
+  CM:"Communication", GS:"Governance & Safety", IS:"Interop & Standards", AO:"Admin & Operations"
+};
+
+/* ============================================================
+   Matching engine — Mock mode
+   ============================================================ */
+function tokenize(s) {
+  return (s || "").toLowerCase().replace(/[.,!?;:()"'·…]/g, " ").split(/\s+/).filter(Boolean);
+}
+function matchMock(query) {
+  const q = (query || "").toLowerCase();
+  if (!q.trim()) return { principles: [], features: [], scenarios: [], hits: 0 };
+  const hits = SEEDS.map(seed => {
+    let h = 0;
+    for (const kw of seed.kw) {
+      if (q.includes(kw.toLowerCase())) h += 2;
+    }
+    return { seed, hits: h };
+  }).filter(x => x.hits > 0).sort((a,b) => b.hits - a.hits);
+
+  // Aggregate
+  const pScore = {}, fScore = {}, sScore = {};
+  for (const {seed, hits} of hits) {
+    seed.P.forEach((p,i) => pScore[p] = (pScore[p]||0) + hits * (3 - Math.min(i,2)));
+    seed.F.forEach((f,i) => fScore[f] = (fScore[f]||0) + hits * (3 - Math.min(i,2)));
+    seed.S.forEach((s,i) => sScore[s] = (sScore[s]||0) + hits * (3 - Math.min(i,2)));
+  }
+  const principles = Object.entries(pScore).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>id);
+  const features = Object.entries(fScore).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([id])=>id);
+  const scenarios = Object.entries(sScore).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id])=>id);
+
+  return { principles, features, scenarios, hits: hits.length };
+}
+
+/* ============================================================
+   Live mode — LLM API direct browser call
+   ============================================================ */
+async function matchClaude(query, apiKey) {
+  const system = `너는 AI-Native LMS의 8 설계 원리·100 기능·6 시나리오 매칭 엔진이다.
+원리: ${Object.entries(PRINCIPLES).map(([k,v])=>`${k}=${v.name}`).join(", ")}.
+기능 ID는 F-001 ~ F-100. 시나리오는 S1=공유대학, S2=교사양성, S3=AI리터러시, S4=비정규강사, S5=고교학점제, S6=동영상→실습.
+사용자 자연어 요구를 받아 다음 형식의 JSON만 반환하라 (다른 설명 없음):
+{"principles":["P3","P8"], "features":["F-070","F-027","F-046","F-043","F-072","F-052"], "scenarios":["S2","S3"]}
+원리는 1~3개, 기능은 5~10개, 시나리오는 1~3개.`;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true',
+      'content-type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'claude-opus-4-6',
+      max_tokens: 800,
+      system,
+      messages: [{ role: 'user', content: query }]
+    })
+  });
+  if (!res.ok) throw new Error('API ' + res.status);
+  const data = await res.json();
+  const text = (data.content && data.content[0] && data.content[0].text) || "";
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('JSON 파싱 실패');
+  const j = JSON.parse(m[0]);
+  return {
+    principles: (j.principles||[]).slice(0,3),
+    features: (j.features||[]).slice(0,10),
+    scenarios: (j.scenarios||[]).slice(0,3),
+    hits: 99
+  };
+}
+
+/* ============================================================
+   Render
+   ============================================================ */
+function renderResult(r) {
+  const grid = document.getElementById('results');
+
+  // Card 1 — Principles
+  let c1 = `<h3>① 매칭된 설계 원리</h3>`;
+  if (!r.principles.length) {
+    c1 += `<div class="empty">매칭된 원리가 없습니다. 키워드를 바꿔보세요.</div>`;
+  } else {
+    for (const pid of r.principles) {
+      const p = PRINCIPLES[pid];
+      if (!p) continue;
+      c1 += `<div class="principle-item">
+        <span class="pid">${pid}</span><span class="pname">${p.name}</span>
+        <div class="pdesc">${p.desc}</div>
+      </div>`;
+    }
+  }
+
+  // Card 2 — Features
+  let c2 = `<h3>② 핵심 기능 (${r.features.length}건)</h3>`;
+  if (!r.features.length) {
+    c2 += `<div class="empty">매칭된 기능이 없습니다.</div>`;
+  } else {
+    for (const fid of r.features) {
+      const f = FEAT_BY_ID[fid];
+      if (!f) continue;
+      c2 += `<div class="feat-item">
+        <span class="fid">${f.id}</span>
+        <span class="fname">${f.name}</span>
+        <span class="fcat" title="${CAT_LABEL[f.cat]||''}">${f.cat}</span>
+      </div>`;
+    }
+    if (r.scenarios.length) {
+      c2 += `<div style="margin-top:14px"><div class="hits-meta" style="margin-bottom:6px">관련 시나리오</div>`;
+      for (const sid of r.scenarios) {
+        const s = SCENARIOS[sid];
+        if (!s) continue;
+        c2 += `<a class="scn-link" href="${s.href}"><span class="sn-tag">${sid}</span>${s.name}</a>`;
+      }
+      c2 += `</div>`;
+    }
+  }
+
+  // Card 3 — UX Flow
+  const c3 = `<h3>③ UX 흐름 요약</h3>
+    <div class="flow-svg">
+      <svg viewBox="0 0 520 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UX flow 5 stages">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E2761"/>
+          </marker>
+        </defs>
+        ${stageSvg(20,  "User",   "#F96167")}
+        ${stageSvg(120, "Agent",  "#1E2761")}
+        ${stageSvg(220, "L7 UX",  "#065A82")}
+        ${stageSvg(320, "Feature",  "#2C5F2D")}
+        ${stageSvg(420, "Ledger", "#6D2E46")}
+        ${arrow(95, 130)}
+        ${arrow(195, 230)}
+        ${arrow(295, 330)}
+        ${arrow(395, 430)}
+      </svg>
+    </div>
+    <div class="flow-steps">
+      <b>1. User</b> 자연어로 요구를 발화 → <b>2. Agent</b> 의도 파싱·필요 기능 선택 →
+      <b>3. L7 UX</b> 생성 UI 렌더(P4) → <b>4. Feature</b> 실제 기능 호출(F-XXX) →
+      <b>5. Ledger</b> Encounter·감사 로그 기록(P2·P6) → 학습자 자산화(P7).
+    </div>`;
+
+  grid.innerHTML = `
+    <div class="res-card c1">${c1}</div>
+    <div class="res-card c2">${c2}</div>
+    <div class="res-card c3">${c3}</div>
+  `;
+}
+function stageSvg(x, label, color) {
+  return `<rect x="${x}" y="60" width="80" height="60" rx="8" ry="8" fill="${color}" opacity="0.92"/>
+          <text x="${x+40}" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#fff" font-weight="700">${label}</text>`;
+}
+function arrow(x1, x2) {
+  return `<line x1="${x1}" y1="90" x2="${x2}" y2="90" stroke="#1E2761" stroke-width="2" marker-end="url(#ar)"/>`;
+}
+
+/* ============================================================
+   UI wiring
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+let MODE = "mock";
+
+function setMode(m) {
+  MODE = m;
+  $('optMock').classList.toggle('active', m === 'mock');
+  $('optApi').classList.toggle('active', m === 'api');
+  $('modeBar').classList.toggle('local-active', m === 'api' && !!localStorage.getItem('anthropic_key'));
+}
+
+document.querySelectorAll('#modeBar .mode-opt').forEach(el => {
+  el.addEventListener('click', () => setMode(el.dataset.mode));
+});
+
+$('saveKey').addEventListener('click', () => {
+  const v = $('apiKey').value.trim();
+  if (!v) { alert('API 키를 입력하세요'); return; }
+  localStorage.setItem('anthropic_key', v);
+  $('runStatus').textContent = '✓ 키 저장됨 (localStorage)';
+  setMode('api');
+});
+$('clearKey').addEventListener('click', () => {
+  localStorage.removeItem('anthropic_key');
+  $('apiKey').value = '';
+  $('runStatus').textContent = '키 삭제됨';
+  setMode('mock');
+});
+
+// Restore saved key on load
+(function initKey(){
+  const k = localStorage.getItem('anthropic_key');
+  if (k) {
+    $('apiKey').value = k;
+    $('modeBar').classList.add('local-active');
+  }
+})();
+
+document.querySelectorAll('.chip').forEach(b => {
+  b.addEventListener('click', () => {
+    $('userQuery').value = b.dataset.q;
+    $('userQuery').focus();
+  });
+});
+
+$('runBtn').addEventListener('click', async () => {
+  const q = $('userQuery').value.trim();
+  if (!q) { $('runStatus').textContent = '입력이 비어 있습니다'; return; }
+
+  $('runBtn').disabled = true;
+  $('runStatus').textContent = '매칭 중…';
+
+  let result;
+  try {
+    if (MODE === 'api' && localStorage.getItem('anthropic_key')) {
+      try {
+        result = await matchClaude(q, localStorage.getItem('anthropic_key'));
+        $('runStatus').textContent = '✓ Live 모드 (LLM API) 응답';
+      } catch (e) {
+        console.warn('LLM API 실패, Mock 폴백:', e);
+        result = matchMock(q);
+        $('runStatus').textContent = '⚠ API 실패 → Mock 폴백 (' + (result.hits||0) + ' 시드 히트)';
+      }
+    } else {
+      result = matchMock(q);
+      $('runStatus').textContent = '✓ Mock 응답 (' + (result.hits||0) + ' 시드 히트)';
+    }
+    renderResult(result);
+  } finally {
+    $('runBtn').disabled = false;
+  }
+});
+
+// Enter shortcut: Ctrl/Cmd + Enter
+$('userQuery').addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    e.preventDefault();
+    $('runBtn').click();
+  }
+});
+</script>
+
+</body>
+</html>

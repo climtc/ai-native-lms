@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 · Communication &amp; Notification — AI-Native LMS 100 기초 기능</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    /* ===== Flow SVG — local tokens ===== */
+    .flow text { font-family: system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    .flow .step-box { fill: #FFFFFF; stroke: #1E2761; stroke-width: 1.5; }
+    .flow .step-box.coral { stroke: #F96167; }
+    .flow .step-box.berry { stroke: #6D2E46; }
+    .flow .step-box.teal { stroke: #028090; }
+    .flow .step-box.navy-fill { fill: #1E2761; }
+    .flow .step-num {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      fill: #5A6478;
+    }
+    .flow .step-num.on-dark { fill: #CADCFC; }
+    .flow .step-title { font-size: 12.5px; font-weight: 700; fill: #1E2761; }
+    .flow .step-title.on-dark { fill: #FFFFFF; }
+    .flow .step-sub { font-size: 10.5px; fill: #5A6478; }
+    .flow .step-sub.on-dark { fill: #CADCFC; }
+    .flow .arrow { stroke: #1E2761; stroke-width: 1.5; fill: none; }
+    .flow .arrow.dashed { stroke-dasharray: 4 3; stroke: #6D2E46; }
+    .flow .arrow-head { fill: #1E2761; }
+    .flow .arrow-head.dashed { fill: #6D2E46; }
+    .flow .agent-band {
+      fill: #FFE7E8; stroke: #F96167; stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .flow .agent-label {
+      font-size: 10px; font-weight: 700; fill: #F96167;
+      letter-spacing: 0.8px;
+    }
+    .flow .channel-chip { font-size: 9.5px; font-weight: 600; fill: #028090; }
+    .flow .pri-high { fill: #F96167; font-weight: 700; }
+    .flow .lane-label {
+      font-size: 10px; font-weight: 700; fill: #6D2E46;
+      letter-spacing: 1px;
+    }
+    .cat-intro {
+      background: linear-gradient(135deg, #FFE7E8 0%, #FFF6F6 100%);
+      border-left: 5px solid #F96167;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin: 18px 0 28px;
+    }
+    .cat-intro h3 { margin-top: 0; color: #1E2761; }
+    .cat-intro .legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;
+      font-size: 12px; color: #5A6478;
+    }
+    .cat-intro .legend span {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cat-intro .legend i {
+      width: 12px; height: 12px; border-radius: 3px; display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#sitemap">사이트맵</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell">
+    <p class="sec-tag" style="color: var(--ice);">Category 07 · F-061 ~ F-070</p>
+    <h1>Communication &amp; Notification</h1>
+    <p class="subtitle">알림 세분화 · 다채널 집계 · 우선순위 — Notification Orchestrator 에이전트</p>
+    <div class="hero-meta">
+      <span class="hero-badge">10 features</span>
+      <span class="hero-badge">5-step UX flow</span>
+      <span class="hero-badge">SVG 800×200</span>
+      <span class="hero-badge">Notification Orchestrator</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="shell">
+    <p class="sec-tag">Category Overview</p>
+    <h2>알림은 더이상 "이벤트→발송"이 아니다</h2>
+
+    <div class="cat-intro">
+      <h3>이 카테고리의 핵심 가설</h3>
+      <p>
+        Canvas·Blackboard 세대의 알림은 <b>이벤트 단위 즉시 발송</b>이 기본값이라
+        사용자는 "전부 켜기/끄기" 양극단을 강요받았다. AI-Native LMS는
+        <b>Notification Orchestrator 에이전트</b>가 ① 코스·역할·시간대 컨텍스트로
+        <b>세분화</b>, ② 다채널 이벤트를 <b>집계·요약</b>, ③ 사용자 응답 패턴으로
+        <b>우선순위</b>를 학습해 "주의 자원"을 보호한다.
+      </p>
+      <div class="legend">
+        <span><i style="background:#1E2761"></i> Navy · 시스템 코어 단계</span>
+        <span><i style="background:#F96167"></i> Coral · Orchestrator 에이전트</span>
+        <span><i style="background:#028090"></i> Teal · 채널·전달 단계</span>
+        <span><i style="background:#6D2E46"></i> Berry · 설정·정책 단계</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-061 ===================== -->
+    <div class="feat" id="F-061">
+      <div class="feat-head">
+        <span class="feat-id">F-061</span>
+        <span class="feat-name">코스 단위 알림 세분화 설정</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">사용자가 코스별로 알림 채널·빈도·유형을 개별 조정할 수 있는 기능. 현 LMS의 '계정 단위 일괄 설정' 한계를 코스 단위로 분해한다.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-061 UX flow">
+          <!-- Agent band -->
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 코스별 응답 패턴 학습 → 자동 추천</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">코스 카드</text>
+          <text class="step-title" x="32" y="108">[알림] 아이콘</text>
+          <text class="step-sub" x="32" y="130">학습자가 특정</text>
+          <text class="step-sub" x="32" y="144">코스에서만</text>
+          <text class="step-sub" x="32" y="158">설정 진입</text>
+
+          <!-- Step 2 -->
+          <rect class="step-box berry" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="192" y="68">STEP 2</text>
+          <text class="step-title" x="192" y="92">채널 토글</text>
+          <text class="step-sub" x="192" y="114">이메일 · 푸시</text>
+          <text class="step-sub" x="192" y="128">· SMS · 인앱</text>
+          <text class="channel-chip" x="192" y="150">[✓Email] [✓Push]</text>
+          <text class="channel-chip" x="192" y="162">[ ] SMS</text>
+
+          <!-- Step 3 (coral - agent) -->
+          <rect class="step-box coral navy-fill" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · AI</text>
+          <text class="step-title on-dark" x="352" y="92">유형별 추천</text>
+          <text class="step-sub on-dark" x="352" y="114">"채점 알림→즉시"</text>
+          <text class="step-sub on-dark" x="352" y="128">"토론→일일요약"</text>
+          <text class="step-sub on-dark" x="352" y="150">행동 로그 기반</text>
+          <text class="step-sub on-dark" x="352" y="164">자동 제안</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box teal" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">시간대 지정</text>
+          <text class="step-sub" x="512" y="114">주중/주말</text>
+          <text class="step-sub" x="512" y="128">야간 음소거</text>
+          <text class="step-sub" x="512" y="150">22:00 - 07:00</text>
+          <text class="step-sub" x="512" y="164">DND 적용</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">미리보기·</text>
+          <text class="step-title" x="672" y="108">저장</text>
+          <text class="step-sub" x="672" y="130">예상 알림 수</text>
+          <text class="step-sub" x="672" y="144">/주 표시 후</text>
+          <text class="step-sub" x="672" y="158">commit</text>
+
+          <!-- Arrows -->
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+          <!-- feedback dashed -->
+          <path class="arrow dashed" d="M780,170 Q780,190 400,190 L350,190" />
+          <polygon class="arrow-head dashed" points="352,186 352,194 346,190"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Pain Point:</b> 현재 알림이 사용자 단위라 멀티 코스·역할 사용자에게 '전부 켜기/끄기' 양극단만 강요 → 과부하 또는 누락.</span>
+        <span><b>Impl:</b> AI가 응답 패턴 학습 후 코스별 알림 정책을 자동 추천·재조정.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-062 ===================== -->
+    <div class="feat" id="F-062">
+      <div class="feat-head">
+        <span class="feat-id">F-062</span>
+        <span class="feat-name">이메일·푸시 알림 시스템 (AI 큐레이팅)</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">이벤트(과제 등록·성적 공개·메시지 등)에 대해 사용자가 채널·빈도를 설정하고 알림을 받는 핵심 인프라. AI가 주의 자원에 맞춰 큐레이팅.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-062 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 이벤트 → 채널 선택 → 빈도 큐레이팅 → 전송 → 학습</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">이벤트 발생</text>
+          <text class="step-sub" x="32" y="114">과제 등록</text>
+          <text class="step-sub" x="32" y="128">성적 공개</text>
+          <text class="step-sub" x="32" y="142">메시지 도착</text>
+          <text class="step-sub" x="32" y="160">→ Event Bus</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">채널 라우팅</text>
+          <text class="step-sub on-dark" x="192" y="114">사용자 선호 +</text>
+          <text class="step-sub on-dark" x="192" y="128">집중 시간대</text>
+          <text class="step-sub on-dark" x="192" y="142">반영해</text>
+          <text class="step-sub on-dark" x="192" y="160">채널 선택</text>
+
+          <!-- Step 3 (teal) -->
+          <rect class="step-box teal" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">발송 큐</text>
+          <text class="channel-chip" x="352" y="116">▶ Email</text>
+          <text class="channel-chip" x="352" y="130">▶ Push (APNs)</text>
+          <text class="channel-chip" x="352" y="144">▶ SMS</text>
+          <text class="channel-chip" x="352" y="158">▶ In-app</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">수신 로그</text>
+          <text class="step-sub" x="512" y="114">delivered /</text>
+          <text class="step-sub" x="512" y="128">opened /</text>
+          <text class="step-sub" x="512" y="142">bounce</text>
+          <text class="step-sub" x="512" y="160">comm_messages</text>
+
+          <!-- Step 5 (coral) -->
+          <rect class="step-box coral" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5 · AI</text>
+          <text class="step-title" x="672" y="92">학습 루프</text>
+          <text class="step-sub" x="672" y="114">미오픈 패턴</text>
+          <text class="step-sub" x="672" y="128">→ 빈도 자동</text>
+          <text class="step-sub" x="672" y="142">감속</text>
+          <text class="step-sub" x="672" y="160">→ STEP 2 갱신</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+          <path class="arrow dashed" d="M720,170 Q720,188 240,188 L210,188" />
+          <polygon class="arrow-head dashed" points="212,184 212,192 206,188"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas notification.rb · communication_channel.rb · resources/comm_messages</span>
+        <span><b>Impl:</b> 학습자 주의 자원에 맞춘 'AI 큐레이팅 알림'으로 재구성.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-063 ===================== -->
+    <div class="feat" id="F-063">
+      <div class="feat-head">
+        <span class="feat-id">F-063</span>
+        <span class="feat-name">Inbox 학생 메시지 권한 정교화</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">학생 메시지를 같은 섹션 교수/조교에게만, 또는 정의된 역할 매트릭스에 따라 라우팅. AI 트리아지로 의도(질문 vs 행정)도 자동 분류.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-063 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 권한 매트릭스 + AI 의도 트리아지 라우팅</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">권한 매트릭스</text>
+          <text class="step-sub" x="32" y="114">관리자가 역할</text>
+          <text class="step-sub" x="32" y="128">×수신자 범위</text>
+          <text class="step-sub" x="32" y="142">(섹션/그룹)</text>
+          <text class="step-sub" x="32" y="160">매핑 정의</text>
+
+          <!-- Step 2 -->
+          <rect class="step-box" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="192" y="68">STEP 2</text>
+          <text class="step-title" x="192" y="92">학생 작성</text>
+          <text class="step-sub" x="192" y="114">수신자 후보가</text>
+          <text class="step-sub" x="192" y="128">자동 축소 표시</text>
+          <text class="step-sub" x="192" y="148">"내 섹션 교수</text>
+          <text class="step-sub" x="192" y="162">2명만 보임"</text>
+
+          <!-- Step 3 (coral) -->
+          <rect class="step-box coral navy-fill" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · AI</text>
+          <text class="step-title on-dark" x="352" y="92">의도 분류</text>
+          <text class="step-sub on-dark" x="352" y="114">"이건 학습질문"</text>
+          <text class="step-sub on-dark" x="352" y="128">"이건 출석행정"</text>
+          <text class="step-sub on-dark" x="352" y="148">→ 최적 수신자</text>
+          <text class="step-sub on-dark" x="352" y="162">자동 제안</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box teal" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">전송·예외</text>
+          <text class="step-sub" x="512" y="114">전체 교수 대상</text>
+          <text class="step-sub" x="512" y="128">→ 승인 워크플로</text>
+          <text class="step-sub" x="512" y="148">정상 메시지는</text>
+          <text class="step-sub" x="512" y="162">즉시 전송</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">차단 통계</text>
+          <text class="step-sub" x="672" y="114">오발신 시도</text>
+          <text class="step-sub" x="672" y="128">로그·통계로</text>
+          <text class="step-sub" x="672" y="148">매트릭스 자동</text>
+          <text class="step-sub" x="672" y="162">개선 제안</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+          <path class="arrow dashed" d="M720,170 Q720,190 100,190 L90,190" />
+          <polygon class="arrow-head dashed" points="92,186 92,194 86,190"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Pain Point:</b> 학생이 코스 내 모든 강사·조교에게 메시지 발송 가능해 대형 멀티섹션 코스에서 과부하·오발신.</span>
+        <span><b>Source:</b> Canvas Community Idea #574246.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-064 ===================== -->
+    <div class="feat" id="F-064">
+      <div class="feat-head">
+        <span class="feat-id">F-064</span>
+        <span class="feat-name">역할별 기본 알림 프로파일</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">관리자가 학생·교수·조교 등 역할별 기본 알림 설정을 사전 정의해 일괄 배포. AI가 JD에서 '꼭 받아야 할 알림'을 추론해 초안 자동 생성.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-064 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 역할(JD) → 알림 매트릭스 추론 → 일괄 배포 → 오버라이드</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">콘솔 진입</text>
+          <text class="step-sub" x="32" y="114">관리자가</text>
+          <text class="step-sub" x="32" y="128">'알림 프로파일'</text>
+          <text class="step-sub" x="32" y="148">메뉴 선택</text>
+          <text class="step-sub" x="32" y="162">+ 역할 선택</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">초안 자동</text>
+          <text class="step-title on-dark" x="192" y="108">생성</text>
+          <text class="step-sub on-dark" x="192" y="130">역할 정의(JD)</text>
+          <text class="step-sub on-dark" x="192" y="144">읽고 채널×유형</text>
+          <text class="step-sub on-dark" x="192" y="160">매트릭스 제안</text>
+
+          <!-- Step 3 -->
+          <rect class="step-box" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">관리자 편집</text>
+          <text class="step-sub" x="352" y="114">AI 초안 수정</text>
+          <text class="step-sub" x="352" y="128">이름·설명 부여</text>
+          <text class="step-sub" x="352" y="148">오버라이드</text>
+          <text class="step-sub" x="352" y="162">허용 여부 토글</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box teal" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">배포</text>
+          <text class="step-sub" x="512" y="114">신규 사용자</text>
+          <text class="step-sub" x="512" y="128">자동 적용</text>
+          <text class="step-sub" x="512" y="148">기존 사용자</text>
+          <text class="step-sub" x="512" y="162">일괄 푸시</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">개인 조정</text>
+          <text class="step-sub" x="672" y="114">사용자가</text>
+          <text class="step-sub" x="672" y="128">F-061/F-066</text>
+          <text class="step-sub" x="672" y="148">으로 세부</text>
+          <text class="step-sub" x="672" y="162">오버라이드</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Pain Point:</b> 신규 사용자가 알림 의미 모른 채 시작해 중요 통지 누락 또는 스팸 수준 과부하.</span>
+        <span><b>Source:</b> Canvas Community Idea #1051.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-065 ===================== -->
+    <div class="feat" id="F-065">
+      <div class="feat-head">
+        <span class="feat-id">F-065</span>
+        <span class="feat-name">공지 읽음 확인·서명</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">공지에 '읽음 확인' 또는 '서명' 기능을 부여해 학생 인지 여부를 추적·증빙. AI가 공지의 중대성을 판별해 정책을 자동 제안.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-065 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 공지 중대성 판별 → 확인 정책 추천 → 미확인자 자동 리마인드</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">공지 작성</text>
+          <text class="step-sub" x="32" y="114">교수가 공지</text>
+          <text class="step-sub" x="32" y="128">초안 입력</text>
+          <text class="step-sub" x="32" y="148">[ ] 읽음 확인</text>
+          <text class="step-sub" x="32" y="162">필요 토글</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">중대성 분류</text>
+          <text class="step-sub on-dark" x="192" y="114">"시험 일정 변경"</text>
+          <text class="step-sub on-dark" x="192" y="128">→ <tspan class="pri-high">HIGH</tspan>, 자동 토글</text>
+          <text class="step-sub on-dark" x="192" y="148">"일반 안내"</text>
+          <text class="step-sub on-dark" x="192" y="162">→ LOW</text>
+
+          <!-- Step 3 (teal) -->
+          <rect class="step-box teal" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">학생 확인</text>
+          <text class="step-sub" x="352" y="114">공지 열람 후</text>
+          <text class="step-sub" x="352" y="128">[확인했습니다]</text>
+          <text class="step-sub" x="352" y="148">클릭 → 타임</text>
+          <text class="step-sub" x="352" y="162">스탬프 기록</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">대시보드</text>
+          <text class="step-sub" x="512" y="114">교수 화면에</text>
+          <text class="step-sub" x="512" y="128">확인률 87%</text>
+          <text class="step-sub" x="512" y="148">미확인자 명단</text>
+          <text class="step-sub" x="512" y="162">실시간 표시</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box coral" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5 · AI</text>
+          <text class="step-title" x="672" y="92">자동 리마인드</text>
+          <text class="step-sub" x="672" y="114">미확인자에게</text>
+          <text class="step-sub" x="672" y="128">개인화 메시지</text>
+          <text class="step-sub" x="672" y="148">+ 감사로그</text>
+          <text class="step-sub" x="672" y="162">CSV 내보내기</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Pain Point:</b> 현재는 unread 인디케이터뿐이라 시험·정책 변경 같은 중요 공지 인지를 증빙 불가.</span>
+        <span><b>Source:</b> Canvas Community thread #24195.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-066 ===================== -->
+    <div class="feat" id="F-066">
+      <div class="feat-head">
+        <span class="feat-id">F-066</span>
+        <span class="feat-name">알림 설정 (Notification Preferences)</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">이벤트별로 이메일·SMS·푸시 알림 빈도를 사용자가 직접 설정. AI가 행동·집중 시간대를 학습해 '알림 피로' 최소화.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-066 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 사용자 집중시간 학습 → 알림 피로도 최소화 · 스마트 빈도 조정</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">설정 진입</text>
+          <text class="step-sub" x="32" y="114">계정 설정 →</text>
+          <text class="step-sub" x="32" y="128">알림 환경설정</text>
+          <text class="step-sub" x="32" y="148">이벤트 카테고리</text>
+          <text class="step-sub" x="32" y="162">목록 표시</text>
+
+          <!-- Step 2 -->
+          <rect class="step-box" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="192" y="68">STEP 2</text>
+          <text class="step-title" x="192" y="92">채널 선택</text>
+          <text class="channel-chip" x="192" y="116">공지 → Email</text>
+          <text class="channel-chip" x="192" y="130">과제 → Push</text>
+          <text class="channel-chip" x="192" y="144">점수 → Push+Email</text>
+          <text class="channel-chip" x="192" y="158">토론 → In-app</text>
+
+          <!-- Step 3 -->
+          <rect class="step-box teal" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">빈도 설정</text>
+          <text class="step-sub" x="352" y="114">[즉시][일별]</text>
+          <text class="step-sub" x="352" y="128">[주별][없음]</text>
+          <text class="step-sub" x="352" y="148">추가 연락처</text>
+          <text class="step-sub" x="352" y="162">등록 가능</text>
+
+          <!-- Step 4 (coral) -->
+          <rect class="step-box coral navy-fill" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="512" y="68">STEP 4 · AI</text>
+          <text class="step-title on-dark" x="512" y="92">스마트 추천</text>
+          <text class="step-sub on-dark" x="512" y="114">"최근 7일 야간</text>
+          <text class="step-sub on-dark" x="512" y="128">알림 무응답"</text>
+          <text class="step-sub on-dark" x="512" y="148">→ 야간 DND</text>
+          <text class="step-sub on-dark" x="512" y="162">자동 제안</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">기기 토글</text>
+          <text class="step-sub" x="672" y="114">노트북·모바일</text>
+          <text class="step-sub" x="672" y="128">·태블릿별</text>
+          <text class="step-sub" x="672" y="148">푸시 on/off</text>
+          <text class="step-sub" x="672" y="162">저장</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas Basics Guide — Profile and User Settings.</span>
+        <span><b>Impl:</b> 사용자 행동·집중 시간대 학습으로 '알림 피로' 최소화하는 스마트 알림.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-067 ===================== -->
+    <div class="feat" id="F-067">
+      <div class="feat-head">
+        <span class="feat-id">F-067</span>
+        <span class="feat-name">할 일 목록 (To-Do) 및 캘린더</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">과제·이벤트·일정을 To-Do와 캘린더로 통합 표시하고 개인 일정을 함께 관리. AI가 '오늘의 우선순위 3개'를 자동 추출.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-067 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 학습량·난이도·개인 일정 → 우선순위 3개 자동 추출</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">항목 집계</text>
+          <text class="step-sub" x="32" y="114">과제·이벤트·</text>
+          <text class="step-sub" x="32" y="128">학사일정 +</text>
+          <text class="step-sub" x="32" y="148">개인 이벤트</text>
+          <text class="step-sub" x="32" y="162">통합 수집</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">우선순위화</text>
+          <text class="step-sub on-dark" x="192" y="114">마감·난이도·</text>
+          <text class="step-sub on-dark" x="192" y="128">학습 패턴</text>
+          <text class="step-sub on-dark" x="192" y="148">고려 "오늘 3개"</text>
+          <text class="step-sub on-dark" x="192" y="162">추출</text>
+
+          <!-- Step 3 -->
+          <rect class="step-box berry" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">To-Do 뷰</text>
+          <text class="step-sub" x="352" y="114">대시보드에</text>
+          <text class="step-sub" x="352" y="128">상위 3개 표시</text>
+          <text class="step-sub" x="352" y="148">+ 체크박스로</text>
+          <text class="step-sub" x="352" y="162">완료 처리</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box teal" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">캘린더 뷰</text>
+          <text class="step-sub" x="512" y="114">월·주·일 전환</text>
+          <text class="step-sub" x="512" y="128">+ 색상 분류</text>
+          <text class="step-sub" x="512" y="148">개인 이벤트</text>
+          <text class="step-sub" x="512" y="162">직접 추가</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">iCal 구독</text>
+          <text class="step-sub" x="672" y="114">개인 캘린더</text>
+          <text class="step-sub" x="672" y="128">앱(Google·</text>
+          <text class="step-sub" x="672" y="148">Outlook)에서</text>
+          <text class="step-sub" x="672" y="162">URL 구독</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas Student Guide — Dashboard / Calendar.</span>
+        <span><b>Impl:</b> AI가 학습량·난이도·개인 일정 종합 → '오늘 우선순위 3개' 자동 추출.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-068 ===================== -->
+    <div class="feat" id="F-068">
+      <div class="feat-head">
+        <span class="feat-id">F-068</span>
+        <span class="feat-name">공지·인박스·푸시의 다중 채널 알림</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">코스 공지·1:1 메시지·시스템 알림을 웹·이메일·앱 푸시로 분기 전달. AI 비서가 응답 패턴을 학습해 "중요·요약" 모드로 집계.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-068 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · 다중 채널 발신 → AI 집계 → "중요·요약" 묶음 전달</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box berry" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">발신 액션</text>
+          <text class="step-sub" x="32" y="114">공지 예약 발송</text>
+          <text class="step-sub" x="32" y="128">1:1·그룹 메시지</text>
+          <text class="step-sub" x="32" y="148">시스템 알림</text>
+          <text class="step-sub" x="32" y="162">→ 발신 큐</text>
+
+          <!-- Step 2 -->
+          <rect class="step-box teal" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="192" y="68">STEP 2</text>
+          <text class="step-title" x="192" y="92">채널 팬아웃</text>
+          <text class="channel-chip" x="192" y="116">▶ Web</text>
+          <text class="channel-chip" x="192" y="130">▶ Email</text>
+          <text class="channel-chip" x="192" y="144">▶ Push (mobile)</text>
+          <text class="channel-chip" x="192" y="158">▶ Inbox</text>
+
+          <!-- Step 3 (coral) -->
+          <rect class="step-box coral navy-fill" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · AI</text>
+          <text class="step-title on-dark" x="352" y="92">집계 모드</text>
+          <text class="step-sub on-dark" x="352" y="114">사용자 응답 패턴</text>
+          <text class="step-sub on-dark" x="352" y="128">학습 → 5개 알림</text>
+          <text class="step-sub on-dark" x="352" y="148">을 "중요·요약"</text>
+          <text class="step-sub on-dark" x="352" y="162">1건으로 묶음</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">긴급 분기</text>
+          <text class="step-sub" x="512" y="114">긴급 공지는</text>
+          <text class="step-sub" x="512" y="128">집계 우회 →</text>
+          <text class="step-sub" x="512" y="148">모든 채널 즉시</text>
+          <text class="step-sub" x="512" y="162">동시 송신</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">수신 통계</text>
+          <text class="step-sub" x="672" y="114">delivered /</text>
+          <text class="step-sub" x="672" y="128">read 추적</text>
+          <text class="step-sub" x="672" y="148">→ AI 학습</text>
+          <text class="step-sub" x="672" y="162">루프 갱신</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+          <path class="arrow dashed" d="M720,170 Q720,188 410,188 L410,170" />
+          <polygon class="arrow-head dashed" points="406,172 414,172 410,178"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> AUC LearnHub (2024-07); SuprSend "In-App vs Push" (2024).</span>
+        <span><b>Impl:</b> AI 비서가 폭주를 피하고 "중요·요약" 모드로 묶어 전달.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-069 ===================== -->
+    <div class="feat" id="F-069">
+      <div class="feat-head">
+        <span class="feat-id">F-069</span>
+        <span class="feat-name">캘린더·학사일정 통합</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">과제·시험·강의·학사일정이 한 캘린더에 통합되고 iCal·Google·Outlook과 동기화. AI 스케줄러가 마감 충돌·과부하 주차를 사전 경고.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-069 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · AI 스케줄러 — 마감 충돌·과부하 주차 사전 경고 + 재조정 옵션</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">자동 등록</text>
+          <text class="step-sub" x="32" y="114">코스 과제·시험</text>
+          <text class="step-sub" x="32" y="128">마감일이 캘린더</text>
+          <text class="step-sub" x="32" y="148">+ 학사 휴일</text>
+          <text class="step-sub" x="32" y="162">자동 반영</text>
+
+          <!-- Step 2 -->
+          <rect class="step-box berry" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="192" y="68">STEP 2</text>
+          <text class="step-title" x="192" y="92">외부 구독</text>
+          <text class="step-sub" x="192" y="114">iCal URL 또는</text>
+          <text class="step-sub" x="192" y="128">CalDAV로</text>
+          <text class="step-sub" x="192" y="148">Google·Outlook</text>
+          <text class="step-sub" x="192" y="162">양방향 동기화</text>
+
+          <!-- Step 3 (coral) -->
+          <rect class="step-box coral navy-fill" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · AI</text>
+          <text class="step-title on-dark" x="352" y="92">충돌 감지</text>
+          <text class="step-sub on-dark" x="352" y="114">"이 주차에 마감</text>
+          <text class="step-sub on-dark" x="352" y="128">5건 집중"</text>
+          <text class="step-sub on-dark" x="352" y="148">→ 과부하 경고</text>
+          <text class="step-sub on-dark" x="352" y="162">+ 재조정 제안</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box teal" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">교수 일괄</text>
+          <text class="step-title" x="512" y="108">이동</text>
+          <text class="step-sub" x="512" y="130">교수가 일정을</text>
+          <text class="step-sub" x="512" y="144">±N일 일괄 이동</text>
+          <text class="step-sub" x="512" y="162">시 영향 미리보기</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">변경 알림</text>
+          <text class="step-sub" x="672" y="114">학생에게 변경</text>
+          <text class="step-sub" x="672" y="128">사항 자동 발송</text>
+          <text class="step-sub" x="672" y="148">+ 외부 캘린더</text>
+          <text class="step-sub" x="672" y="162">즉시 동기화</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Blackboard "LMS Evaluation Checklist" (2024); Classter "Unified Academic Operations" (2024).</span>
+        <span><b>Impl:</b> AI 스케줄러 — 마감 충돌·과부하 주차 사전 경고·재조정.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-070 ===================== -->
+    <div class="feat" id="F-070">
+      <div class="feat-head">
+        <span class="feat-id">F-070</span>
+        <span class="feat-name">AI 대화·학습 도우미</span>
+        <span class="feat-cat">Communication · CM</span>
+      </div>
+      <p class="feat-desc">코스 맥락에 기반해 자연어로 학습·운영을 보조하는 AI 어시스턴트. AI-Native LMS의 1차 인터페이스로 격상, 모든 기능의 진입점이 되는 핵심 채널.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-070 UX flow">
+          <rect class="agent-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="agent-label" x="22" y="22">NOTIFICATION ORCHESTRATOR · AI 어시스턴트가 알림 발신자이자 1차 진입 UI — 양방향 대화로 처리</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">챗 세션 시작</text>
+          <text class="step-sub" x="32" y="114">사이드 패널·</text>
+          <text class="step-sub" x="32" y="128">단축키로 항상</text>
+          <text class="step-sub" x="32" y="148">접근 가능한</text>
+          <text class="step-sub" x="32" y="162">대화창 진입</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">컨텍스트</text>
+          <text class="step-title on-dark" x="192" y="108">바인딩</text>
+          <text class="step-sub on-dark" x="192" y="130">현재 코스·역할</text>
+          <text class="step-sub on-dark" x="192" y="144">·진행 모듈을</text>
+          <text class="step-sub on-dark" x="192" y="162">시스템 프롬프트화</text>
+
+          <!-- Step 3 -->
+          <rect class="step-box berry" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="352" y="68">STEP 3</text>
+          <text class="step-title" x="352" y="92">자연어 질의</text>
+          <text class="step-sub" x="352" y="114">"이번 주 과제</text>
+          <text class="step-sub" x="352" y="128">뭐 있어?"</text>
+          <text class="step-sub" x="352" y="148">"내일 시험</text>
+          <text class="step-sub" x="352" y="162">범위 요약해줘"</text>
+
+          <!-- Step 4 (coral) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · AI</text>
+          <text class="step-title" x="512" y="92">툴 호출</text>
+          <text class="step-sub" x="512" y="114">F-061~F-069 등</text>
+          <text class="step-sub" x="512" y="128">100 기능을 함수</text>
+          <text class="step-sub" x="512" y="148">툴로 노출 →</text>
+          <text class="step-sub" x="512" y="162">자동 실행·응답</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">이력·체험</text>
+          <text class="step-sub" x="672" y="114">대화 이력 검토</text>
+          <text class="step-sub" x="672" y="128">'AI 경험' 미리</text>
+          <text class="step-sub" x="672" y="148">체험 후 본 코스</text>
+          <text class="step-sub" x="672" y="162">에 활성화</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow" d="M320,110 L340,110"/>
+          <polygon class="arrow-head" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Tool / Agent Connector Layer</code> · <code>Governance, Audit & Safety Layer</code></div><ol class="ev-list"><li><span class="ev-id">svc-001</span> <span class="ev-yr">2025</span> <a href="https://modelcontextprotocol.io/specification/2025-06-18/architecture" target="_blank" rel="noopener">Model Context Protocol Architecture</a><div class="ev-sum">Client-host-server architecture separates AI hosts from tool/data servers with security boundaries; useful model for AI-Native LMS service l</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li><li><span class="ev-id">a4l_2025</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/pdf/2511.11877" target="_blank" rel="noopener">Evolution of A4L: A Data Architecture for AI-Augmented Learning</a><div class="ev-sum">technical bridge between LMS data AI tools and learning records</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas API resources/ai_conversations · resources/ai_experiences.</span>
+        <span><b>Impl:</b> 대체 — AI-Native LMS의 1차 인터페이스로 격상, 모든 기능의 진입점.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>AI-Native LMS · 100 기초 기능</h5>
+      <p>Category 07 · Communication &amp; Notification (F-061 ~ F-070)</p>
+    </div>
+    <div>
+      <h5>Next</h5>
+      <p><a href="08_governance_safety.html">→ 08 Governance &amp; Safety</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="pagenav">
+  <a href="06_analytics_dashboard.html" class="pn-prev"><span class="pn-label">← 이전 카테고리</span><span class="pn-title">Analytics & Dashboard (F-051~060)</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="08_governance_safety.html" class="pn-next"><span class="pn-label">다음 카테고리 →</span><span class="pn-title">Governance & Safety (F-071~080)</span></a>
+</nav>
+</body>
+</html>

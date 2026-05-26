@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>08 · Governance &amp; Safety — AI-Native LMS 100 기초 기능</title>
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    /* ===== Flow SVG — local tokens ===== */
+    .flow text { font-family: system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    .flow .step-box { fill: #FFFFFF; stroke: #1E2761; stroke-width: 1.5; }
+    .flow .step-box.coral { stroke: #F96167; }
+    .flow .step-box.berry { stroke: #6D2E46; }
+    .flow .step-box.teal { stroke: #028090; }
+    .flow .step-box.l7 {
+      stroke: #6D2E46; stroke-width: 2.5;
+      fill: #FBF2F5;
+    }
+    .flow .step-box.l7-primary {
+      stroke: #6D2E46; stroke-width: 3;
+      fill: #6D2E46;
+    }
+    .flow .step-num {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      fill: #5A6478;
+    }
+    .flow .step-num.on-dark { fill: #FFE7E8; }
+    .flow .step-num.l7 { fill: #6D2E46; }
+    .flow .step-title { font-size: 12.5px; font-weight: 700; fill: #1E2761; }
+    .flow .step-title.on-dark { fill: #FFFFFF; }
+    .flow .step-title.l7 { fill: #6D2E46; }
+    .flow .step-sub { font-size: 10.5px; fill: #5A6478; }
+    .flow .step-sub.on-dark { fill: #FFE7E8; }
+    .flow .step-sub.l7 { fill: #6D2E46; }
+    .flow .arrow { stroke: #1E2761; stroke-width: 1.5; fill: none; }
+    .flow .arrow.dashed { stroke-dasharray: 4 3; stroke: #6D2E46; }
+    .flow .arrow.l7 { stroke: #6D2E46; stroke-width: 2; }
+    .flow .arrow-head { fill: #1E2761; }
+    .flow .arrow-head.dashed { fill: #6D2E46; }
+    .flow .arrow-head.l7 { fill: #6D2E46; }
+    .flow .guardrail-band {
+      fill: #F3E5EC; stroke: #6D2E46; stroke-width: 1.2;
+      stroke-dasharray: 3 3;
+    }
+    .flow .l7-label {
+      font-size: 10px; font-weight: 800; fill: #6D2E46;
+      letter-spacing: 1px;
+    }
+    .flow .audit-chip { font-size: 9.5px; font-weight: 600; fill: #028090; }
+    .flow .perm-chip { font-size: 9.5px; font-weight: 600; fill: #1E2761; }
+    .flow .warn { fill: #F96167; font-weight: 700; }
+    .flow .graph-edge { stroke: #6D2E46; stroke-width: 1; fill: none; }
+    .flow .graph-node { fill: #6D2E46; }
+    .cat-intro {
+      background: linear-gradient(135deg, #F3E5EC 0%, #FBF2F5 100%);
+      border-left: 5px solid #6D2E46;
+      padding: 18px 22px;
+      border-radius: 8px;
+      margin: 18px 0 28px;
+    }
+    .cat-intro h3 { margin-top: 0; color: #1E2761; }
+    .cat-intro .legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;
+      font-size: 12px; color: #5A6478;
+    }
+    .cat-intro .legend span {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cat-intro .legend i {
+      width: 12px; height: 12px; border-radius: 3px; display: inline-block;
+    }
+    .l7-banner {
+      background: #6D2E46; color: #FFFFFF;
+      display: inline-block; padding: 3px 10px;
+      border-radius: 999px; font-size: 11px;
+      font-weight: 700; letter-spacing: 1px;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#sitemap">사이트맵</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="shell">
+    <p class="sec-tag" style="color: var(--ice);">Category 08 · F-071 ~ F-080</p>
+    <h1>Governance &amp; Safety</h1>
+    <p class="subtitle">L7이 1차 주체 — 권한 그래프 · 감사 로그 · 가드레일이 매 단계의 처리자</p>
+    <div class="hero-meta">
+      <span class="hero-badge">10 features</span>
+      <span class="hero-badge">5-step UX flow</span>
+      <span class="hero-badge">SVG 800×200</span>
+      <span class="hero-badge" style="background: rgba(109,46,70,.35); border-color: rgba(255,231,232,.5);">L7 PRIMARY ACTOR</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="shell">
+    <p class="sec-tag">Category Overview</p>
+    <h2>L7은 통과 단계가 아니라 <em>처리 주체</em>다</h2>
+
+    <div class="cat-intro">
+      <h3>이 카테고리의 핵심 가설<span class="l7-banner">L7 PRIMARY</span></h3>
+      <p>
+        다른 9개 카테고리에서 L7(Governance &amp; Safety)은 모든 처리 흐름이
+        <b>"마지막에 통과해야 하는 관문"</b>이다. 그러나 이 카테고리는 정반대 —
+        L7 자체가 <b>주된 처리자</b>이며 다른 계층은 입력·출력 채널 역할만 한다.
+        세 가지 가시 자산이 매 단계 전면에 등장한다.
+      </p>
+      <ul style="margin: 8px 0 0 0; padding-left: 22px; color: #1A1F36;">
+        <li><b>권한 그래프(Permission Graph)</b> — 역할·범위·조건이 노드·엣지로 결합된 정책 그래프</li>
+        <li><b>감사 로그(Audit Trail)</b> — 사람·AI 에이전트의 모든 행위가 단일 스키마로 적재</li>
+        <li><b>가드레일(Guardrails)</b> — 정책 위반·이상행위·표절·AI 작성 의심을 차단·증빙</li>
+      </ul>
+      <div class="legend">
+        <span><i style="background:#6D2E46"></i> Berry · L7 처리 주체 (Primary)</span>
+        <span><i style="background:#F96167"></i> Coral · 정책·가드 트리거</span>
+        <span><i style="background:#028090"></i> Teal · 감사 로그·기록</span>
+        <span><i style="background:#1E2761"></i> Navy · 사용자·시스템 입력</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-071 ===================== -->
+    <div class="feat" id="F-071">
+      <div class="feat-head">
+        <span class="feat-id">F-071</span>
+        <span class="feat-name">보안 정책·기능 플래그</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">CSP·실험적 기능 플래그·퀴즈 IP 필터 등 안전 가드레일을 운영. AI 모델·프롬프트 버전 롤아웃과 안전 가드에 동일 메커니즘 사용.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-071 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · 기능 플래그 = AI 프롬프트/모델 롤아웃의 안전 스위치</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">정책 진입</text>
+          <text class="step-sub" x="32" y="114">관리자가</text>
+          <text class="step-sub" x="32" y="128">기능 플래그</text>
+          <text class="step-sub" x="32" y="148">콘솔 진입</text>
+          <text class="step-sub" x="32" y="162">(서브계정 단위)</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">플래그 편집</text>
+          <text class="step-sub on-dark" x="192" y="114">on / off /</text>
+          <text class="step-sub on-dark" x="192" y="128">allowed / locked</text>
+          <text class="step-sub on-dark" x="192" y="148">+ AI 모델 vN</text>
+          <text class="step-sub on-dark" x="192" y="162">·프롬프트 ver</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num l7" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title l7" x="352" y="92">CSP·IP 필터</text>
+          <text class="step-sub l7" x="352" y="114">CSP 정책 편집</text>
+          <text class="step-sub l7" x="352" y="128">+ 퀴즈 IP 화이트</text>
+          <text class="step-sub l7" x="352" y="148">+ 샌드박스 환경</text>
+          <text class="step-sub l7" x="352" y="162">분리</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">단계 롤아웃</text>
+          <text class="step-sub" x="512" y="114">% 사용자에게</text>
+          <text class="step-sub" x="512" y="128">canary 적용</text>
+          <text class="step-sub" x="512" y="148">이상시 즉시</text>
+          <text class="step-sub" x="512" y="162"><tspan class="warn">자동 롤백</tspan></text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">감사 기록</text>
+          <text class="audit-chip" x="672" y="116">flag.changed</text>
+          <text class="audit-chip" x="672" y="130">policy.applied</text>
+          <text class="audit-chip" x="672" y="144">rollback.auto</text>
+          <text class="step-sub" x="672" y="162">→ F-077 적재</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas feature_flag.rb · resources/content_security_policy_settings · quiz_ip_filters · sandboxes.</span>
+        <span><b>Impl:</b> AI 모델·프롬프트 버전 롤아웃과 안전 가드에 동일 메커니즘 사용.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-072 ===================== -->
+    <div class="feat" id="F-072">
+      <div class="feat-head">
+        <span class="feat-id">F-072</span>
+        <span class="feat-name">표절·AI 작성 탐지</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">제출물에 대해 유사도 검사와 AI 생성 의심도 분석을 자동 적용. AI 탐지의 한계·false positive를 정책으로 노출하고 사람 검수 표준화.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-072 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · 표절·AI작성 의심 탐지 → 정책 기반 사람 검수 → 이의신청 보장</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">제출 트리거</text>
+          <text class="step-sub" x="32" y="114">학생이 과제</text>
+          <text class="step-sub" x="32" y="128">제출 → 코스</text>
+          <text class="step-sub" x="32" y="148">정책상 자동</text>
+          <text class="step-sub" x="32" y="162">검사 활성화</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">유사도 리포트</text>
+          <text class="step-sub on-dark" x="192" y="114">Turnitin 등 외부</text>
+          <text class="step-sub on-dark" x="192" y="128">엔진과 통합 호출</text>
+          <text class="step-sub on-dark" x="192" y="148">→ 0~100% 점수</text>
+          <text class="step-sub on-dark" x="192" y="162">+ 원문 출처</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">AI 의심도</text>
+          <text class="step-sub on-dark" x="352" y="114">생성 가능성 %</text>
+          <text class="step-sub on-dark" x="352" y="128">+ <tspan class="warn">false positive</tspan></text>
+          <text class="step-sub on-dark" x="352" y="148">한계 명시 배너</text>
+          <text class="step-sub on-dark" x="352" y="162">교수에게 표시</text>
+
+          <!-- Step 4 (coral) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">사람 검수</text>
+          <text class="step-sub" x="512" y="114">표준화된</text>
+          <text class="step-sub" x="512" y="128">2단계 검수</text>
+          <text class="step-sub" x="512" y="148">→ 학생 이의</text>
+          <text class="step-sub" x="512" y="162">신청 절차 진입</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">사후 조치</text>
+          <text class="audit-chip" x="672" y="116">decision.review</text>
+          <text class="audit-chip" x="672" y="130">policy.applied</text>
+          <text class="step-sub" x="672" y="148">+ 감사로그</text>
+          <text class="step-sub" x="672" y="162">전 단계 기록</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+          <path class="arrow dashed" d="M720,170 Q720,190 410,190 L410,170" />
+          <polygon class="arrow-head dashed" points="406,172 414,172 410,178"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Turnitin Guides "AI Writing Report" (2024); Times Higher Education "Students win plagiarism appeals" (2024).</span>
+        <span><b>Impl:</b> 한계·false positive 정책 문서로 노출, 사람 검수 단계 표준화.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-073 ===================== -->
+    <div class="feat" id="F-073">
+      <div class="feat-head">
+        <span class="feat-id">F-073</span>
+        <span class="feat-name">출석 (Attendance / Roll Call)</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">Roll Call LTI로 출석·지각·결석·자리 배치를 기록하고 출석 점수 자동 산출. AI가 회의·접속·과제 흔적을 종합해 '디지털 출석'을 자동 산정.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-073 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · 출석 = 학사 증빙 자료 — 변경 이력·증거가 감사 로그에 보존</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">출석 체크</text>
+          <text class="step-sub" x="32" y="114">교수가 좌석</text>
+          <text class="step-sub" x="32" y="128">배치도에서</text>
+          <text class="step-sub" x="32" y="148">출석/지각/결석</text>
+          <text class="step-sub" x="32" y="162">아이콘 클릭</text>
+
+          <!-- Step 2 (coral) -->
+          <rect class="step-box coral navy-fill" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · AI</text>
+          <text class="step-title on-dark" x="192" y="92">디지털 출석</text>
+          <text class="step-sub on-dark" x="192" y="114">강의실 Wi-Fi,</text>
+          <text class="step-sub on-dark" x="192" y="128">Zoom 접속,</text>
+          <text class="step-sub on-dark" x="192" y="148">과제 활동을</text>
+          <text class="step-sub on-dark" x="192" y="162">종합 → 보조 산정</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">정책 적용</text>
+          <text class="step-sub on-dark" x="352" y="114">3회 결석 = F</text>
+          <text class="step-sub on-dark" x="352" y="128">등 학사 규정</text>
+          <text class="step-sub on-dark" x="352" y="148">자동 점검 +</text>
+          <text class="step-sub on-dark" x="352" y="162">출석 점수 산출</text>
+
+          <!-- Step 4 -->
+          <rect class="step-box" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4</text>
+          <text class="step-title" x="512" y="92">동기화</text>
+          <text class="step-sub" x="512" y="114">출석 점수가</text>
+          <text class="step-sub" x="512" y="128">성적부에 자동</text>
+          <text class="step-sub" x="512" y="148">반영 + 학사</text>
+          <text class="step-sub" x="512" y="162">시스템 SIS 연동</text>
+
+          <!-- Step 5 (teal audit) -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">증빙 보존</text>
+          <text class="audit-chip" x="672" y="116">attend.recorded</text>
+          <text class="audit-chip" x="672" y="130">attend.changed</text>
+          <text class="audit-chip" x="672" y="144">policy.applied</text>
+          <text class="step-sub" x="672" y="162">→ 변경 불가 로그</text>
+
+          <path class="arrow" d="M160,110 L180,110"/>
+          <polygon class="arrow-head" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas Instructor/Admin Guide — Attendance (Roll Call).</span>
+        <span><b>Impl:</b> AI가 디지털 흔적 종합 → '디지털 출석' 자동 산정.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-074 ===================== -->
+    <div class="feat" id="F-074">
+      <div class="feat-head">
+        <span class="feat-id">F-074</span>
+        <span class="feat-name">Turnitin SpeedGrader 인라인 통합</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">유사도·AI 작성 의심 영역을 SpeedGrader 본문에 인라인 강조해 즉시 검토 가능. 거짓양성 보정·근거 제시를 통합 패널에서.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-074 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · 인라인 표시 = 채점 흐름 안에서 가드레일 통과 시각화</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">SpeedGrader</text>
+          <text class="step-title" x="32" y="108">열기</text>
+          <text class="step-sub" x="32" y="130">교수가 제출물</text>
+          <text class="step-sub" x="32" y="144">진입 → 유사도</text>
+          <text class="step-sub" x="32" y="162">뱃지 표시</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">인라인 강조</text>
+          <text class="step-sub on-dark" x="192" y="114">매칭 문장 →</text>
+          <text class="step-sub on-dark" x="192" y="128">노란색 하이라이트</text>
+          <text class="step-sub on-dark" x="192" y="148">AI 의심 단락 →</text>
+          <text class="step-sub on-dark" x="192" y="162">보라색 표시</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num l7" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title l7" x="352" y="92">출처 검증</text>
+          <text class="step-sub l7" x="352" y="114">하이라이트 →</text>
+          <text class="step-sub l7" x="352" y="128">우측 패널에</text>
+          <text class="step-sub l7" x="352" y="148">원문 출처 표시</text>
+          <text class="step-sub l7" x="352" y="162">+ 인용 검증</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">통합 패널</text>
+          <text class="step-sub" x="512" y="114">유사도·AI·인용</text>
+          <text class="step-sub" x="512" y="128">검증을 1 패널에</text>
+          <text class="step-sub" x="512" y="148">거짓양성 보정</text>
+          <text class="step-sub" x="512" y="162">슬라이더 제공</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">학생 공개</text>
+          <text class="step-sub" x="672" y="114">교수가 보고서</text>
+          <text class="step-sub" x="672" y="128">학생 공개 여부</text>
+          <text class="step-sub" x="672" y="148">토글 + 감사로그</text>
+          <text class="audit-chip" x="672" y="162">report.shared</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Pain Point:</b> 현재 유사도 리포트는 별도 창이라 채점 흐름 단절, AI 작성 의심 표시도 분리.</span>
+        <span><b>Source:</b> Turnitin Canvas Plagiarism Framework 가이드.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-075 ===================== -->
+    <div class="feat" id="F-075">
+      <div class="feat-head">
+        <span class="feat-id">F-075</span>
+        <span class="feat-name">학습자 개인정보·데이터 거버넌스 (FERPA·GDPR)</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">FERPA·GDPR·국내 개인정보보호법에 따른 동의·열람·정정·삭제 흐름과 처리위탁 관리를 내장. AI 학습용 데이터 재사용도 코스 단위로 명시·집행.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-075 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · DSR(Data Subject Request) 워크플로우 + AI 학습용 익명화 정책 집행</text>
+
+          <!-- Step 1 (navy) -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">학생 요청</text>
+          <text class="step-sub" x="32" y="114">데이터 다운로드</text>
+          <text class="step-sub" x="32" y="128">/ 정정 / 삭제</text>
+          <text class="step-sub" x="32" y="148">동의 철회</text>
+          <text class="step-sub" x="32" y="162">→ DSR 티켓 생성</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">DPO 검토</text>
+          <text class="step-sub on-dark" x="192" y="114">학사 보존의무</text>
+          <text class="step-sub on-dark" x="192" y="128">vs 삭제권 충돌</text>
+          <text class="step-sub on-dark" x="192" y="148">법적 근거 판단</text>
+          <text class="step-sub on-dark" x="192" y="162">→ 처리 결정</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">처리위탁</text>
+          <text class="step-sub on-dark" x="352" y="114">계약 목록 열람</text>
+          <text class="step-sub on-dark" x="352" y="128">+ AI 학습 동의</text>
+          <text class="step-sub on-dark" x="352" y="148">범위 명시</text>
+          <text class="step-sub on-dark" x="352" y="162">+ 익명화 정책</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">집행</text>
+          <text class="step-sub" x="512" y="114">삭제 cascade →</text>
+          <text class="step-sub" x="512" y="128">관련 시스템 전파</text>
+          <text class="step-sub" x="512" y="148">+ 사고 시 통지</text>
+          <text class="step-sub" x="512" y="162">워크플로우 실행</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">처리현황 보고</text>
+          <text class="audit-chip" x="672" y="116">dsr.received</text>
+          <text class="audit-chip" x="672" y="130">dsr.fulfilled</text>
+          <text class="audit-chip" x="672" y="144">consent.changed</text>
+          <text class="step-sub" x="672" y="162">→ DPO 리포트</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Secure Privacy "Student Data Privacy Governance" (2024); ComplyDog "EdTech SaaS Compliance" (2024).</span>
+        <span><b>Impl:</b> AI 학습 데이터 동의·익명화 정책을 코스 단위로 집행.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-076 ===================== -->
+    <div class="feat" id="F-076">
+      <div class="feat-head">
+        <span class="feat-id">F-076</span>
+        <span class="feat-name">인증 (Authentication) 및 SSO</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">SAML·LDAP·OAuth·Google·MS·Apple 등 외부 IdP SSO 연동, 다중 인증 정책 운용. 에이전트 토큰·서비스 계정도 동일 정책으로.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-076 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · IdP 페더레이션 + MFA + 에이전트 토큰까지 단일 정책 일관 적용</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">IdP 추가</text>
+          <text class="step-sub" x="32" y="114">관리자 콘솔에서</text>
+          <text class="step-sub" x="32" y="128">SAML/OIDC/LDAP</text>
+          <text class="step-sub" x="32" y="148">중 유형 선택</text>
+          <text class="step-sub" x="32" y="162">+ 라우팅 규칙</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">메타데이터</text>
+          <text class="step-title on-dark" x="192" y="108">등록</text>
+          <text class="step-sub on-dark" x="192" y="130">IdP 메타XML/</text>
+          <text class="step-sub on-dark" x="192" y="144">JWKS 업로드</text>
+          <text class="step-sub on-dark" x="192" y="162">+ 클레임 매핑</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">MFA 정책</text>
+          <text class="step-sub on-dark" x="352" y="114">관리자 필수 /</text>
+          <text class="step-sub on-dark" x="352" y="128">교수 권장 /</text>
+          <text class="step-sub on-dark" x="352" y="148">학생 옵션</text>
+          <text class="step-sub on-dark" x="352" y="162">+ 백업 코드</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">에이전트 토큰</text>
+          <text class="step-sub" x="512" y="114">AI 에이전트·</text>
+          <text class="step-sub" x="512" y="128">서비스 계정도</text>
+          <text class="step-sub" x="512" y="148">SSO 클레임 +</text>
+          <text class="step-sub" x="512" y="162">scope 동일 적용</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">로그인 UX</text>
+          <text class="step-sub" x="672" y="114">기관 브랜딩</text>
+          <text class="step-sub" x="672" y="128">로그인 페이지</text>
+          <text class="step-sub" x="672" y="148">+ 모든 시도</text>
+          <text class="audit-chip" x="672" y="162">auth.logged</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas Admin Guide — Authentication.</span>
+        <span><b>Impl:</b> 에이전트 토큰·서비스 계정 인증도 SSO 정책과 일관되게 관리.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-077 ===================== -->
+    <div class="feat" id="F-077">
+      <div class="feat-head">
+        <span class="feat-id">F-077</span>
+        <span class="feat-name">감사 로그 및 변경 이력</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">성적 변경·인증 로그·코스 변경 등 민감 이벤트를 추적·검색 가능한 감사 기록으로 보존. AI 에이전트의 행동도 동일 감사 스키마로.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-077 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · 모든 민감 이벤트(사람 + AI) → 단일 감사 스키마 → 검색·조회·내보내기</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">이벤트 캡처</text>
+          <text class="audit-chip" x="32" y="116">grade.changed</text>
+          <text class="audit-chip" x="32" y="130">auth.attempt</text>
+          <text class="audit-chip" x="32" y="144">course.modified</text>
+          <text class="audit-chip" x="32" y="158">agent.action</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">표준 적재</text>
+          <text class="step-sub on-dark" x="192" y="114">단일 스키마:</text>
+          <text class="step-sub on-dark" x="192" y="128">who · what ·</text>
+          <text class="step-sub on-dark" x="192" y="148">when · before/</text>
+          <text class="step-sub on-dark" x="192" y="162">after · reason</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num l7" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title l7" x="352" y="92">검색·필터</text>
+          <text class="step-sub l7" x="352" y="114">기간·사용자·</text>
+          <text class="step-sub l7" x="352" y="128">유형·코스별</text>
+          <text class="step-sub l7" x="352" y="148">필터 + 풀텍스트</text>
+          <text class="step-sub l7" x="352" y="162">검색</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">이상 탐지</text>
+          <text class="step-sub" x="512" y="114">"심야 대량 변경"</text>
+          <text class="step-sub" x="512" y="128">"비정상 패턴"</text>
+          <text class="step-sub" x="512" y="148"><tspan class="warn">→ 보안팀 알림</tspan></text>
+          <text class="step-sub" x="512" y="162">자동 발송</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">내보내기</text>
+          <text class="step-sub" x="672" y="114">CSV / JSON /</text>
+          <text class="step-sub" x="672" y="128">CEF (SIEM)</text>
+          <text class="step-sub" x="672" y="148">+ 보존기간</text>
+          <text class="step-sub" x="672" y="162">정책 적용</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow" d="M480,110 L500,110"/>
+          <polygon class="arrow-head" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas lib/canvas/auditors · resources/grade_change_log · course_audit_log · authentications_log.</span>
+        <span><b>Impl:</b> AI 에이전트 행동도 동일 감사 스키마로 기록.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-078 ===================== -->
+    <div class="feat" id="F-078">
+      <div class="feat-head">
+        <span class="feat-id">F-078</span>
+        <span class="feat-name">감사 로그·역추적 (Audit Trail · Tamper-evident)</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">주요 이벤트를 변조 불가능한 감사 로그로 보존. AI 에이전트의 자동 조치도 사람 작업과 동일 포맷으로 적재 → 사고 조사·법적 증거 활용.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-078 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · Tamper-evident 해시 체인 → 법적 증거력 보장 · AI 행위도 동등 적재</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">사고·조사</text>
+          <text class="step-title" x="32" y="108">트리거</text>
+          <text class="step-sub" x="32" y="130">데이터 유출</text>
+          <text class="step-sub" x="32" y="144">의혹 / 성적</text>
+          <text class="step-sub" x="32" y="162">분쟁 / 감사</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">역추적 쿼리</text>
+          <text class="step-sub on-dark" x="192" y="114">대상·기간 지정</text>
+          <text class="step-sub on-dark" x="192" y="128">→ 사람/AI 통합</text>
+          <text class="step-sub on-dark" x="192" y="148">타임라인</text>
+          <text class="step-sub on-dark" x="192" y="162">자동 생성</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">변조 검증</text>
+          <text class="step-sub on-dark" x="352" y="114">로그 해시 체인</text>
+          <text class="step-sub on-dark" x="352" y="128">무결성 검증</text>
+          <text class="step-sub on-dark" x="352" y="148">→ tamper-evident</text>
+          <text class="step-sub on-dark" x="352" y="162">증명서 발급</text>
+
+          <!-- Step 4 (coral) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">AI 행위 포함</text>
+          <text class="step-sub" x="512" y="114">에이전트의 자동</text>
+          <text class="step-sub" x="512" y="128">채점·메시지·콘텐츠</text>
+          <text class="step-sub" x="512" y="148">변경도 사람과</text>
+          <text class="step-sub" x="512" y="162">동등 포맷 표시</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">증거 제출</text>
+          <text class="step-sub" x="672" y="114">감사기관 보고</text>
+          <text class="step-sub" x="672" y="128">서식 자동 생성</text>
+          <text class="step-sub" x="672" y="148">+ 법적 분쟁</text>
+          <text class="step-sub" x="672" y="162">증거 패키지</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> OpenLMS Security (2024); ComplyDog "EdTech SaaS Compliance" (2024).</span>
+        <span><b>Impl:</b> AI 에이전트의 모든 자동 조치도 사람 작업과 동일 포맷으로 감사 로그 적재.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-079 ===================== -->
+    <div class="feat" id="F-079">
+      <div class="feat-head">
+        <span class="feat-id">F-079</span>
+        <span class="feat-name">사이버보안·계정 보호 (MFA·이상행위 탐지)</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">MFA·세션 보호·계정 탈취 탐지를 LMS 수준에서 강제하고 SOC와 연동. AI 에이전트 API 키·서비스 계정도 동일 정책으로 자동화 채널 침해 방지.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-079 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · MFA · 토큰 회전 · 이상행위 탐지 → SOC 통합 (사람 + 에이전트 동일 정책)</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">로그인 시도</text>
+          <text class="step-sub" x="32" y="114">사용자 또는</text>
+          <text class="step-sub" x="32" y="128">에이전트 토큰</text>
+          <text class="step-sub" x="32" y="148">으로 접근 요청</text>
+          <text class="step-sub" x="32" y="162">→ 인증 평가</text>
+
+          <!-- Step 2 (L7 primary) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">MFA 적용</text>
+          <text class="step-sub on-dark" x="192" y="114">TOTP / 보안키 /</text>
+          <text class="step-sub on-dark" x="192" y="128">Passkey 중</text>
+          <text class="step-sub on-dark" x="192" y="148">정책 기반 요구</text>
+          <text class="step-sub on-dark" x="192" y="162">+ step-up auth</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">이상행위 탐지</text>
+          <text class="step-sub on-dark" x="352" y="114">지리적 불가능</text>
+          <text class="step-sub on-dark" x="352" y="128">이동 / 대량 다운</text>
+          <text class="step-sub on-dark" x="352" y="148">로드 / 권한 상승</text>
+          <text class="step-sub on-dark" x="352" y="162"><tspan style="fill:#FFE7E8" class="warn">→ 자동 차단</tspan></text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">토큰 회전</text>
+          <text class="step-sub" x="512" y="114">에이전트 API 키</text>
+          <text class="step-sub" x="512" y="128">N일 주기 회전</text>
+          <text class="step-sub" x="512" y="148">+ scope 최소화</text>
+          <text class="step-sub" x="512" y="162">+ 사용 제한</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">SOC 연동</text>
+          <text class="step-sub" x="672" y="114">보안팀에 알림</text>
+          <text class="step-sub" x="672" y="128">SIEM 포워딩</text>
+          <text class="step-sub" x="672" y="148">사고시 비밀번호</text>
+          <text class="step-sub" x="672" y="162">일괄 재설정</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> EDUCAUSE 2025 Horizon "Shoring Up Cybersecurity"; OpenLMS Security (2024).</span>
+        <span><b>Impl:</b> AI 에이전트 API 키·서비스 계정에도 동일 정책 적용.</span>
+      </div>
+    </div>
+
+    <!-- ===================== F-080 ===================== -->
+    <div class="feat" id="F-080">
+      <div class="feat-head">
+        <span class="feat-id">F-080</span>
+        <span class="feat-name">권한·역할 (Roles &amp; Permissions) 관리 — 권한 그래프</span>
+        <span class="feat-cat">Governance · GS</span>
+      </div>
+      <p class="feat-desc">기관·서브계정·코스 단위로 역할 정의·권한 매트릭스 설정. AI 에이전트 권한·작용 범위(scope)에 동일 모델 적용 — 권한 그래프의 핵심 노드.</p>
+
+      <div class="feat-svg">
+        <svg class="flow" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F-080 UX flow">
+          <rect class="guardrail-band" x="10" y="6" width="780" height="22" rx="4"/>
+          <text class="l7-label" x="22" y="22">L7 GUARDRAIL · PERMISSION GRAPH — 역할·범위·조건 노드/엣지로 사람·에이전트 권한 통합 관리</text>
+
+          <!-- Step 1 -->
+          <rect class="step-box" x="20" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="32" y="68">STEP 1</text>
+          <text class="step-title" x="32" y="92">역할 생성</text>
+          <text class="step-sub" x="32" y="114">기본 역할 복제</text>
+          <text class="step-sub" x="32" y="128">+ 커스텀 역할</text>
+          <text class="step-sub" x="32" y="148">신규 정의</text>
+          <text class="step-sub" x="32" y="162">(예: TA-Grader)</text>
+
+          <!-- Step 2 (L7 primary — graph) -->
+          <rect class="step-box l7-primary" x="180" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="192" y="68">STEP 2 · L7</text>
+          <text class="step-title on-dark" x="192" y="92">권한 그래프</text>
+          <!-- mini graph viz -->
+          <circle class="graph-node" cx="220" cy="135" r="4" fill="#FFE7E8"/>
+          <circle class="graph-node" cx="250" cy="120" r="4" fill="#FFE7E8"/>
+          <circle class="graph-node" cx="285" cy="138" r="4" fill="#FFE7E8"/>
+          <circle class="graph-node" cx="245" cy="155" r="4" fill="#FFE7E8"/>
+          <circle class="graph-node" cx="290" cy="158" r="4" fill="#FFE7E8"/>
+          <line x1="220" y1="135" x2="250" y2="120" stroke="#FFE7E8" stroke-width="1"/>
+          <line x1="250" y1="120" x2="285" y2="138" stroke="#FFE7E8" stroke-width="1"/>
+          <line x1="220" y1="135" x2="245" y2="155" stroke="#FFE7E8" stroke-width="1"/>
+          <line x1="245" y1="155" x2="290" y2="158" stroke="#FFE7E8" stroke-width="1"/>
+          <line x1="285" y1="138" x2="290" y2="158" stroke="#FFE7E8" stroke-width="1"/>
+          <text class="step-sub on-dark" x="192" y="180" style="font-size:9px">노드=권한 · 엣지=조건</text>
+
+          <!-- Step 3 (L7 primary) -->
+          <rect class="step-box l7-primary" x="340" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num on-dark" x="352" y="68">STEP 3 · L7</text>
+          <text class="step-title on-dark" x="352" y="92">매트릭스 편집</text>
+          <text class="perm-chip" x="352" y="116" style="fill:#FFE7E8">read_grades  ✓</text>
+          <text class="perm-chip" x="352" y="130" style="fill:#FFE7E8">change_grades ✓</text>
+          <text class="perm-chip" x="352" y="144" style="fill:#FFE7E8">manage_users  ✗</text>
+          <text class="perm-chip" x="352" y="158" style="fill:#FFE7E8">delete_course ✗</text>
+
+          <!-- Step 4 (coral guard) -->
+          <rect class="step-box coral" x="500" y="50" width="140" height="120" rx="6"/>
+          <text class="step-num" x="512" y="68">STEP 4 · GUARD</text>
+          <text class="step-title" x="512" y="92">영향 미리보기</text>
+          <text class="step-sub" x="512" y="114">"이 변경이 N명</text>
+          <text class="step-sub" x="512" y="128">의 권한에 영향"</text>
+          <text class="step-sub" x="512" y="148">+ <tspan class="warn">위험 권한 확장</tspan></text>
+          <text class="step-sub" x="512" y="162">자동 경고</text>
+
+          <!-- Step 5 -->
+          <rect class="step-box teal" x="660" y="50" width="120" height="120" rx="6"/>
+          <text class="step-num" x="672" y="68">STEP 5</text>
+          <text class="step-title" x="672" y="92">에이전트 scope</text>
+          <text class="step-sub" x="672" y="114">AI 에이전트도</text>
+          <text class="step-sub" x="672" y="128">동일 역할·scope</text>
+          <text class="step-sub" x="672" y="148">부여 → 인간과</text>
+          <text class="audit-chip" x="672" y="162">동일 감사 기록</text>
+
+          <path class="arrow l7" d="M160,110 L180,110"/>
+          <polygon class="arrow-head l7" points="178,106 178,114 184,110"/>
+          <path class="arrow l7" d="M320,110 L340,110"/>
+          <polygon class="arrow-head l7" points="338,106 338,114 344,110"/>
+          <path class="arrow l7" d="M480,110 L500,110"/>
+          <polygon class="arrow-head l7" points="498,106 498,114 504,110"/>
+          <path class="arrow" d="M640,110 L660,110"/>
+          <polygon class="arrow-head" points="658,106 658,114 664,110"/>
+        </svg>
+      </div>
+
+      <div class="evidence-cite"><div class="ev-head">📚 외부 문헌 evidence (문헌분석 top-3)</div><div class="ev-comp">컴포넌트 매핑: <code>Governance, Audit & Safety Layer</code> · <code>LMS/SIS Interoperability Adapter</code></div><ol class="ev-list"><li><span class="ev-id">human_learners_2025</span> <span class="ev-yr">2025</span> <a href="https://aclanthology.org/2025.bea-1.8.pdf" target="_blank" rel="noopener">Can LLMs Effectively Simulate Human Learners?</a><div class="ev-sum">defines validity risks such as authenticity emotion attentiveness and inconsistency</div></li><li><span class="ev-id">oecd_hungary_2021</span> <span class="ev-yr">2021</span> <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/11/supporting-the-digital-transformation-of-higher-education-in-hungary_b2e004f7/d30ab43f-en.pdf" target="_blank" rel="noopener">Supporting the Digital Transformation of Higher Education in Hungary</a><div class="ev-sum">background for governance tensions between local systems and common infrastructure</div></li><li><span class="ev-id">svc-003</span> <span class="ev-yr">2025</span> <a href="https://arxiv.org/abs/2503.23278" target="_blank" rel="noopener">Model Context Protocol Landscape Security Threats and Future Research Directions</a><div class="ev-sum">Highlights MCP as breaking data silos through interoperability while surfacing security threats; useful for critical architecture safeguards</div></li></ol></div>
+      <div class="feat-meta">
+        <span><b>Source:</b> Canvas role.rb · role_override.rb · resources/roles.</span>
+        <span><b>Impl:</b> AI 에이전트 권한·scope에 동일 모델 적용 — Permission Graph의 핵심 인프라.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="shell">
+    <div>
+      <h5>AI-Native LMS · 100 기초 기능</h5>
+      <p>Category 08 · Governance &amp; Safety (F-071 ~ F-080) · L7 PRIMARY ACTOR</p>
+    </div>
+    <div>
+      <h5>Navigation</h5>
+      <p><a href="07_communication.html">← 07 Communication</a> · <a href="09_interop.html">09 Interop →</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<nav class="pagenav">
+  <a href="07_communication.html" class="pn-prev"><span class="pn-label">← 이전 카테고리</span><span class="pn-title">Communication (F-061~070)</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="09_interop_standards.html" class="pn-next"><span class="pn-label">다음 카테고리 →</span><span class="pn-title">Interop & Standards (F-081~090)</span></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,221 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "issued": "2026-05-26",
+    "purpose": "AI-Native LMS Public Edition 인터랙티브 페이지(05·08·09)의 사전 캡처 모의 응답 사전. 모든 응답은 모의(simulated)이며 끝에 '[모의 응답]' 라벨이 붙는다. 실시간 LLM 호출은 운영 재원 확보 후 활성화된다.",
+    "license": "CC-BY-4.0",
+    "labels": {
+      "footer_kr": "[모의 응답 · 사전 캡처]",
+      "footer_en": "[mock response — pre-captured]"
+    }
+  },
+
+  "demo": [
+    {
+      "trigger": "ai-literacy-prof",
+      "agent": "AI Literacy Tutoring Agent",
+      "response": "사회학과 1학년 학생을 대상으로 인터뷰 코딩 과제에서 AI를 *함께* 사용하는 학습을 안내합니다. D1(Meta — AI가 무엇을 잘하고 무엇을 못 하는가) → D2(Use — 프롬프트·검증·반복) → D3(Risk — 출처 위조·과의존) 순으로 스캐폴딩합니다. 학생이 코딩 결과를 제출하면 *AI 기여 비율*과 *학생 판단 흔적*을 분리해 attribution ledger에 기록합니다. [모의 응답]"
+    },
+    {
+      "trigger": "math-prof",
+      "agent": "Math Tutoring Agent",
+      "response": "미적분 §7.2 부분적분 단원에서 학습자가 막힌 단계만 정확히 식별해 *최소 힌트*를 제공합니다. 풀이 전체를 보여주는 대신 다음 단 한 단계만 묻는 질문(예: 'u와 dv를 어떻게 골랐어요?')으로 사고를 유도합니다. 3회 시도 후에도 진전이 없으면 worked example을 부분 공개합니다. [모의 응답]"
+    },
+    {
+      "trigger": "psych-prof",
+      "agent": "Stats Interpretation Coach",
+      "response": "t-검정 결과를 받으면 (1) p값의 의미, (2) 효과크기 Cohen's d 해석, (3) 표본크기와 검정력의 관계 순으로 학습자가 *직접 결론을 쓰도록* 빈칸을 제공합니다. 학습자 응답을 rubric_judge가 채점하고 feedback_agent가 1단계 위 수준의 reframe을 1회 제공합니다. [모의 응답]"
+    },
+    {
+      "trigger": "history-prof",
+      "agent": "Source Critique Agent",
+      "response": "1차 사료 vs 2차 사료 구분 → 저자 시점·이해관계 식별 → 교차검증 가능한 외부 자료 요청 순으로 학습자에게 '의심하는 법'을 시범합니다. 학습자가 출처를 신뢰하려 할 때마다 '반박 증거를 1개 생각해보세요'를 호출합니다. [모의 응답]"
+    },
+    {
+      "trigger": "cs-prof",
+      "agent": "Code Review Pair Agent",
+      "response": "학생 제출 코드를 받으면 (1) 컴파일·테스트 자동 실행, (2) 실패한 테스트 케이스를 *작은 단위로* 보여주기, (3) 학생이 자기 코드에서 *원인 가설*을 먼저 말하게 한 뒤 force diff를 제공합니다. AI가 해답 코드를 생성하지 않고 학생 사고를 검증합니다. [모의 응답]"
+    },
+    {
+      "trigger": "writing-prof",
+      "agent": "Argument Structure Reviewer",
+      "response": "학생 에세이를 받으면 주장·근거·반박·결론 4-블록으로 자동 분해해 시각화합니다. 빈 블록을 학생에게 보여주고 '이 자리에 무엇이 들어가야 할까요?'를 묻습니다. AI는 문장을 *대신 쓰지 않고* 빈자리를 진단합니다. [모의 응답]"
+    },
+    {
+      "trigger": "research-grad",
+      "agent": "Literature Triage Agent",
+      "response": "새 논문 PDF를 받으면 (1) 초록 → 핵심 주장 1줄, (2) 방법 → 검증 가능성, (3) 결과 → 효과 크기, (4) 기존 컬렉션과의 관계(보강·반박·갱신) 4행 요약을 생성합니다. 학생이 자기 연구질문에 어떻게 연결할지 *직접 쓰도록* 빈칸을 남깁니다. [모의 응답]"
+    },
+    {
+      "trigger": "custom",
+      "agent": "Generic Custom Agent",
+      "response": "사용자가 입력한 use case를 기반으로 한 모의 응답입니다. 실제 시나리오에서는 시스템 프롬프트·도구 목록·정책 가드(L7)가 자동 생성되어 작동합니다. 본 공개 데모에서는 동작 *형태*만 보여드립니다. [모의 응답]"
+    }
+  ],
+
+  "explorer": [
+    {
+      "query": "AI 리터러시",
+      "principles": ["P3", "P9", "P10"],
+      "features": ["F-014", "F-022", "F-070", "F-072", "F-046", "F-043"],
+      "scenarios": ["S3"],
+      "ux": "User(상황 발화) → Agent(D1·D2·D3 진단) → L7 UX(리터러시 스캐폴딩 생성) → Feature(F-070 대화·F-046 적응형 평가) → Ledger(attribution 기록). [모의 응답]"
+    },
+    {
+      "query": "자동 응답",
+      "principles": ["P3", "P4"],
+      "features": ["F-070", "F-027", "F-022", "F-043"],
+      "scenarios": ["S4"],
+      "ux": "User(질의 등록) → Agent(F-070 응답 도우미) → L7 UX(L1 카드 1장) → Feature(F-027 자동 채점·피드백) → Ledger(Q&A 사건 기록). [모의 응답]"
+    },
+    {
+      "query": "공동 강좌",
+      "principles": ["P5", "P7"],
+      "features": ["F-009", "F-088", "F-089", "F-090"],
+      "scenarios": ["S1"],
+      "ux": "User(다기관 강좌 개설) → Agent(LTI 1.3·OneRoster 동기) → L7 UX(통합 강의실) → Feature(F-088 LTI·F-089 OneRoster) → Ledger(공유 학습이력). [모의 응답]"
+    },
+    {
+      "query": "동료 평가",
+      "principles": ["P1", "P6"],
+      "features": ["F-051", "F-041", "F-046"],
+      "scenarios": ["S7"],
+      "ux": "User(동료평가 과제) → Agent(rubric_judge·역할 전환) → L7 UX(평가지+가이드) → Feature(F-051 동료평가) → Ledger(평가 흔적). [모의 응답]"
+    },
+    {
+      "query": "비정규직 교원",
+      "principles": ["P7"],
+      "features": ["F-021", "F-085", "F-090"],
+      "scenarios": ["S4"],
+      "ux": "User(자료 이동) → Agent(content_repository_broker) → L7 UX(자료 이전 마법사) → Feature(F-021 콘텐츠·F-090 표준 export) → Ledger(자산 이력). [모의 응답]"
+    },
+    {
+      "query": "동영상 실습",
+      "principles": ["P3", "P11"],
+      "features": ["F-013", "F-014", "F-046", "F-027"],
+      "scenarios": ["S6"],
+      "ux": "User(동영상→실습 요청) → Agent(activity_designer) → L7 UX(실습 카드 생성) → Feature(F-014 학습활동·F-046 적응형 평가) → Ledger(실습 사건). [모의 응답]"
+    },
+    {
+      "query": "다중 에이전트",
+      "principles": ["P9", "P10"],
+      "features": ["F-070", "F-022", "F-046", "F-043"],
+      "scenarios": ["S8"],
+      "ux": "User(상황) → Orchestrator(여러 에이전트 동시 활성) → Roster(diagnostician·tutor·planner) → 스캐폴딩 카드 생성→소멸 → Ledger. [모의 응답]"
+    },
+    {
+      "query": "스캐폴딩",
+      "principles": ["P10", "P4"],
+      "features": ["F-022", "F-070", "F-046"],
+      "scenarios": ["S8"],
+      "ux": "User(학습상태 변화) → Agent(상태 감지) → L7 UX(임시 카드 생성→사용→소멸) → Feature(F-022 학습 안내) → Ledger(scaffold lifecycle 기록). [모의 응답]"
+    },
+    {
+      "query": "새 학습 양식",
+      "principles": ["P11"],
+      "features": ["F-070", "F-072", "F-046", "F-014"],
+      "scenarios": ["S8"],
+      "ux": "User(요구) → Generative UI(P4) → Multi-Agent Roster(P9) → Ephemeral Scaffold(P10) → 제3의 학습 양식. [모의 응답]"
+    },
+    {
+      "query": "_default",
+      "principles": ["P3", "P4", "P9"],
+      "features": ["F-014", "F-022", "F-046", "F-070"],
+      "scenarios": ["S3"],
+      "ux": "User → Agent(의도 파싱) → L7 UX(생성 UI) → Feature 호출 → Ledger 기록 → 학습자 자산화. [모의 응답]"
+    }
+  ],
+
+  "simulator": [
+    {
+      "scenario": "AI 리터러시 교양",
+      "trigger_kw": ["AI 리터러시", "D1", "D2", "D3", "인터뷰 코딩"],
+      "cats": ["A0", "A1", "A2", "A3", "A6"],
+      "roles": ["session_orchestrator", "diagnostician", "tutor", "activity_designer", "feedback_agent", "policy_checker"],
+      "ux": [
+        "1. 학생이 인터뷰 코딩 과제에 AI를 사용하려 한다고 입력",
+        "2. diagnostician이 D1·D2·D3 중 어느 차원에서 도움이 필요한지 진단",
+        "3. tutor가 *AI 한계*를 시범하고 학생이 직접 결론을 내리도록 빈칸 제공",
+        "4. feedback_agent가 학생 판단을 학생 자신의 언어로 reframe",
+        "5. policy_checker가 attribution ledger에 AI 기여 비율을 기록"
+      ],
+      "cite": ["AI Literacy in Higher Education (2025)", "Generative AI Boundary Conditions (2025)", "TEAS Standard (2026)"],
+      "outcome": "학습자는 AI를 *도구로* 사용하는 동시에 *한계를 식별하고 비판적으로 검증하는* 메타 역량을 습득합니다. [모의 응답]"
+    },
+    {
+      "scenario": "고1 수학 미적분",
+      "trigger_kw": ["고1", "수학", "미적분", "헷갈리는"],
+      "cats": ["A0", "A1", "A3"],
+      "roles": ["session_orchestrator", "diagnostician", "tutor", "hint_generator", "grader"],
+      "ux": [
+        "1. 학생이 헷갈리는 개념(예: 부분적분)을 입력",
+        "2. diagnostician이 prerequisite 검증 (치환적분 → 부분적분 의존성)",
+        "3. hint_generator가 *최소 힌트* 1개만 제공",
+        "4. grader가 학생의 다음 시도를 단계별로 채점",
+        "5. tutor가 한 단계만 위의 reframe 제공 후 학생이 직접 풀게 함"
+      ],
+      "cite": ["IntelliCode Multi-Agent Tutoring (2025)", "EduPlanner LLM Multi-Agent (2025)"],
+      "outcome": "학습자는 *최소 도움*으로 다음 단계를 스스로 발견합니다. [모의 응답]"
+    },
+    {
+      "scenario": "교수 강의계획서 작성",
+      "trigger_kw": ["교수", "강의계획서", "다음 학기"],
+      "cats": ["A0", "A2", "A5"],
+      "roles": ["session_orchestrator", "activity_designer", "curriculum_mapper", "lesson_copilot", "pedagogical_reviewer"],
+      "ux": [
+        "1. 교수가 과목명·학점·주차수 입력",
+        "2. curriculum_mapper가 학과 졸업역량과 매핑된 학습목표 초안 생성",
+        "3. activity_designer가 주차별 학습활동·평가 제안",
+        "4. lesson_copilot이 교수의 기존 강의자료를 분석해 부분 통합",
+        "5. pedagogical_reviewer가 학습목표↔평가 정렬 검증 후 빈틈 표시"
+      ],
+      "cite": ["Agentic AI for Education (2026)", "LLM-Based Curriculum Design (2025)"],
+      "outcome": "교수자는 *틀이 갖춰진* 강의계획서를 받아 *판단 비중이 높은* 부분에 집중합니다. [모의 응답]"
+    },
+    {
+      "scenario": "박사과정 논문 요약",
+      "trigger_kw": ["박사과정", "논문", "읽고 요약"],
+      "cats": ["A0", "A1", "A2"],
+      "roles": ["session_orchestrator", "memory_curator", "reflection_coach", "content_generator"],
+      "ux": [
+        "1. 학생이 PDF 업로드",
+        "2. content_generator가 4행 요약(주장·방법·결과·관계) 생성",
+        "3. memory_curator가 기존 컬렉션과의 관계 도식화",
+        "4. reflection_coach가 '내 연구질문과 어떻게 연결되는가?' 빈칸 제시",
+        "5. 학생 응답을 컬렉션에 저장"
+      ],
+      "cite": ["LLM Literature Triage (2025)", "Research Agent Survey (2025)"],
+      "outcome": "학생은 *수동 요약*이 아닌 *능동 연결*을 학습합니다. [모의 응답]"
+    },
+    {
+      "scenario": "공유대학 다기관 강좌",
+      "trigger_kw": ["공유대학", "두 대학", "같은 강의"],
+      "cats": ["A0", "A6", "A7"],
+      "roles": ["session_orchestrator", "lti_connector", "sis_sync_agent", "credential_issuer", "policy_checker"],
+      "ux": [
+        "1. A·B 대학이 공동 강좌 개설",
+        "2. lti_connector가 양 대학 LMS와 LTI 1.3로 동기",
+        "3. sis_sync_agent가 OneRoster로 수강생·역할 정합",
+        "4. policy_checker가 양 대학 정책 차이(평가 기준·증빙) 조정",
+        "5. credential_issuer가 학점 증빙을 양 대학 양식으로 발급"
+      ],
+      "cite": ["LMS Interoperability Standards (1EdTech 2024)", "Shared University Korea (2024)"],
+      "outcome": "두 대학 학생이 *하나의 강좌*를 *각자 대학 양식*으로 인정받습니다. [모의 응답]"
+    },
+    {
+      "scenario": "_default",
+      "trigger_kw": [],
+      "cats": ["A0", "A1", "A3"],
+      "roles": ["session_orchestrator", "tutor", "feedback_agent"],
+      "ux": [
+        "1. 사용자 상황 입력",
+        "2. session_orchestrator가 상황을 분석해 적절한 에이전트 호출",
+        "3. tutor가 학습자 사고를 유도하는 질문 제시",
+        "4. feedback_agent가 학습자 응답을 reframe",
+        "5. 결과를 ledger에 기록"
+      ],
+      "cite": ["AI-Native LMS Reference Architecture (2026)"],
+      "outcome": "기본 시나리오가 작동합니다. 키워드를 더 구체적으로 입력하면 정밀 매칭이 가능합니다. [모의 응답]"
+    }
+  ]
+}

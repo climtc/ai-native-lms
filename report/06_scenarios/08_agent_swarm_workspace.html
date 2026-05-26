@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 8 — 에이전트 군집 + 임시 스캐폴딩 작업공간 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 8 / 8 · 설계 원리 P9·P10·P11 직접 적용</span>
+    <h1>에이전트 군집 + 임시 스캐폴딩 작업공간 (Agent Swarm Workspace with Ephemeral Scaffolds)</h1>
+    <p class="subtitle">한 학생을 중심으로 다중 에이전트가 동시에 일하고, 임시 스캐폴딩이 떴다 사라지는 — 현실 교실·기존 LMS와 다른 *제3의 학습 양식*</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 디지털 새싹</span>
+      <span class="hero-badge">📌 SW 중심대학(AI 중심대학)</span>
+      <span class="hero-badge">📌 AI 융합혁신인재양성</span>
+      <span class="hero-badge">📌 고교학점제 진로선택</span>
+      <span class="hero-badge">📌 자기주도 학습 정책</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+지금까지의 LMS는 *학생 한 명에게 챗봇 한 개* 가 떠 있는 모습을 가정해 왔습니다. 본 시나리오는 그 가정을 뒤집습니다 — 한 학생이 어떤 학습 과업을 시작하는 순간, *진단 에이전트가 먼저 떠 학생 상태를 평가* 하고, *계획 에이전트가 다음 30분의 학습 경로* 를 제안하며, *튜터 에이전트가 현장에서 도움* 을 주고, *평가 에이전트가 산출물을 점검* 하며, *피드백 에이전트가 개선 제안* 을 만듭니다. 이 모든 에이전트는 같은 작업공간 안에서 *동시·교대로* 활동합니다. 동시에 *임시 스캐폴딩 객체* (예시 카드·힌트·반응 문구·도구 호출 위젯)가 학습 단계마다 *나타났다 사라집니다* — 첫 시도에는 *힌트 카드* 가 화면 중심에 떠 있다가, 두 번째 시도에는 가장자리로 약해지고, 학생이 숙달되면 *조용히 사라집니다*. 결과적으로 이 작업공간은 *현실 교실의 디지털 모방* 도 *기존 LMS 페이지* 도 아닌 — *제3의 학습경험 양식* 입니다.
+</div>
+
+<div class="tech">
+본 시나리오는 본 프로젝트 설계 원리의 <b>P9 Multi-Agent-per-User</b> · <b>P10 Ephemeral Scaffolding</b> · <b>P11 Novel Learning Experience Genre</b> 세 가지를 동시에 운영하는 *integration scenario*다. L5 Pedagogical Planner가 trigger 기반으로 *에이전트 명단(roster)* 을 갱신하면 L4 Agent Runtime이 인스턴스를 spawn/dissolve하고, 그 결과를 L6가 *진화하는 작업공간(evolving workspace)* 으로 렌더링한다. 스캐폴딩은 영구 메뉴가 아니라 `ScaffoldObject` (4 상태: latent → emerging → active → dissolved)로 모델링된다. 외부 18편 evidence(문헌분석 `(외부 문헌 분석)/exports/evidence_package/synthesis/three_hypotheses_evidence_summary.md`) 중 H1 7편·H2 6편·H3 5편이 직접 backing.
+</div>
+
+<h2>핵심 학습 흐름 — 한 학생, 한 작업공간, 다중 에이전트</h2>
+<ul>
+  <li><b>① 진단 단계 (0~3분)</b> — 학생이 과업 시작 → *진단 에이전트* spawn → 5문항 진단·이전 학습이력 조회 → *현재 ZPD 위치* 추정 → 명단에서 자동 dissolve</li>
+  <li><b>② 계획 단계 (3~5분)</b> — *계획 에이전트* spawn → 진단 결과·역량 그래프·시간 예산 입력 → *다음 30분 학습 경로 카드* 산출 → ambient mode로 대기</li>
+  <li><b>③ 실행 단계 (5~25분)</b> — *튜터 에이전트* active mode 진입 → 학생이 문제를 풀거나 산출물을 만드는 동안 Socratic 대화로 동반. 동시에 *예시 카드·힌트 카드·도구 호출 위젯* 이 임시 스캐폴드로 등장</li>
+  <li><b>④ 점검 단계 (25~28분)</b> — *평가 에이전트* spawn → 산출물 자동 점검·루브릭 정렬·*근거 표시* → 교사 검토 큐에 등록</li>
+  <li><b>⑤ 피드백 단계 (28~30분)</b> — *피드백 에이전트* spawn → 평가 결과·학습이력 기반 *맞춤 개선 제안* → *다음 세션 roster* 미리 결정 → 모든 에이전트 dissolve, 단 *증거·LearningEvent* 만 L1 보존</li>
+</ul>
+
+<h2>제3의 학습 양식 — 4 특징</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>① 대화로 진행되는 시뮬레이션</h4>
+    <p>강의 영상의 *재생* 도, 교과서의 *읽기* 도 아닌 — *에이전트와의 대화 안에서 문제 상황이 펼쳐지고* 학생이 의사결정·반응·산출을 만드는 형식. 동영상 수업의 단방향 소비를 *공동 생성(co-construction)* 으로 대체.</p>
+  </div>
+  <div class="card s2">
+    <h4>② 에이전트 협업 산출물</h4>
+    <p>결과물이 *학생 단독* 도 *AI 단독* 도 아닌 *공동 산출물*. 각자의 기여는 *attribution badge* 로 명시되고, *학습이력(CLR)* 에는 *기여 분율* 과 함께 적재.</p>
+  </div>
+  <div class="card s3">
+    <h4>③ 진화하는 작업공간</h4>
+    <p>화면은 *고정된 페이지의 새로고침* 이 아니라 *시간이 지남에 따라 자라나는 캔버스*. 카드·도구·메모·산출물이 *층층이 쌓이고 재배치* 됨. 학생이 떠난 뒤 돌아와도 *이전 사이클의 흔적* 이 살아 있음.</p>
+  </div>
+  <div class="card">
+    <h4>④ 에이전트 다중성 가시화</h4>
+    <p>동시에 활동하는 *여러 에이전트의 명찰·역할·현재 작업* 이 한 화면에서 보임. 학습자는 *누가 무엇을 했는지* 추적 가능. AI 에이전트는 사람과 분리된 *행위자 명찰* 로 표시.</p>
+  </div>
+</div>
+
+<h2>임시 스캐폴딩의 4 상태 라이프사이클</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>latent</h4>
+    <p>trigger 조건은 등록되었으나 아직 발화되지 않음. 화면에 *표시되지 않음*. 시스템 내부에 *대기 상태*.</p>
+  </div>
+  <div class="card s2">
+    <h4>emerging</h4>
+    <p>trigger 조건 부분 충족·근접. 학생이 *막힐 가능성* 이 예측됨. 화면 가장자리에 *희미한 단서* (low-prominence).</p>
+  </div>
+  <div class="card s3">
+    <h4>active</h4>
+    <p>충분히 활성화 → *사용자 시야 중심* 에 등장. full visibility·상호작용 가능. 도움이 *실제로 필요한 순간* 에만.</p>
+  </div>
+  <div class="card">
+    <h4>dissolved</h4>
+    <p>숙달·반복·사용자 무시·시간 경과로 dismiss → 화면에서 사라짐. *evidence_collected* 만 L1에 보존 → 다음 sequence 학습 설계의 근거.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>디지털 새싹</i>(과기정통부·교육부 초·중등 AI 체험)·<i>SW 중심대학(AI 중심대학)</i>(과기정통부)·<i>AI 융합혁신인재양성</i>(교육부·과기정통부)·<i>고교학점제 진로 선택과목</i>(2025 전면 시행)·<i>자기주도 학습 정책</i>(교육부 미래교육)·<i>2022 개정 교육과정 — 학습자 주도성·디지털 소양</i>·<i>대학 디지털 인재 양성</i>·<i>국가평생교육진흥원 AI 리터러시 사업</i>. 이 정책들은 모두 *AI 시대의 자기주도학습* 을 핵심 키워드로 내세우지만, *현재의 LMS 환경에서는 자기주도학습이 곧 "혼자 동영상 보고 퀴즈 풀기"* 로 축소되어 운영됩니다. 본 시나리오는 *AI 시대의 자기주도학습 = 에이전트 팀과 협업하며 작업공간을 함께 진화시키기* 임을 시스템 수준에서 표현합니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">디지털 새싹</span>
+  <span class="policy-chip">SW 중심대학(AI 중심대학)</span>
+  <span class="policy-chip">AI 융합혁신인재양성</span>
+  <span class="policy-chip">고교학점제 진로선택</span>
+  <span class="policy-chip">자기주도 학습 정책</span>
+  <span class="policy-chip">2022 개정 교육과정</span>
+  <span class="policy-chip">디지털 인재 양성</span>
+  <span class="policy-chip">국가평생교육진흥원 AI 리터러시</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">NIST AI RMF 1.0</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">NIST GenAI Profile 2024</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">OECD Governing with AI 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">International AI Safety Report 2025</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Are Agents Ready to Teach? (arXiv 2026)</span>
+</div>
+
+<div class="why">
+<p>한국 교육 정책의 *디지털 새싹·SW 중심대학(AI 중심대학)·AI 융합혁신인재양성·고교학점제 진로 선택과목·자기주도 학습* 노선은 모두 <b>"AI 시대 학습자는 스스로 학습 경로를 설계·실행·점검할 수 있어야 한다"</b> 를 전제합니다. 그러나 현재의 한국형 LMS — 동영상 + 퀴즈 + 게시판 — 은 학생을 *고독한 콘텐츠 소비자* 로 만듭니다. *자기주도학습* 이라는 표현은 사실상 *혼자 동영상 보고 퀴즈 풀기* 의 동의어로 운영됩니다.</p>
+<p>본 시스템의 <b>P9 Multi-Agent-per-User</b> + <b>P10 Ephemeral Scaffolding</b> + <b>P11 Novel Learning Experience Genre</b> 세 원리가 결합되면 자기주도학습은 *에이전트 팀과 협업하며 작업공간 자체를 진화시키는 행위* 로 재정의됩니다. 학생은 *혼자가 아니지만 통제권을 가집니다* — 자신을 둘러싼 에이전트 명단을 보고, 스캐폴드의 등장과 소멸을 경험하며, 자기 학습 경로를 *공동 저자(co-author)* 로서 만들어 갑니다. 이것이 *AI 시대 자기주도학습의 기술적 백본* 입니다.</p>
+</div>
+
+<h2>외부 문헌 evidence — 18편 중 18편이 세 가설을 backing</h2>
+
+<div class="tech">
+<b>H1 Multi-Agent-per-User (7편).</b> <i>AgentTutor</i> (학습자 평가·전략 조정·reflection·memory 모듈), <i>CodeEdu</i> (task planning + material gen + QA + tutoring + code exec + debugging + report gen), <i>FACET</i> (learner + teacher + evaluator agent로 worksheet 생성), <i>GraphMASAL</i> (Diagnostician + Planner + Tutor 협업), <i>ITAS</i> (Video + Code + Guidance + Synthesizer + autograder + instructor feedback agent), <i>AI Agents in Education: Four Trends</i>, <i>Evolution of AI in Education: Agentic Workflows</i>.<br>
+<b>H2 Ephemeral Scaffolding (6편).</b> <i>A Simulation-Based Method for Testing Collaborative Learning Scaffolds</i> (LLM-MAS로 스캐폴드 생성·검증·소멸), <i>Design Framework for AI Scaffolding in Computational Thinking Education</i>, <i>AgentTutor</i> (memory + strategy adaptation 기반 동적 지원), <i>CodeEdu</i> (단계별 task planning), <i>GraphMASAL</i> (지식그래프 위 동적 지원 경로), <i>Evolution of AI in Education: Agentic Workflows</i>.<br>
+<b>H3 Novel Learning Experience (5편).</b> <i>Co-designing AI-powered Learning Analytics</i>, <i>Beyond Automation: Socratic AI, Epistemic Agency</i>, <i>Mapping the Landscape of GenAI in Learning Analytics</i>, <i>Explainable Educational Assistant in Moodle</i>, <i>Agentic AI for Education</i>(AUSS). 추가 backing: <i>Cao, Jiang &amp; Xia, CHI 2025 — Malleable UI</i>, <i>Generative UI: LLMs are Effective UI Generators</i>(Google 2025). 인터페이스: (문헌 분석 자료).
+</div>
+
+<h2>핵심 기능 매핑 (100 기능 중)</h2>
+
+<div class="feat-map">
+  <div class="fm-title">Content — Workbench·콘텐츠 적응형</div>
+  <div class="fm-ids">
+    <a href="../04_features/02_content.html#F-013">F-013</a>
+    <a href="../04_features/02_content.html#F-014">F-014</a>
+    <a href="../04_features/02_content.html#F-015">F-015</a>
+    <a href="../04_features/02_content.html#F-016">F-016</a>
+    <a href="../04_features/02_content.html#F-017">F-017</a>
+    <a href="../04_features/02_content.html#F-018">F-018</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Discussion &amp; Collaboration — 다중 에이전트 협업</div>
+  <div class="fm-ids">
+    <a href="../04_features/04_discussion_collab.html#F-031">F-031</a>
+    <a href="../04_features/04_discussion_collab.html#F-035">F-035</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Assessment &amp; Grading — 자동 점검·맞춤 피드백</div>
+  <div class="fm-ids">
+    <a href="../04_features/05_assessment_grading.html#F-044">F-044</a>
+    <a href="../04_features/05_assessment_grading.html#F-046">F-046</a>
+    <a href="../04_features/05_assessment_grading.html#F-049">F-049</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">AI Assistance &amp; Tutoring — 다중 에이전트 튜터링·시뮬레이션</div>
+  <div class="fm-ids">
+    <a href="../04_features/03_ai_assistance.html#F-022">F-022</a>
+    <a href="../04_features/03_ai_assistance.html#F-027">F-027</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">Workbench·Test Harness — 에이전트 저작·시뮬레이션</div>
+  <div class="fm-ids">
+    <a href="../03_workbench/spec.html">Workbench Spec</a>
+    <a href="../04_features/03_ai_assistance.html#F-027">F-027 (Test Harness)</a>
+    <a href="../04_features/06_analytics.html#F-053">F-053 (시뮬레이션 분석)</a>
+  </div>
+</div>
+
+<h2>UX 패턴 — 4 핵심 화면</h2>
+
+<div class="grid grid-4">
+  <div class="card s1">
+    <h4>Agent Roster Bar</h4>
+    <p>화면 상단에 *현재 활성 에이전트 명단* 가시화. 각 에이전트의 *역할 명찰·현재 작업·예산* 표시. 사용자는 *roster diff* 를 실시간으로 봄. AI 에이전트는 사람과 분리된 *행위자 명찰*.</p>
+  </div>
+  <div class="card s2">
+    <h4>Scaffold Stage Indicator</h4>
+    <p>현재 활성 스캐폴드의 *4 상태 (latent · emerging · active · dissolved)* 를 시각적으로 표시. 학생은 *지금 어떤 도움이 떠 있는지·곧 사라질지* 를 인지. 임시성에 대한 *투명성*.</p>
+  </div>
+  <div class="card s3">
+    <h4>Evolving Workspace Canvas</h4>
+    <p>학습 진행에 따라 *카드·도구·메모·산출물이 층층이 쌓이고 재배치* 되는 캔버스. 시간 슬라이더로 *과거 상태* 재생 가능. *진화 자체가 학습 사건* 으로 적재.</p>
+  </div>
+  <div class="card">
+    <h4>Attribution Ledger</h4>
+    <p>공동 산출물의 *기여 분율* (학생 / 각 에이전트) 을 *attribution badge* 로 명시. CLR 발급 시 *기여 분율 함께 기록*. 사람-에이전트 분리 추적의 1급 객체.</p>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재 (동영상 + 퀴즈 LMS)</th><th>본 시스템 도입 후 목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>한 세션당 학생 1명을 둘러싼 *동시 활성 에이전트 수* 평균</td><td>≤ 1 (단일 챗봇·없음)</td><td>≥ 3 (진단·계획·튜터·평가·피드백)</td><td></td></tr>
+<tr><td>학습 세션당 *임시 스캐폴드 생성·소멸 사이클* 평균</td><td>0 (영구 메뉴만)</td><td>≥ 5 (단계별 등장·소멸)</td><td></td></tr>
+<tr><td>스캐폴드의 *dismiss 적중률* (불필요 시점에 자동 소멸)</td><td>n/a</td><td>≥ 80%</td><td></td></tr>
+<tr><td>학습 산출물 중 *공동 산출물(학생 + 에이전트) 비율*</td><td>~ 0% (전부 학생 단독 또는 AI 단독)</td><td>≥ 60% (attribution 기록 포함)</td><td></td></tr>
+<tr><td>학습 사건 중 *대화형 시뮬레이션 기반* 비율</td><td>~ 5% (대부분 동영상 시청)</td><td>≥ 40%</td><td></td></tr>
+<tr><td>자기주도학습 세션의 *작업공간 진화 깊이* (시간 축 카드 수)</td><td>1 (정적 페이지)</td><td>≥ 10 (진화하는 캔버스)</td><td></td></tr>
+<tr><td>에이전트 산출물의 *attribution badge 부착률*</td><td>~ 0%</td><td>100% (전 산출물)</td><td></td></tr>
+<tr><td>학습자 만족도 — *AI 시대 자기주도학습 경험* 점수</td><td>3.0 / 5</td><td>≥ 4.3 / 5</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S1-01</b> · 군집 에이전트 *위험분류·영향평가·인간감독* 적용률</td>
+  <td>~ 5% (단일 챗봇 기준)</td>
+  <td>100% (전 활성 에이전트 위험등록부 등재)</td>
+  <td>NIST AI RMF Generative AI Profile 2024 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-04</b> · 진단·계획·평가 등 *고영향 에이전트 출력*의 인간 검토·override 보장률</td>
+  <td>~ 10%</td>
+  <td>≥ 95% (override 로그 + 이의제기 절차)</td>
+  <td>UNICEF Guidance on AI and Children 3.0 2025 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S7-01</b> · 군집 운영 중 *모델 성능·안전·편향* 지속 모니터링 대시보드 가동률</td>
+  <td>n/a</td>
+  <td>≥ 99% (정기 감사 + 변경 이력 100%)</td>
+  <td>NIST AI RMF 1.0 (2023) (S7)</td>
+</tr>
+<tr>
+  <td><b>KPI-S2-02</b> · 학습 이벤트 스트림 (Caliper/xAPI) 누락률·지연시간</td>
+  <td>~ 30% 누락 (이벤트 정의 없음)</td>
+  <td>누락 ≤ 1% · 지연 ≤ 5초 · actor-verb-object 유효성 ≥ 99%</td>
+  <td>1EdTech Caliper Analytics 2024 · IEEE/ADL xAPI 2025 (S2)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>다른 시나리오·설계 원리와의 연결</h2>
+
+<div class="why">
+<p>본 시나리오는 <b>설계 원리 P9·P10·P11</b> 을 동시에 운영하는 *integration scenario* 이며, 다른 7 시나리오의 *공통 런타임 기반* 으로 기능합니다. 다른 시나리오들이 *어떤 학습 상황* 인지를 다룬다면, 본 시나리오는 *그 상황 안에서 학습이 실제로 어떻게 진행되는가* 의 *내부 동학* 을 다룹니다.</p>
+<ul>
+  <li><b>시나리오 1 (공유대학)</b> — 대학 간 강좌 안에서도 본 시나리오의 *에이전트 군집 + 임시 스캐폴딩 작업공간* 이 작동.</li>
+  <li><b>시나리오 2 (사범대 예비교원 실습)</b> — 예비교사의 실습 산출물도 *공동 산출물* 로 기록.</li>
+  <li><b>시나리오 3 (AI 리터러시)</b> — 학생이 *에이전트 군집과 협업하는 경험 그 자체* 가 AI 리터러시의 교과 내용.</li>
+  <li><b>시나리오 4 (강사법·비정규직 교원)</b> — 강사가 *에이전트 군집 운영자* 로서 새 역할.</li>
+  <li><b>시나리오 5 (고교학점제)</b> — 학생이 자기주도적으로 다기관 수강하는 과정에서 *에이전트 군집* 이 학생을 따라다님.</li>
+  <li><b>시나리오 6 (K-MOOC 실습형)</b> — 동영상 위에 부착되는 실습 레이어가 본 시나리오의 *작업공간* 으로 구현.</li>
+  <li><b>시나리오 7 (역할 교차)</b> — 사람의 역할 교차 (P1) 가 *에이전트의 역할 분화 + 다중성* (P9·P10·P11) 과 결합되어 *완전한 다대다 학습 공동체* 가 성립.</li>
+</ul>
+<p>또한 본 시나리오는 <b>L4 Agent Runtime</b>·<b>L5 Pedagogical Orchestration</b>·<b>L6 Adaptive UX</b> 의 *결합 동작* 을 시험하는 *system-level integration test scenario* 입니다. 본 시나리오가 작동하면 P9·P10·P11이 *각각의 원리* 가 아니라 *하나의 학습경험 양식* 으로 통합되었음을 입증합니다.</p>
+</div>
+
+<nav class="pagenav">
+  <a href="07_role_fluidity.html" class="pn-prev"><span class="pn-label">← 시나리오 7</span><span class="pn-title">역할 교차 학습 공동체</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="../index.html#scenarios" class="pn-next"><span class="pn-label">메인 →</span><span class="pn-title">시나리오 인덱스로</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v1.3 · 2026-05 · Public Edition</p></div>
+  <div><h5>이 시나리오</h5><p>에이전트 군집 + 임시 스캐폴딩 작업공간 — 설계 원리 P9·P10·P11 동시 적용</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a> · <a href="../../docs/specs/design_principles.md">DESIGN_PRINCIPLES</a> · <a href="../../30_layer_model/LAYER_MODEL.md">LAYER_MODEL</a></p></div>
+</div></footer>
+
+</body>
+</html>

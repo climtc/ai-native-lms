@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시나리오 5 — 고교학점제 다기관 수강 지원 · AI-Native LMS</title>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="../index.html">AI-Native LMS</a>
+    <a href="../index.html#summary">요약</a>
+    <a href="../index.html#vision">비전</a>
+    <a href="../index.html#roadmap">로드맵</a>
+    <a href="../index.html#architecture">아키텍처</a>
+    <a href="../index.html#demo">데모</a>
+    <a href="../index.html#features">100 기능</a>
+    <a href="../index.html#scenarios">적용 시나리오</a>
+    <a href="../index.html#implementation">구현방법</a>
+    <a href="../index.html#references">참고문헌</a>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="shell">
+    <span class="sec-tag">적용 시나리오 5 / 6</span>
+    <h1>고교학점제 — 다기관 수강·이수·인정 지원</h1>
+    <p class="subtitle">학생이 제도적 소속 외 단위에서 개설된 수업을 듣고 이수 인정을 받는 환경</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📌 고교학점제 (2025 전면 시행)</span>
+      <span class="hero-badge">📌 2022 개정 교육과정</span>
+      <span class="hero-badge">📌 미래교육지구·교육공동체</span>
+      <span class="hero-badge">📌 학교밖 학습경험 인정</span>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+<section style="padding:36px 0">
+
+<div class="plain">
+2025년부터 *고교학점제* 가 전면 시행됩니다. 학생은 자기 학교에서 개설하지 않는 과목을 *다른 학교·기관·대학·온라인* 에서 듣고 학점을 인정받을 수 있습니다. 그런데 이를 운영하려면 *제도적 소속과 학습 공간이 분리* 되어도 학습이 매끄럽게 이루어지고 이수가 인정되는 *기술 인프라* 가 필수입니다. 본 시스템이 그 역할을 합니다.
+</div>
+
+<div class="tech">
+본 시나리오에서 AI-Native LMS는 *다기관 등록(multi-institution enrollment)* + *Encounter-based credit transfer* 모델을 제공한다. 학생은 자기 학교 SIS(NEIS)에 *원소속*을 유지하면서 다른 기관의 강좌에 *옵트인 등록*하고, 이수 결과가 *CLR 2.0 / OpenBadges 3.0 / OneRoster 1.2 / xAPI*를 통해 원소속 NEIS·학생부에 자동 인정·기록된다. 학습공간은 분리·이수 인정은 통합.
+</div>
+
+<h2>핵심 문제</h2>
+<ul>
+  <li><b>학교 단위 폐쇄성</b> — 기존 LMS·NEIS는 *학교 단위* 로 닫혀 있어 학교 밖 학습경험 인정이 수동·문서 기반</li>
+  <li><b>인근 학교·대학·기관 간 연계 부재</b> — 학생이 다른 학교 강좌를 듣고 싶어도 *기술적 진입 경로* 없음</li>
+  <li><b>이수 인정 행정 부담</b> — 학교밖 학습경험 인정이 *교사 수기 기록* 에 의존</li>
+  <li><b>학생 통합 학습이력 부재</b> — 자기 학교 + 다른 기관에서 받은 학습이 *하나의 학생부* 로 묶이지 않음</li>
+</ul>
+
+<h2>AI-Native LMS의 해법</h2>
+
+<div class="grid grid-3">
+  <div class="card s1">
+    <h4>다기관 옵트인 등록</h4>
+    <p>학생이 원소속을 유지한 채 *다른 학교/대학/기관 강좌* 에 등록. 등록 흐름은 *기관 교사 승인* + *학부모 동의* + *원소속 학교 등록* 의 3단 절차 자동화.</p>
+  </div>
+  <div class="card s2">
+    <h4>학습공간 분리·이수 통합</h4>
+    <p>학습 자체는 *개설 기관 환경* 에서, 이수 결과는 *학생의 원소속 NEIS* 로 자동 인정. xAPI 이벤트 + CLR 발급으로 통합.</p>
+  </div>
+  <div class="card s3">
+    <h4>온라인 강좌·실습·대학 강의 통합</h4>
+    <p>다른 학교 대면 강좌, 온라인 K-MOOC, 대학 공개강좌, 산학 협력 프로그램이 *같은 학생부* 위에 누적.</p>
+  </div>
+</div>
+
+<div class="scenario-policies">
+<b>대표 정책 사례.</b> <i>고교학점제 종합 추진계획</i>(2017~)·<i>고교학점제 2025 전면 시행</i>·<i>2022 개정 교육과정</i>·<i>학교밖 학습경험 인정 가이드라인</i>·<i>미래교육지구(2020~)</i>·<i>교육공동체 형성 정책</i>·<i>지역·온라인 공동교육과정</i>·<i>방과후학교·온라인 클래스</i>. 고교학점제는 *학생 선택권 확대* 가 핵심이지만, *학교 간 강좌 이동·이수 인정* 의 기술 인프라가 부족하여 *현실에서는 자기 학교 강좌에 한정* 되는 한계가 자주 보고됩니다.
+</div>
+
+<div class="policy-chips">
+  <span class="policy-chip">고교학점제 (2025 전면)</span>
+  <span class="policy-chip">2022 개정 교육과정</span>
+  <span class="policy-chip">학교밖 학습경험 인정</span>
+  <span class="policy-chip">미래교육지구</span>
+  <span class="policy-chip">지역·온라인 공동교육과정</span>
+  <span class="policy-chip">방과후 온라인 클래스</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">Europass ELM v3.3</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">European Digital Credentials</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">1EdTech Caliper v1.2</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">IEEE/ADL xAPI</span>
+  <span class="policy-chip" style="background:var(--bg-soft);border-color:var(--accent-2)">ITU/Giga DPI for Education 2025</span>
+</div>
+
+<div class="why">
+<p>고교학점제의 *학생 선택권 확대* 약속은 *학교 단위* 학사 인프라 위에서는 제한적으로만 실현됩니다. 학생이 다른 학교·대학·기관 강좌를 듣고 그 학습이 *자기 학생부에 매끄럽게 인정* 되어야 정책 약속이 현실이 됩니다.</p>
+<p>본 시스템은 <b>학습공간은 개설 기관에서·이수 인정은 원소속 학교에서</b> 라는 분리·통합을 *표준 기반(CLR·OneRoster·xAPI)* 으로 자동화하여, 고교학점제의 *현실적 운영 기반* 을 제공합니다. 정책의 *기술적 미충족 요구* 를 직접 충족합니다.</p>
+</div>
+
+<h2>핵심 기능 매핑</h2>
+
+<div class="feat-map">
+  <div class="fm-title">다기관 등록·SIS 동기화</div>
+  <div class="fm-ids">
+    <a href="../04_features/01_identity_org.html#F-003">F-003</a>
+    <a href="../04_features/01_identity_org.html#F-008">F-008</a>
+    <a href="../04_features/09_interop_standards.html#F-085">F-085</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">학교밖 학습경험 자동 인정</div>
+  <div class="fm-ids">
+    <a href="../04_features/05_assessment_grading.html#F-048">F-048</a>
+    <a href="../04_features/09_interop_standards.html#F-084">F-084</a>
+    <a href="../04_features/09_interop_standards.html#F-088">F-088</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">학생·학부모 동의·미성년 보호</div>
+  <div class="fm-ids">
+    <a href="../04_features/01_identity_org.html#F-009">F-009</a>
+    <a href="../04_features/08_governance_safety.html#F-075">F-075</a>
+    <a href="../04_features/08_governance_safety.html#F-076">F-076</a>
+  </div>
+</div>
+
+<div class="feat-map">
+  <div class="fm-title">통합 학생부·진로 코칭</div>
+  <div class="fm-ids">
+    <a href="../04_features/06_analytics_dashboard.html#F-056">F-056</a>
+    <a href="../04_features/06_analytics_dashboard.html#F-058">F-058</a>
+  </div>
+</div>
+
+<h2>정책 성공 KPI</h2>
+<table>
+<thead><tr><th>지표</th><th>현재</th><th>목표</th><th>국제 근거 (S0~S7)</th></tr></thead>
+<tbody>
+<tr><td>학생 1인당 *학교밖 이수* 과목 수 (학년당)</td><td>~ 0.3</td><td>≥ 2.5</td><td></td></tr>
+<tr><td>학교밖 학습경험 *자동 인정* 비율</td><td>~ 20% (수기 기록)</td><td>≥ 90% (CLR/OneRoster 자동)</td><td></td></tr>
+<tr><td>학생 통합 학습이력 *일관성* (자기 학교 + 외부)</td><td>분절</td><td>단일 CLR로 통합</td><td></td></tr>
+<tr><td>다른 학교 강좌 *기술적 등록 시간*</td><td>일~주 (수기)</td><td>≤ 1시간 (자동)</td><td></td></tr>
+
+<tr>
+  <td><b>KPI-S2-01</b> · 학교·외부기관 간 표준 데이터 연계율 (학적·이수)</td>
+  <td>~ 20% (수기·CSV)</td>
+  <td>≥ 95% (OneRoster·CLR·Edu-API conformance)</td>
+  <td>1EdTech Edu-API 2025 · OneRoster (S2 / 고교학점제)</td>
+</tr>
+<tr>
+  <td><b>KPI-S1-02</b> · 미성년 학습자 데이터 권리·동의·감사 가능성</td>
+  <td>학교별 동의서</td>
+  <td>100% (DPIA + 접근권한 감사로그 + 학생·보호자 동의 기록)</td>
+  <td>UNICEF Innocenti/UNESCO/GPA Data Governance for EdTech 2025 (S1)</td>
+</tr>
+<tr>
+  <td><b>KPI-S6-01</b> · 지역·소득·장애별 *학교밖 이수 격차* 감소율</td>
+  <td>도시-비도시 격차 ~ 3배</td>
+  <td>≤ 1.3배 + 보조기술 접근성 100%</td>
+  <td>OECD/Agnelli AI Adoption in Education 2025 (S6)</td>
+</tr>
+</tbody>
+</table>
+
+<nav class="pagenav">
+  <a href="04_adjunct_faculty.html" class="pn-prev"><span class="pn-label">← 시나리오 4</span><span class="pn-title">비정규직 교원 자원 관리</span></a>
+  <a href="../index.html" class="pn-up"><span class="pn-label">↑ Up</span><span class="pn-title">보고서 메인</span></a>
+  <a href="06_video_to_practice.html" class="pn-next"><span class="pn-label">시나리오 6 →</span><span class="pn-title">동영상 → 실습 중심 강화</span></a>
+</nav>
+
+</section>
+</main>
+
+<footer><div class="shell">
+  <div><h5>AI-Native LMS Research</h5><p>v0.3 · 2026-05</p></div>
+  <div><h5>이 시나리오</h5><p>고교학점제 다기관 지원</p></div>
+  <div><h5>관련 문서</h5><p><a href="../index.html">메인</a></p></div>
+</div></footer>
+
+</body>
+</html>

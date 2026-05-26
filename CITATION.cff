@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as below."
+type: report
+title: "AI-Native LMS : 비전·로드맵·기초 기능·구현 전략"
+subtitle: "Vision, Roadmap, Foundational Features, and Implementation Strategy for an AI-Native Learning Management System"
+authors:
+  - family-names: "Lim"
+    given-names: "WanChul"
+    affiliation: "AI-Native LMS Research"
+version: "1.4"
+date-released: "2026-05-26"
+url: "https://github.com/climtc/ai-native-lms"
+repository-code: "https://github.com/climtc/ai-native-lms"
+license: "CC-BY-4.0"
+keywords:
+  - AI-Native LMS
+  - learning management system
+  - multi-agent
+  - ephemeral scaffolding
+  - learning experience
+  - novel learning experience
+  - generative UI
+  - xAPI
+  - Caliper
+  - LTI Advantage
+  - CLR
+  - CASE
+  - AI literacy
+  - agent authoring
+  - learning analytics
+  - educational technology
+  - policy meta-hypothesis
+  - digital public infrastructure for education
+abstract: >-
+  This research preprint (Public Edition) articulates the vision, roadmap,
+  foundational features, and implementation strategy for an AI-Native Learning
+  Management System designed from scratch around AGI-grade Foundation Models as
+  first-class citizens. The work advances eight testable hypotheses: H1
+  Multi-Agent-per-User, H2 Ephemeral Scaffolding, H3 Novel Learning Experience,
+  H4 Common Elements of Learning Experience, H5 Curriculum as a Set of Learning
+  Experiences, H6 Real-World Problems in Sandboxes, H7 High-Resolution
+  Behavioral Learning Data, and H8 National Policy Meta-Hypothesis. Each
+  hypothesis is backed by curated academic evidence (107 papers in total) and
+  paired with falsifiability thresholds grounded in standard academic
+  benchmarks (Cohen 1988 effect size, Hart and Staveland 1988 NASA-TLX, Landis
+  and Koch 1977 kappa, Hattie 2009 meaningful effect, Rogers 2003 diffusion).
+  The hypotheses are instantiated in eight concrete application scenarios
+  aligned with Korean national education policies (Shared University, Teacher
+  Education, AI Literacy, Adjunct Faculty, High School Credit,
+  Video-to-Practice, Cross-Role Learning Community, Agent Swarm Workspace) and
+  cross-mapped to international frameworks from OECD, EU, World Bank, ITU, NIST,
+  and 1EdTech. The architecture is organized as a seven-layer stack and grounded
+  in one hundred foundational features across ten categories. Version 1.4
+  Public Edition adds change management, procurement and trust, and agent
+  observability sections, and packages all material for open distribution under
+  CC-BY-4.0. Interactive demonstrations operate in UI-only mode until operating
+  funds are secured. Contact via GitHub Issues.
+identifiers:
+  - type: url
+    value: "https://github.com/climtc/ai-native-lms"
+    description: "Project repository (GitHub)."
+preferred-citation:
+  type: report
+  title: "AI-Native LMS : 비전·로드맵·기초 기능·구현 전략"
+  authors:
+    - family-names: "Lim"
+      given-names: "WanChul"
+  year: 2026
+  month: 5
+  institution: "AI-Native LMS Research"
+  version: "1.4"
+  url: "https://github.com/climtc/ai-native-lms"
+  notes: "Research preprint, Public Edition. Single-HTML report at report/index.html. Contact via GitHub Issues."
